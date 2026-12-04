@@ -4,26 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMRITI | Fashion & Lifestyle</title>
+<title>SMRITI | Luxury Women's Fashion</title>
 
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
 :root {
     --black:#171414;
-    --cream:#f8f4ef;
-    --pink:#c98783;
-    --rose:#a85d65;
     --white:#fff;
+    --cream:#f8f3ed;
+    --pink:#d4a19b;
+    --rose:#a75e65;
     --gray:#777;
+    --border:#e9e1dc;
 }
 
 * {
@@ -32,38 +29,58 @@
     box-sizing:border-box;
 }
 
-html { scroll-behavior:smooth; }
+html {
+    scroll-behavior:smooth;
+}
 
 body {
     font-family:'DM Sans',sans-serif;
     color:var(--black);
-    background:var(--white);
+    background:white;
 }
 
-a { text-decoration:none; color:inherit; }
-button { font-family:inherit; cursor:pointer; }
+button,input,select {
+    font-family:inherit;
+}
 
-/* Announcement */
+button {
+    cursor:pointer;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+img {
+    width:100%;
+    display:block;
+    object-fit:cover;
+}
+
+/* TOP ANNOUNCEMENT */
+
 .announcement {
     background:#211c1c;
     color:white;
     text-align:center;
     padding:10px;
-    font-size:11px;
+    font-size:10px;
     letter-spacing:2px;
 }
 
-/* Navbar */
+/* HEADER */
+
 header {
     position:sticky;
     top:0;
     z-index:1000;
     background:rgba(255,255,255,.97);
-    box-shadow:0 2px 15px rgba(0,0,0,.04);
+    border-bottom:1px solid #eee;
 }
 
 .navbar {
-    max-width:1400px;
+    max-width:1500px;
     margin:auto;
     height:85px;
     padding:0 5%;
@@ -74,99 +91,122 @@ header {
 
 .logo {
     font-family:'Playfair Display',serif;
-    font-size:34px;
+    font-size:35px;
     letter-spacing:6px;
-    font-weight:bold;
+    font-weight:600;
 }
 
 .logo span {
     display:block;
+    text-align:center;
     font-family:'DM Sans',sans-serif;
     font-size:9px;
-    text-align:center;
     letter-spacing:5px;
     margin-top:-4px;
 }
 
 .nav-links {
     display:flex;
-    gap:30px;
+    align-items:center;
+    gap:27px;
     list-style:none;
 }
 
 .nav-links a {
-    font-size:12px;
+    font-size:11px;
     letter-spacing:1px;
     text-transform:uppercase;
     transition:.3s;
 }
 
-.nav-links a:hover { color:var(--rose); }
+.nav-links a:hover {
+    color:var(--rose);
+}
 
 .nav-icons {
     display:flex;
-    gap:22px;
-    font-size:17px;
+    gap:20px;
+    font-size:18px;
+    align-items:center;
 }
 
-.nav-icons i { cursor:pointer; }
+.nav-icons i {
+    cursor:pointer;
+}
+
+.cart-icon {
+    position:relative;
+}
+
+.cart-count {
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    background:var(--rose);
+    color:white;
+    font-size:9px;
+    padding:3px 6px;
+    border-radius:50%;
+}
 
 .menu-btn {
     display:none;
-    font-size:22px;
+    font-size:21px;
 }
 
-/* Hero */
+/* HERO */
+
 .hero {
-    min-height:650px;
-    height:82vh;
+    min-height:680px;
+    height:85vh;
     background:
-    linear-gradient(90deg,rgba(0,0,0,.47),rgba(0,0,0,.03)),
+    linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.02)),
     url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=90');
+    background-position:center;
     background-size:cover;
-    background-position:center 35%;
     display:flex;
     align-items:center;
     padding:0 10%;
     color:white;
 }
 
-.hero-content { max-width:600px; }
+.hero-content {
+    max-width:650px;
+}
 
 .hero small {
-    letter-spacing:5px;
     font-size:12px;
+    letter-spacing:5px;
 }
 
 .hero h1 {
     font-family:'Playfair Display',serif;
-    font-size:75px;
-    line-height:1.1;
+    font-size:85px;
+    line-height:1.08;
     font-weight:400;
     margin:25px 0;
 }
 
 .hero p {
-    font-size:15px;
+    font-size:14px;
     letter-spacing:1px;
     margin-bottom:35px;
 }
 
 .btn {
     display:inline-block;
-    background:var(--black);
+    background:#211c1c;
     color:white;
     padding:16px 35px;
-    border:1px solid var(--black);
-    font-size:11px;
+    border:1px solid #211c1c;
+    font-size:10px;
     letter-spacing:2px;
-    text-transform:uppercase;
     transition:.3s;
 }
 
 .btn:hover {
     background:transparent;
-    color:var(--black);
+    color:#211c1c;
 }
 
 .hero .btn {
@@ -180,133 +220,247 @@ header {
     color:white;
 }
 
-/* Common section */
+/* GENERAL SECTION */
+
 .section {
-    padding:90px 7%;
+    padding:90px 6%;
 }
 
-.section-heading {
+.section-title {
     text-align:center;
     margin-bottom:50px;
 }
 
-.section-heading small {
+.section-title small {
     color:var(--rose);
     letter-spacing:4px;
-    font-size:11px;
+    font-size:10px;
 }
 
-.section-heading h2 {
+.section-title h2 {
+    font-family:'Playfair Display',serif;
+    font-size:43px;
+    font-weight:400;
+    margin:13px 0;
+}
+
+.section-title p {
+    font-size:13px;
+    color:var(--gray);
+}
+
+/* CATEGORY */
+
+.category-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+}
+
+.category-card {
+    height:390px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.category-card img {
+    height:100%;
+    transition:.7s;
+}
+
+.category-card:hover img {
+    transform:scale(1.08);
+}
+
+.category-overlay {
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:45px 10px 25px;
+    text-align:center;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+.category-overlay h3 {
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    font-weight:400;
+}
+
+.category-overlay span {
+    display:block;
+    margin-top:9px;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+/* PROMOTION */
+
+.promo {
+    background:#211c1c;
+    color:white;
+    text-align:center;
+    padding:65px 20px;
+}
+
+.promo h2 {
     font-family:'Playfair Display',serif;
     font-size:43px;
     font-weight:400;
     margin:12px 0;
 }
 
-.section-heading p {
-    color:var(--gray);
+.promo p {
+    color:#ccc;
     font-size:13px;
+    margin-bottom:25px;
 }
 
-/* Categories */
-.category-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
+/* SHOP SECTION */
+
+.shop-section {
+    background:#faf7f3;
 }
 
-.category {
+.shop-tools {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.search-box {
     position:relative;
-    height:410px;
-    overflow:hidden;
-    cursor:pointer;
+    width:270px;
 }
 
-.category img {
+.search-box input {
     width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:transform .7s;
+    padding:13px 40px 13px 15px;
+    border:1px solid #ddd;
+    background:white;
+    outline:none;
 }
 
-.category:hover img { transform:scale(1.07); }
-
-.category-info {
+.search-box i {
     position:absolute;
-    bottom:0;
-    width:100%;
-    padding:35px 15px 25px;
-    text-align:center;
-    color:white;
-    background:linear-gradient(transparent,rgba(0,0,0,.7));
+    right:15px;
+    top:14px;
+    color:#888;
 }
 
-.category-info h3 {
-    font-family:'Playfair Display',serif;
-    font-size:25px;
-    font-weight:400;
+.shop-tools select {
+    padding:13px 15px;
+    border:1px solid #ddd;
+    background:white;
+    outline:none;
 }
 
-.category-info span {
+.filter-buttons {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+}
+
+.filter-btn {
+    padding:10px 17px;
+    background:white;
+    border:1px solid #ddd;
     font-size:10px;
-    letter-spacing:2px;
-    display:block;
-    margin-top:10px;
+    letter-spacing:1px;
+    transition:.3s;
 }
 
-/* Product */
-.products {
-    background:var(--cream);
+.filter-btn.active,
+.filter-btn:hover {
+    background:#211c1c;
+    color:white;
+    border-color:#211c1c;
 }
+
+.product-count {
+    color:#888;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+/* PRODUCTS */
 
 .product-grid {
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    gap:25px;
+    gap:27px 18px;
 }
 
-.product-card { position:relative; }
+.product-card {
+    background:white;
+    position:relative;
+    transition:.3s;
+}
 
-.product-img {
-    height:390px;
+.product-image {
+    height:340px;
     overflow:hidden;
     position:relative;
     background:#eee;
 }
 
-.product-img img {
-    width:100%;
+.product-image img {
     height:100%;
-    object-fit:cover;
     transition:.5s;
 }
 
-.product-card:hover .product-img img {
-    transform:scale(1.05);
+.product-card:hover .product-image img {
+    transform:scale(1.06);
 }
 
-.product-label {
+.product-tag {
     position:absolute;
-    top:15px;
-    left:15px;
+    top:12px;
+    left:12px;
     background:white;
-    padding:7px 12px;
-    font-size:9px;
+    padding:7px 10px;
+    font-size:8px;
     letter-spacing:1px;
 }
 
-.heart {
+.wishlist {
     position:absolute;
-    top:15px;
-    right:15px;
+    right:12px;
+    top:12px;
+    width:34px;
+    height:34px;
     background:white;
     border:0;
-    width:35px;
-    height:35px;
     border-radius:50%;
 }
 
-.heart.active { color:#c44; }
+.wishlist.active {
+    color:#c44;
+}
+
+.quick-view {
+    position:absolute;
+    bottom:45px;
+    left:10px;
+    right:10px;
+    padding:10px;
+    background:white;
+    border:0;
+    font-size:10px;
+    opacity:0;
+    transition:.3s;
+}
+
+.product-card:hover .quick-view {
+    opacity:1;
+}
 
 .add-cart {
     position:absolute;
@@ -314,119 +468,155 @@ header {
     left:0;
     width:100%;
     padding:13px;
-    background:rgba(25,20,20,.9);
-    color:white;
     border:0;
-    font-size:11px;
+    background:#211c1c;
+    color:white;
+    font-size:10px;
     letter-spacing:2px;
-    opacity:0;
-    transition:.3s;
 }
 
-.product-card:hover .add-cart { opacity:1; }
-
-.product-info { padding:17px 0; }
+.product-info {
+    padding:15px 10px 18px;
+}
 
 .product-info h3 {
-    font-size:13px;
+    font-size:12px;
     font-weight:500;
     margin-bottom:8px;
 }
 
-.product-info p {
+.product-info .price {
     font-size:13px;
+    font-weight:700;
     color:var(--rose);
-    font-weight:bold;
 }
 
 .old-price {
     text-decoration:line-through;
     color:#999;
-    margin-left:8px;
     font-weight:400;
+    margin-left:7px;
 }
 
-/* Brand story */
+.product-info .category-name {
+    color:#999;
+    font-size:10px;
+    margin-bottom:7px;
+}
+
+.no-products {
+    grid-column:1/-1;
+    text-align:center;
+    padding:80px 20px;
+    color:#777;
+}
+
+/* PAGINATION */
+
+.pagination {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:50px;
+}
+
+.pagination button {
+    padding:12px 18px;
+    background:white;
+    border:1px solid #ddd;
+}
+
+.pagination button.active {
+    background:#211c1c;
+    color:white;
+}
+
+/* STORY */
+
 .story {
     display:grid;
     grid-template-columns:1fr 1fr;
-    min-height:570px;
-    background:#f4e8e4;
+    background:#f3e7e3;
 }
 
 .story-image {
-    min-height:570px;
+    min-height:560px;
     background:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85') center/cover;
 }
 
 .story-content {
+    padding:80px 12%;
     display:flex;
     flex-direction:column;
     justify-content:center;
-    padding:70px 12%;
 }
 
 .story-content small {
-    letter-spacing:4px;
     color:var(--rose);
+    letter-spacing:4px;
 }
 
 .story-content h2 {
     font-family:'Playfair Display',serif;
-    font-size:48px;
+    font-size:49px;
     font-weight:400;
     margin:20px 0;
 }
 
 .story-content p {
-    font-size:14px;
-    color:#665b58;
+    font-size:13px;
     line-height:2;
+    color:#665b58;
     margin-bottom:25px;
 }
 
-/* Editorial */
-.editorial {
-    padding:100px 7%;
+/* FEATURES */
+
+.features {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:50px 6%;
+    border-bottom:1px solid #eee;
+}
+
+.feature {
     text-align:center;
-    background:#211c1c;
-    color:white;
+    padding:20px;
 }
 
-.editorial h2 {
-    font-family:'Playfair Display',serif;
-    font-size:48px;
-    font-weight:400;
-    margin:15px 0;
+.feature i {
+    font-size:25px;
+    color:var(--rose);
+    margin-bottom:15px;
 }
 
-.editorial p {
-    color:#d5c9c4;
-    margin-bottom:30px;
+.feature h4 {
+    font-size:12px;
+    margin-bottom:8px;
 }
 
-.editorial .btn {
-    background:white;
-    color:#211c1c;
-    border-color:white;
+.feature p {
+    font-size:11px;
+    color:#888;
 }
 
-/* Testimonials */
+/* REVIEWS */
+
 .reviews {
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:25px;
+    gap:20px;
 }
 
 .review {
     padding:35px;
-    background:var(--cream);
+    background:#faf6f1;
     text-align:center;
 }
 
 .stars {
-    color:#c58d59;
-    margin-bottom:18px;
+    color:#c49a63;
+    margin-bottom:15px;
 }
 
 .review p {
@@ -437,54 +627,56 @@ header {
 
 .review h4 {
     margin-top:20px;
-    font-size:11px;
+    font-size:10px;
     letter-spacing:2px;
 }
 
-/* Newsletter */
+/* NEWSLETTER */
+
 .newsletter {
-    background:#f4e8e4;
-    padding:75px 15px;
+    padding:80px 15px;
     text-align:center;
+    background:#f3e7e3;
 }
 
 .newsletter h2 {
     font-family:'Playfair Display',serif;
-    font-size:38px;
+    font-size:42px;
     font-weight:400;
     margin-bottom:15px;
 }
 
 .newsletter p {
-    font-size:13px;
+    font-size:12px;
     color:#777;
     margin-bottom:25px;
 }
 
 .newsletter form {
     display:flex;
-    max-width:480px;
+    max-width:470px;
     margin:auto;
 }
 
 .newsletter input {
     flex:1;
+    min-width:0;
     padding:16px;
     border:1px solid #ddd;
     outline:none;
-    min-width:0;
 }
 
 .newsletter button {
+    padding:0 25px;
     background:#211c1c;
     color:white;
     border:0;
-    padding:0 25px;
-    font-size:11px;
+    font-size:10px;
     letter-spacing:1px;
 }
 
-/* Footer */
+/* FOOTER */
+
 footer {
     background:#171414;
     color:white;
@@ -500,24 +692,27 @@ footer {
 
 .footer-logo {
     font-family:'Playfair Display',serif;
-    font-size:35px;
+    font-size:36px;
     letter-spacing:5px;
 }
 
 .footer-col h4 {
-    font-size:12px;
+    font-size:11px;
     letter-spacing:2px;
-    margin-bottom:22px;
+    margin-bottom:20px;
 }
 
-.footer-col p, .footer-col a {
-    display:block;
+.footer-col p,
+.footer-col a {
     color:#b8aeaa;
-    font-size:12px;
+    font-size:11px;
     line-height:2.5;
+    display:block;
 }
 
-.footer-col a:hover { color:white; }
+.footer-col a:hover {
+    color:white;
+}
 
 .social {
     display:flex;
@@ -525,55 +720,239 @@ footer {
     margin-top:20px;
 }
 
-.social a { font-size:18px; }
+.social a {
+    font-size:18px;
+}
 
 .copyright {
     border-top:1px solid #393333;
     padding-top:25px;
     text-align:center;
     color:#aaa;
-    font-size:11px;
+    font-size:10px;
     letter-spacing:1px;
 }
 
-/* Cart notification */
+/* MODAL */
+
+.modal {
+    display:none;
+    position:fixed;
+    z-index:2000;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show {
+    display:flex;
+}
+
+.modal-content {
+    background:white;
+    width:100%;
+    max-width:750px;
+    max-height:90vh;
+    overflow:auto;
+    position:relative;
+    padding:30px;
+}
+
+.close-modal {
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:24px;
+    background:none;
+    border:0;
+}
+
+.modal-product {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.modal-product img {
+    height:400px;
+}
+
+.modal-details {
+    padding:35px 10px;
+}
+
+.modal-details h2 {
+    font-family:'Playfair Display',serif;
+    font-size:29px;
+    font-weight:400;
+    margin-bottom:15px;
+}
+
+.modal-details p {
+    font-size:13px;
+    line-height:1.8;
+    color:#777;
+    margin-bottom:15px;
+}
+
+.modal-details select {
+    width:100%;
+    padding:13px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+}
+
+/* CART SIDEBAR */
+
+.cart-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:3000;
+    display:none;
+}
+
+.cart-overlay.show {
+    display:block;
+}
+
+.cart-panel {
+    position:fixed;
+    right:-450px;
+    top:0;
+    height:100%;
+    width:400px;
+    max-width:90%;
+    background:white;
+    z-index:3001;
+    padding:25px;
+    transition:.4s;
+    overflow:auto;
+}
+
+.cart-panel.show {
+    right:0;
+}
+
+.cart-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:20px;
+    border-bottom:1px solid #eee;
+}
+
+.cart-header h2 {
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+}
+
+.cart-close {
+    background:none;
+    border:0;
+    font-size:22px;
+}
+
+.cart-item {
+    display:flex;
+    gap:15px;
+    padding:20px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item img {
+    width:80px;
+    height:100px;
+}
+
+.cart-item h4 {
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.cart-item p {
+    color:var(--rose);
+    font-size:12px;
+}
+
+.remove-item {
+    margin-top:10px;
+    background:none;
+    border:0;
+    color:#999;
+    font-size:11px;
+}
+
+.cart-total {
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+    font-size:15px;
+    font-weight:700;
+}
+
+.checkout {
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    background:#211c1c;
+    color:white;
+    border:0;
+    letter-spacing:2px;
+}
+
+.empty-cart {
+    text-align:center;
+    padding:60px 0;
+    color:#888;
+}
+
+/* TOAST */
+
 .toast {
     position:fixed;
     bottom:25px;
     right:25px;
+    padding:16px 25px;
     background:#211c1c;
     color:white;
-    padding:17px 25px;
-    font-size:13px;
-    z-index:2000;
+    font-size:12px;
+    z-index:5000;
     transform:translateY(100px);
     transition:.3s;
 }
 
-.toast.show { transform:translateY(0); }
-
-.cart-count {
-    background:var(--rose);
-    color:white;
-    font-size:9px;
-    padding:3px 6px;
-    border-radius:50%;
-    vertical-align:top;
+.toast.show {
+    transform:translateY(0);
 }
 
-/* Responsive */
-@media(max-width:1000px) {
-    .category-grid,.product-grid {
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .product-grid {
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .category-grid {
         grid-template-columns:repeat(2,1fr);
     }
-    .nav-links { gap:15px; }
-    .product-img { height:350px; }
 }
 
-@media(max-width:700px) {
-    .navbar { height:70px; }
-    .logo { font-size:27px; }
-    .menu-btn { display:block; }
+@media(max-width:750px) {
+    .navbar {
+        height:70px;
+    }
+
+    .menu-btn {
+        display:block;
+    }
+
+    .logo {
+        font-size:26px;
+    }
+
     .nav-links {
         display:none;
         position:absolute;
@@ -581,58 +960,147 @@ footer {
         left:0;
         width:100%;
         background:white;
-        flex-direction:column;
         padding:25px;
-        gap:22px;
+        flex-direction:column;
+        align-items:flex-start;
     }
-    .nav-links.show { display:flex; }
-    .nav-icons { gap:15px; }
+
+    .nav-links.show {
+        display:flex;
+    }
+
     .hero {
         min-height:550px;
         height:75vh;
         padding:0 7%;
         background-position:60% center;
     }
-    .hero h1 { font-size:48px; }
-    .section { padding:65px 5%; }
-    .section-heading h2 { font-size:34px; }
-    .category-grid { gap:12px; }
-    .category { height:290px; }
-    .category-info h3 { font-size:20px; }
-    .product-grid { gap:12px; }
-    .product-img { height:260px; }
-    .add-cart { opacity:1; padding:10px 4px; font-size:9px; }
-    .story { grid-template-columns:1fr; }
-    .story-image { min-height:400px; }
-    .story-content { padding:55px 8%; }
-    .story-content h2 { font-size:38px; }
-    .reviews { grid-template-columns:1fr; }
-    .footer-grid { grid-template-columns:1fr 1fr; }
-    .editorial h2 { font-size:36px; }
+
+    .hero h1 {
+        font-size:51px;
+    }
+
+    .section {
+        padding:65px 5%;
+    }
+
+    .section-title h2 {
+        font-size:34px;
+    }
+
+    .product-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:15px 10px;
+    }
+
+    .product-image {
+        height:270px;
+    }
+
+    .quick-view {
+        opacity:1;
+    }
+
+    .story {
+        grid-template-columns:1fr;
+    }
+
+    .story-image {
+        min-height:400px;
+    }
+
+    .story-content {
+        padding:60px 8%;
+    }
+
+    .story-content h2 {
+        font-size:38px;
+    }
+
+    .features {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .reviews {
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .modal-product {
+        grid-template-columns:1fr;
+    }
+
+    .modal-product img {
+        height:300px;
+    }
 }
 
-@media(max-width:400px) {
-    .category { height:240px; }
-    .product-img { height:220px; }
-    .footer-grid { grid-template-columns:1fr; }
+@media(max-width:450px) {
+    .category-grid {
+        gap:10px;
+    }
+
+    .category-card {
+        height:250px;
+    }
+
+    .category-overlay h3 {
+        font-size:19px;
+    }
+
+    .product-image {
+        height:220px;
+    }
+
+    .product-info h3 {
+        font-size:11px;
+    }
+
+    .shop-tools {
+        align-items:stretch;
+    }
+
+    .search-box {
+        width:100%;
+    }
+
+    .shop-tools select {
+        flex:1;
+    }
+
+    .footer-grid {
+        grid-template-columns:1fr;
+    }
+
+    .newsletter form {
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .newsletter button {
+        padding:15px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Announcement -->
 <div class="announcement">
-    COMPLIMENTARY SHIPPING ON ORDERS ABOVE NPR 5,000
+    WELCOME TO SMRITI FASHION HOUSE | FREE SHIPPING ABOVE NPR 5,000
 </div>
 
-<!-- Navbar -->
 <header>
 <nav class="navbar">
 
-    <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    <div class="menu-btn">
+        <i class="fas fa-bars"></i>
+    </div>
 
-    <a href="#" class="logo">
+    <a href="#home" class="logo">
         SMRITI
         <span>FASHION HOUSE</span>
     </a>
@@ -640,259 +1108,213 @@ footer {
     <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#collections">Collections</a></li>
-        <li><a href="#shop">Shop</a></li>
+        <li><a href="#shop">Shop All</a></li>
         <li><a href="#story">Our Story</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
 
     <div class="nav-icons">
         <a href="#shop"><i class="fas fa-search"></i></a>
-        <a href="#contact"><i class="far fa-user"></i></a>
-        <a href="#shop"><i class="fas fa-shopping-bag"></i>
+        <i class="far fa-user"></i>
+        <div class="cart-icon" id="openCart">
+            <i class="fas fa-shopping-bag"></i>
             <span class="cart-count" id="cartCount">0</span>
-        </a>
+        </div>
     </div>
 
 </nav>
 </header>
 
-<!-- Hero -->
 <section class="hero" id="home">
     <div class="hero-content">
-        <small>THE NEW ERA OF ELEGANCE</small>
-        <h1>Wear Your<br>Confidence.</h1>
-        <p>Discover fashion that celebrates your individuality.</p>
-        <a href="#shop" class="btn">Explore Collection &nbsp; →</a>
+        <small>THE NEW ERA OF FEMININE ELEGANCE</small>
+        <h1>Style That<br>Speaks You.</h1>
+        <p>Discover your signature look with SMRITI.</p>
+        <a href="#shop" class="btn">SHOP COLLECTION →</a>
     </div>
 </section>
 
-<!-- Categories -->
 <section class="section" id="collections">
 
-    <div class="section-heading">
-        <small>CURATED FOR YOU</small>
-        <h2>Explore Our Collections</h2>
-        <p>Find your signature style with SMRITI.</p>
+    <div class="section-title">
+        <small>EXPLORE SMRITI</small>
+        <h2>Shop By Category</h2>
+        <p>Everything you love, all in one place.</p>
     </div>
 
     <div class="category-grid">
 
-        <a href="#shop" class="category">
-            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" alt="Dresses">
-            <div class="category-info">
+        <a href="#shop" class="category-card" data-category="Co-ord Sets">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85">
+            <div class="category-overlay">
+                <h3>Co-ord Sets</h3>
+                <span>DISCOVER →</span>
+            </div>
+        </a>
+
+        <a href="#shop" class="category-card" data-category="Dresses">
+            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85">
+            <div class="category-overlay">
                 <h3>One Pieces</h3>
-                <span>SHOP NOW →</span>
+                <span>DISCOVER →</span>
             </div>
         </a>
 
-        <a href="#shop" class="category">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Tops and pants">
-            <div class="category-info">
-                <h3>Tops & Pants</h3>
-                <span>SHOP NOW →</span>
+        <a href="#shop" class="category-card" data-category="Tops">
+            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85">
+            <div class="category-overlay">
+                <h3>Tops & Corsets</h3>
+                <span>DISCOVER →</span>
             </div>
         </a>
 
-        <a href="#shop" class="category">
-            <img src="https://images.unsplash.com/photo-1548624149-f3a4a9f5f2a5?auto=format&fit=crop&w=700&q=85" alt="Long coats">
-            <div class="category-info">
-                <h3>Long Coats</h3>
-                <span>SHOP NOW →</span>
-            </div>
-        </a>
-
-        <a href="#shop" class="category">
-            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" alt="Saree">
-            <div class="category-info">
+        <a href="#shop" class="category-card" data-category="Sarees">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85">
+            <div class="category-overlay">
                 <h3>Drape Sarees</h3>
-                <span>SHOP NOW →</span>
+                <span>DISCOVER →</span>
             </div>
         </a>
 
     </div>
 </section>
 
-<!-- Products -->
-<section class="section products" id="shop">
-
-    <div class="section-heading">
-        <small>THE SMRITI EDIT</small>
-        <h2>Trending This Season</h2>
-        <p>Timeless silhouettes. Contemporary attitude.</p>
-    </div>
-
-    <div class="product-grid">
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85" alt="Elegant dress">
-                <span class="product-label">BESTSELLER</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Midnight Elegance Dress</h3>
-                <p>NPR 4,500 <span class="old-price">NPR 5,500</span></p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" alt="Fashion coat">
-                <span class="product-label">NEW ARRIVAL</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Classic Beige Long Coat</h3>
-                <p>NPR 6,800</p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=85" alt="Women's outfit">
-                <span class="product-label">TRENDING</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Modern Co-ord Set</h3>
-                <p>NPR 3,900</p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" alt="Drape saree">
-                <span class="product-label">EXCLUSIVE</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Luxury Drape Saree</h3>
-                <p>NPR 7,500</p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85" alt="Party outfit">
-                <span class="product-label">PARTY EDIT</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Rose Gold Party Dress</h3>
-                <p>NPR 5,200</p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85" alt="Women's top">
-                <span class="product-label">NEW</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Everyday Chic Top</h3>
-                <p>NPR 2,200</p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85" alt="Fashion co-ord">
-                <span class="product-label">TRENDING</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Premium Pants Collection</h3>
-                <p>NPR 3,400</p>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <div class="product-img">
-                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85" alt="Floral one piece">
-                <span class="product-label">LIMITED EDITION</span>
-                <button class="heart"><i class="far fa-heart"></i></button>
-                <button class="add-cart">ADD TO BAG +</button>
-            </div>
-            <div class="product-info">
-                <h3>Floral Summer One Piece</h3>
-                <p>NPR 3,800</p>
-            </div>
-        </div>
-
-    </div>
+<section class="promo">
+    <small style="letter-spacing:4px;color:#d6a6a1;">SMRITI EXCLUSIVE</small>
+    <h2>New Season. New Attitude.</h2>
+    <p>Find your next favourite outfit today.</p>
+    <a href="#shop" class="btn" style="background:white;color:black;border-color:white;">EXPLORE NOW</a>
 </section>
 
-<!-- Brand Story -->
+<section class="section shop-section" id="shop">
+
+    <div class="section-title">
+        <small>THE SMRITI EDIT</small>
+        <h2>Our Fashion Collection</h2>
+        <p>Curated pieces for every moment and every mood.</p>
+    </div>
+
+    <div class="shop-tools">
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search your favourite style...">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <select id="sortProducts">
+            <option value="default">Sort By: Featured</option>
+            <option value="low">Price: Low To High</option>
+            <option value="high">Price: High To Low</option>
+            <option value="name">Name: A To Z</option>
+        </select>
+
+    </div>
+
+    <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-filter="All">ALL PRODUCTS</button>
+        <button class="filter-btn" data-filter="Co-ord Sets">CO-ORD SETS</button>
+        <button class="filter-btn" data-filter="Corsets">CORSETS</button>
+        <button class="filter-btn" data-filter="Dresses">ONE PIECES</button>
+        <button class="filter-btn" data-filter="Tops">TOPS</button>
+        <button class="filter-btn" data-filter="Pants">PANTS</button>
+        <button class="filter-btn" data-filter="Jeans">JEANS</button>
+        <button class="filter-btn" data-filter="Coats">LONG COATS</button>
+        <button class="filter-btn" data-filter="Party Wear">PARTY WEAR</button>
+        <button class="filter-btn" data-filter="Sarees">SAREES</button>
+        <button class="filter-btn" data-filter="Gowns">GOWNS</button>
+        <button class="filter-btn" data-filter="Skirts">SKIRTS</button>
+        <button class="filter-btn" data-filter="Ethnic Wear">ETHNIC WEAR</button>
+    </div>
+
+    <div class="product-count" id="productCount"></div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="pagination" id="pagination"></div>
+
+</section>
+
 <section class="story" id="story">
 
     <div class="story-image"></div>
 
     <div class="story-content">
-        <small>THE STORY OF SMRITI</small>
-        <h2>Fashion Is More Than What You Wear.</h2>
+        <small>OUR PHILOSOPHY</small>
+        <h2>Fashion Is Your Own Beautiful Story.</h2>
         <p>
-            SMRITI is a celebration of modern women, timeless elegance
-            and fearless individuality. We believe every woman deserves
-            to feel beautiful, powerful and confident in her own style.
-            From everyday essentials to unforgettable statement pieces,
-            every design tells a story.
+            SMRITI is created for women who believe in expressing
+            themselves through fashion. We bring together contemporary
+            silhouettes, elegant details and timeless sophistication.
+            From everyday essentials to statement occasion wear,
+            discover fashion that makes you feel extraordinary.
         </p>
-        <a href="#collections" class="btn">Discover Our World →</a>
+        <a href="#shop" class="btn">EXPLORE OUR WORLD →</a>
     </div>
 
 </section>
 
-<!-- Editorial -->
-<section class="editorial">
-    <small style="letter-spacing:4px;color:#d6a6a1;">THE NEW COLLECTION 2026</small>
-    <h2>Elegance Never Goes Out of Style.</h2>
-    <p>Designed for her. Inspired by confidence. Made to be remembered.</p>
-    <a href="#shop" class="btn">Shop The Collection</a>
+<section class="features">
+
+    <div class="feature">
+        <i class="fas fa-truck"></i>
+        <h4>FAST DELIVERY</h4>
+        <p>Delivery across Nepal</p>
+    </div>
+
+    <div class="feature">
+        <i class="fas fa-heart"></i>
+        <h4>QUALITY FASHION</h4>
+        <p>Carefully selected designs</p>
+    </div>
+
+    <div class="feature">
+        <i class="fas fa-shield-alt"></i>
+        <h4>SECURE SHOPPING</h4>
+        <p>Safe shopping experience</p>
+    </div>
+
+    <div class="feature">
+        <i class="fas fa-headset"></i>
+        <h4>SUPPORT</h4>
+        <p>Here to help you</p>
+    </div>
+
 </section>
 
-<!-- Customer Reviews -->
 <section class="section">
 
-    <div class="section-heading">
-        <small>LOVE FROM OUR CUSTOMERS</small>
-        <h2>What They Say</h2>
+    <div class="section-title">
+        <small>CUSTOMER LOVE</small>
+        <h2>What Our Customers Say</h2>
     </div>
 
     <div class="reviews">
 
         <div class="review">
             <div class="stars">★★★★★</div>
-            <p>"Absolutely loved the quality and design. SMRITI makes me feel so confident and elegant!"</p>
-            <h4>— OUR HAPPY CUSTOMER</h4>
+            <p>"Beautiful designs and such elegant quality. I absolutely love my SMRITI outfit!"</p>
+            <h4>HAPPY CUSTOMER</h4>
         </div>
 
         <div class="review">
             <div class="stars">★★★★★</div>
-            <p>"Beautiful outfits, amazing fitting and such a classy collection. Definitely shopping again!"</p>
-            <h4>— OUR HAPPY CUSTOMER</h4>
+            <p>"The collection is stylish, modern and perfect for every occasion."</p>
+            <h4>HAPPY CUSTOMER</h4>
         </div>
 
         <div class="review">
             <div class="stars">★★★★★</div>
-            <p>"The perfect blend of modern fashion and elegance. Every piece feels special."</p>
-            <h4>— OUR HAPPY CUSTOMER</h4>
+            <p>"Amazing fashion collection. I love the modern and feminine designs."</p>
+            <h4>HAPPY CUSTOMER</h4>
         </div>
 
     </div>
+
 </section>
 
-<!-- Newsletter -->
 <section class="newsletter">
-    <h2>Stay In Style.</h2>
-    <p>Subscribe to discover new arrivals, exclusive offers and fashion inspiration.</p>
+    <h2>Join The SMRITI Club.</h2>
+    <p>Get updates about new collections, special launches and exclusive offers.</p>
 
     <form id="newsletterForm">
         <input type="email" placeholder="Enter your email address" required>
@@ -900,7 +1322,6 @@ footer {
     </form>
 </section>
 
-<!-- Footer -->
 <footer id="contact">
 
     <div class="footer-grid">
@@ -908,41 +1329,41 @@ footer {
         <div class="footer-col">
             <div class="footer-logo">SMRITI</div>
             <p style="margin-top:15px;">
-                A modern fashion destination for women who love
-                elegance, confidence and individuality.
+                Contemporary fashion for modern women.
+                Discover confidence, beauty and elegance with SMRITI.
             </p>
 
             <div class="social">
-                <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.pinterest.com/" target="_blank"><i class="fab fa-pinterest-p"></i></a>
-                <a href="https://www.tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://pinterest.com/" target="_blank"><i class="fab fa-pinterest"></i></a>
+                <a href="https://tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i></a>
             </div>
         </div>
 
         <div class="footer-col">
-            <h4>EXPLORE</h4>
-            <a href="#home">Home</a>
-            <a href="#collections">Collections</a>
+            <h4>SHOP</h4>
             <a href="#shop">New Arrivals</a>
-            <a href="#story">About Us</a>
+            <a href="#shop">Best Sellers</a>
+            <a href="#shop">Party Wear</a>
+            <a href="#shop">Ethnic Collection</a>
         </div>
 
         <div class="footer-col">
-            <h4>CUSTOMER CARE</h4>
+            <h4>HELP</h4>
             <a href="#contact">Shipping Policy</a>
-            <a href="#contact">Return & Exchange</a>
+            <a href="#contact">Return Policy</a>
             <a href="#contact">Size Guide</a>
             <a href="#contact">FAQs</a>
         </div>
 
         <div class="footer-col">
-            <h4>GET IN TOUCH</h4>
+            <h4>CONTACT US</h4>
             <p>Nepal</p>
-            <p>Email: hello@smritifashion.com</p>
-            <p>Phone: +977 9800000000</p>
+            <p>hello@smritifashion.com</p>
+            <p>+977 9800000000</p>
             <a href="https://wa.me/9779800000000" target="_blank">
-                <i class="fab fa-whatsapp"></i> WhatsApp Us
+                <i class="fab fa-whatsapp"></i> Chat With Us
             </a>
         </div>
 
@@ -954,74 +1375,1033 @@ footer {
 
 </footer>
 
-<div class="toast" id="toast">Added to your shopping bag!</div>
+<!-- PRODUCT DETAILS MODAL -->
+
+<div class="modal" id="productModal">
+    <div class="modal-content">
+
+        <button class="close-modal">&times;</button>
+
+        <div class="modal-product">
+            <img id="modalImage" src="" alt="Product">
+
+            <div class="modal-details">
+                <small id="modalCategory"></small>
+                <h2 id="modalName"></h2>
+                <h3 id="modalPrice"></h3>
+
+                <p>
+                    Discover contemporary elegance with this SMRITI
+                    fashion piece. Designed for style, confidence and comfort.
+                </p>
+
+                <label>Select Size</label>
+                <select id="modalSize">
+                    <option value="">Choose Size</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="btn" id="modalAddCart">
+                    ADD TO BAG
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SHOPPING CART -->
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h2>Your Shopping Bag</h2>
+        <button class="cart-close" id="closeCart">&times;</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <span>Subtotal</span>
+        <span id="cartTotal">NPR 0</span>
+    </div>
+
+    <button class="checkout" id="checkoutBtn">
+        PROCEED TO CHECKOUT
+    </button>
+
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-$(document).ready(function() {
 
-    // Mobile menu
-    $('.menu-btn').click(function() {
-        $('.nav-links').toggleClass('show');
-        $(this).find('i').toggleClass('fa-bars fa-times');
-    });
+/* =====================================
+   SMRITI FASHION PRODUCT DATABASE
+===================================== */
 
-    // Close mobile menu after clicking link
-    $('.nav-links a').click(function() {
-        $('.nav-links').removeClass('show');
-        $('.menu-btn i').removeClass('fa-times').addClass('fa-bars');
-    });
+const products = [
 
-    // Shopping cart
-    let cartCount = 0;
+{
+id:1,
+name:"Classic Black Corset Top",
+category:"Corsets",
+price:2200,
+oldPrice:2800,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
 
-    $('.add-cart').click(function() {
-        cartCount++;
-        $('#cartCount').text(cartCount);
+{
+id:2,
+name:"Luxury Beige Co-ord Set",
+category:"Co-ord Sets",
+price:4500,
+oldPrice:5200,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
 
-        let productName = $(this)
-            .closest('.product-card')
-            .find('.product-info h3').text();
+{
+id:3,
+name:"Midnight Black One Piece",
+category:"Dresses",
+price:3800,
+oldPrice:4500,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
 
-        $('#toast').text(productName + ' added to your bag!').addClass('show');
+{
+id:4,
+name:"Premium White Wide Leg Pants",
+category:"Pants",
+price:2800,
+oldPrice:3300,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
 
-        setTimeout(function() {
-            $('#toast').removeClass('show');
-        }, 2500);
-    });
+{
+id:5,
+name:"Elegant Floral Summer Dress",
+category:"Dresses",
+price:3500,
+oldPrice:4200,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
 
-    // Wishlist
-    $('.heart').click(function() {
-        $(this).toggleClass('active');
+{
+id:6,
+name:"Luxury Long Beige Coat",
+category:"Coats",
+price:6800,
+oldPrice:7500,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+},
 
-        let icon = $(this).find('i');
-        icon.toggleClass('far fas');
-    });
+{
+id:7,
+name:"Rose Gold Party Dress",
+category:"Party Wear",
+price:5200,
+oldPrice:6000,
+tag:"PARTY EDIT",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
 
-    // Newsletter
-    $('#newsletterForm').submit(function(e) {
-        e.preventDefault();
+{
+id:8,
+name:"Luxury Drape Saree",
+category:"Sarees",
+price:7500,
+oldPrice:8500,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
 
-        let email = $(this).find('input').val();
+{
+id:9,
+name:"Satin Champagne Top",
+category:"Tops",
+price:1900,
+oldPrice:2400,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
 
-        alert('Thank you for subscribing to SMRITI!');
+{
+id:10,
+name:"Modern Denim Jeans",
+category:"Jeans",
+price:3200,
+oldPrice:3900,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+},
 
-        $(this).trigger('reset');
-    });
+{
+id:11,
+name:"Elegant Evening Gown",
+category:"Gowns",
+price:8500,
+oldPrice:9500,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
 
-    // Smooth scrolling
-    $('a[href^="#"]').on('click', function(e) {
-        let target = $(this).attr('href');
+{
+id:12,
+name:"Premium Pleated Skirt",
+category:"Skirts",
+price:2600,
+oldPrice:3200,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
 
-        if (target !== '#' && $(target).length) {
-            e.preventDefault();
+{
+id:13,
+name:"Modern Black Co-ord Set",
+category:"Co-ord Sets",
+price:4200,
+oldPrice:4900,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
 
-            $('html, body').animate({
-                scrollTop: $(target).offset().top - 80
-            }, 600);
+{
+id:14,
+name:"Structured White Corset",
+category:"Corsets",
+price:2400,
+oldPrice:2900,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:15,
+name:"Elegant Burgundy One Piece",
+category:"Dresses",
+price:4100,
+oldPrice:4800,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:16,
+name:"Classic Black Trousers",
+category:"Pants",
+price:2700,
+oldPrice:3200,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:17,
+name:"Premium Silk Party Dress",
+category:"Party Wear",
+price:5900,
+oldPrice:6800,
+tag:"PARTY EDIT",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:18,
+name:"Traditional Modern Saree",
+category:"Sarees",
+price:6800,
+oldPrice:7500,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:19,
+name:"Oversized Winter Coat",
+category:"Coats",
+price:7200,
+oldPrice:8000,
+tag:"WINTER EDIT",
+image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:20,
+name:"Casual Summer Top",
+category:"Tops",
+price:1700,
+oldPrice:2100,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:21,
+name:"Blue Straight Fit Jeans",
+category:"Jeans",
+price:3100,
+oldPrice:3600,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:22,
+name:"Luxury Pink Evening Gown",
+category:"Gowns",
+price:9200,
+oldPrice:10500,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:23,
+name:"Satin Midi Skirt",
+category:"Skirts",
+price:2900,
+oldPrice:3400,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:24,
+name:"Ethnic Fusion Outfit",
+category:"Ethnic Wear",
+price:5500,
+oldPrice:6200,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+}
+
+];
+
+/* =====================================
+   GENERATE 100+ PRODUCTS
+   Add actual product records here.
+   This creates demo catalogue entries.
+===================================== */
+
+const extraNames = {
+"Co-ord Sets":[
+"Luxury Co-ord Set",
+"Chic Two Piece Set",
+"Premium Lounge Set",
+"Minimalist Co-ord",
+"Elegant Summer Set",
+"Modern Tailored Set",
+"Soft Neutral Co-ord",
+"Designer Evening Set"
+],
+
+"Corsets":[
+"Structured Corset Top",
+"Satin Corset",
+"Classic White Corset",
+"Romantic Lace Corset",
+"Modern Denim Corset",
+"Premium Black Corset"
+],
+
+"Dresses":[
+"Floral Midi Dress",
+"Elegant Maxi Dress",
+"Summer One Piece",
+"Classic Shirt Dress",
+"Minimalist Mini Dress",
+"Printed Wrap Dress",
+"Satin Slip Dress",
+"Luxury Long Dress"
+],
+
+"Tops":[
+"Classic Everyday Top",
+"Premium Satin Blouse",
+"Off Shoulder Top",
+"Minimal White Shirt",
+"Elegant Evening Top",
+"Statement Sleeve Top",
+"Basic Ribbed Top"
+],
+
+"Pants":[
+"Wide Leg Trousers",
+"Tailored Formal Pants",
+"Palazzo Pants",
+"Premium Straight Pants",
+"High Waist Pants",
+"Relaxed Fit Trousers"
+],
+
+"Jeans":[
+"Straight Fit Denim",
+"Wide Leg Denim",
+"Classic Blue Jeans",
+"High Waist Jeans",
+"Baggy Denim Jeans"
+],
+
+"Coats":[
+"Classic Long Coat",
+"Premium Wool Coat",
+"Winter Statement Coat",
+"Elegant Trench Coat",
+"Minimal Beige Coat"
+],
+
+"Party Wear":[
+"Luxury Party Dress",
+"Sequin Evening Dress",
+"Satin Party Outfit",
+"Elegant Cocktail Dress",
+"Statement Party Gown"
+],
+
+"Sarees":[
+"Modern Drape Saree",
+"Luxury Silk Saree",
+"Designer Party Saree",
+"Pre Stitched Saree",
+"Elegant Organza Saree"
+],
+
+"Gowns":[
+"Luxury Evening Gown",
+"Princess Ball Gown",
+"Elegant Reception Gown",
+"Minimal Satin Gown",
+"Statement Bridal Gown"
+],
+
+"Skirts":[
+"Pleated Midi Skirt",
+"Satin Maxi Skirt",
+"Elegant Mini Skirt",
+"Classic Denim Skirt",
+"Statement A Line Skirt"
+],
+
+"Ethnic Wear":[
+"Modern Kurta Set",
+"Elegant Festive Set",
+"Designer Fusion Outfit",
+"Traditional Palazzo Set",
+"Contemporary Ethnic Dress"
+]
+};
+
+const demoImages = [
+"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+];
+
+let nextId = 25;
+
+Object.keys(extraNames).forEach(function(category) {
+
+    extraNames[category].forEach(function(name,index) {
+
+        for(let variation=1;variation<=3;variation++) {
+
+            products.push({
+                id:nextId,
+                name:name + " " + variation,
+                category:category,
+                price:1800 + (nextId*137)%6500,
+                oldPrice:2200 + (nextId*137)%6500,
+                tag:variation===1?"NEW":"TRENDING",
+                image:demoImages[(nextId-25)%demoImages.length]
+            });
+
+            nextId++;
+
         }
+
     });
 
 });
+
+/* =====================================
+   SHOPPING SYSTEM
+===================================== */
+
+let currentFilter = "All";
+let searchText = "";
+let currentPage = 1;
+let perPage = 12;
+let cart = [];
+let selectedProduct = null;
+
+function formatPrice(price) {
+    return "NPR " + price.toLocaleString("en-IN");
+}
+
+function showToast(message) {
+    $("#toast").text(message).addClass("show");
+
+    setTimeout(function() {
+        $("#toast").removeClass("show");
+    },2500);
+}
+
+/* RENDER PRODUCTS */
+
+function renderProducts() {
+
+    let filtered = products.filter(function(product) {
+
+        let matchesCategory =
+            currentFilter === "All" ||
+            product.category === currentFilter;
+
+        let matchesSearch =
+            product.name.toLowerCase().includes(searchText.toLowerCase()) ||
+            product.category.toLowerCase().includes(searchText.toLowerCase());
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    let sorting = $("#sortProducts").val();
+
+    if(sorting === "low") {
+        filtered.sort((a,b)=>a.price-b.price);
+    }
+
+    if(sorting === "high") {
+        filtered.sort((a,b)=>b.price-a.price);
+    }
+
+    if(sorting === "name") {
+        filtered.sort((a,b)=>a.name.localeCompare(b.name));
+    }
+
+    $("#productCount").text(
+        "Showing " + filtered.length + " products"
+    );
+
+    let totalPages = Math.ceil(filtered.length/perPage);
+
+    if(currentPage > totalPages) {
+        currentPage = Math.max(1,totalPages);
+    }
+
+    let start = (currentPage-1)*perPage;
+
+    let visibleProducts = filtered.slice(
+        start,
+        start+perPage
+    );
+
+    let html = "";
+
+    if(visibleProducts.length===0) {
+
+        html = `
+            <div class="no-products">
+                <i class="fas fa-search" style="font-size:35px;margin-bottom:20px;"></i>
+                <h3>No Products Found</h3>
+                <p>Try another category or search keyword.</p>
+            </div>
+        `;
+
+    } else {
+
+        visibleProducts.forEach(function(product) {
+
+            html += `
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            loading="lazy"
+                        >
+
+                        <span class="product-tag">
+                            ${product.tag}
+                        </span>
+
+                        <button
+                            class="wishlist"
+                            data-id="${product.id}"
+                        >
+                            <i class="far fa-heart"></i>
+                        </button>
+
+                        <button
+                            class="quick-view"
+                            data-id="${product.id}"
+                        >
+                            QUICK VIEW
+                        </button>
+
+                        <button
+                            class="add-cart"
+                            data-id="${product.id}"
+                        >
+                            ADD TO BAG +
+                        </button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <div class="category-name">
+                            ${product.category}
+                        </div>
+
+                        <h3>${product.name}</h3>
+
+                        <div class="price">
+                            ${formatPrice(product.price)}
+                            <span class="old-price">
+                                ${formatPrice(product.oldPrice)}
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+        });
+
+    }
+
+    $("#productGrid").html(html);
+
+    renderPagination(totalPages);
+
+}
+
+/* PAGINATION */
+
+function renderPagination(totalPages) {
+
+    let html = "";
+
+    for(let i=1;i<=totalPages;i++) {
+
+        html += `
+            <button
+                class="${i===currentPage?"active":""}"
+                data-page="${i}"
+            >
+                ${i}
+            </button>
+        `;
+
+    }
+
+    $("#pagination").html(html);
+
+}
+
+/* CATEGORY FILTER */
+
+$(document).on("click",".filter-btn",function() {
+
+    $(".filter-btn").removeClass("active");
+
+    $(this).addClass("active");
+
+    currentFilter = $(this).data("filter");
+
+    currentPage = 1;
+
+    renderProducts();
+
+});
+
+/* CATEGORY IMAGE CLICK */
+
+$(".category-card").click(function() {
+
+    let category = $(this).data("category");
+
+    currentFilter = category;
+
+    $(".filter-btn").removeClass("active");
+
+    $('.filter-btn[data-filter="'+category+'"]').addClass("active");
+
+    currentPage = 1;
+
+    renderProducts();
+
+});
+
+/* SEARCH */
+
+$("#searchInput").on("input",function() {
+
+    searchText = $(this).val();
+
+    currentPage = 1;
+
+    renderProducts();
+
+});
+
+/* SORT */
+
+$("#sortProducts").change(function() {
+
+    currentPage = 1;
+
+    renderProducts();
+
+});
+
+/* PAGINATION CLICK */
+
+$(document).on("click","#pagination button",function() {
+
+    currentPage = Number($(this).data("page"));
+
+    renderProducts();
+
+    $("#shop").get(0).scrollIntoView({
+        behavior:"smooth"
+    });
+
+});
+
+/* WISHLIST */
+
+$(document).on("click",".wishlist",function() {
+
+    $(this).toggleClass("active");
+
+    $(this).find("i").toggleClass("far fas");
+
+    showToast(
+        $(this).hasClass("active")
+        ? "Added to wishlist!"
+        : "Removed from wishlist!"
+    );
+
+});
+
+/* QUICK VIEW */
+
+$(document).on("click",".quick-view",function() {
+
+    let id = Number($(this).data("id"));
+
+    let product = products.find(p=>p.id===id);
+
+    selectedProduct = product;
+
+    $("#modalImage").attr("src",product.image);
+
+    $("#modalName").text(product.name);
+
+    $("#modalPrice").text(formatPrice(product.price));
+
+    $("#modalCategory").text(product.category);
+
+    $("#productModal").addClass("show");
+
+});
+
+/* CLOSE MODAL */
+
+$(".close-modal").click(function() {
+
+    $("#productModal").removeClass("show");
+
+});
+
+$("#productModal").click(function(e) {
+
+    if(e.target===this) {
+        $(this).removeClass("show");
+    }
+
+});
+
+/* ADD TO CART */
+
+function addToCart(product,size="M") {
+
+    let existing = cart.find(
+        item=>item.id===product.id && item.size===size
+    );
+
+    if(existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            id:product.id,
+            name:product.name,
+            price:product.price,
+            image:product.image,
+            size:size,
+            quantity:1
+        });
+
+    }
+
+    updateCart();
+
+    showToast(product.name+" added to your bag!");
+
+}
+
+/* PRODUCT GRID ADD */
+
+$(document).on("click",".add-cart",function() {
+
+    let id = Number($(this).data("id"));
+
+    let product = products.find(p=>p.id===id);
+
+    selectedProduct = product;
+
+    $("#modalImage").attr("src",product.image);
+
+    $("#modalName").text(product.name);
+
+    $("#modalPrice").text(formatPrice(product.price));
+
+    $("#modalCategory").text(product.category);
+
+    $("#modalSize").val("");
+
+    $("#productModal").addClass("show");
+
+});
+
+/* MODAL ADD */
+
+$("#modalAddCart").click(function() {
+
+    if(!selectedProduct) return;
+
+    let size = $("#modalSize").val();
+
+    if(!size) {
+
+        showToast("Please select a size first!");
+
+        return;
+
+    }
+
+    addToCart(selectedProduct,size);
+
+    $("#productModal").removeClass("show");
+
+});
+
+/* UPDATE CART */
+
+function updateCart() {
+
+    let count = cart.reduce(
+        (total,item)=>total+item.quantity,0
+    );
+
+    $("#cartCount").text(count);
+
+    let html = "";
+
+    if(cart.length===0) {
+
+        html = `
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag" style="font-size:35px;"></i>
+                <p style="margin-top:20px;">Your bag is currently empty.</p>
+            </div>
+        `;
+
+    } else {
+
+        cart.forEach(function(item,index) {
+
+            html += `
+                <div class="cart-item">
+
+                    <img src="${item.image}" alt="${item.name}">
+
+                    <div>
+
+                        <h4>${item.name}</h4>
+
+                        <p>${formatPrice(item.price)}</p>
+
+                        <p>Size: ${item.size}</p>
+
+                        <p>Quantity: ${item.quantity}</p>
+
+                        <button
+                            class="remove-item"
+                            data-index="${index}"
+                        >
+                            REMOVE
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+        });
+
+    }
+
+    $("#cartItems").html(html);
+
+    let total = cart.reduce(
+        (sum,item)=>sum+(item.price*item.quantity),0
+    );
+
+    $("#cartTotal").text(formatPrice(total));
+
+}
+
+/* REMOVE ITEM */
+
+$(document).on("click",".remove-item",function() {
+
+    let index = Number($(this).data("index"));
+
+    cart.splice(index,1);
+
+    updateCart();
+
+});
+
+/* OPEN CART */
+
+$("#openCart").click(function() {
+
+    $("#cartPanel").addClass("show");
+
+    $("#cartOverlay").addClass("show");
+
+});
+
+/* CLOSE CART */
+
+$("#closeCart,#cartOverlay").click(function() {
+
+    $("#cartPanel").removeClass("show");
+
+    $("#cartOverlay").removeClass("show");
+
+});
+
+/* CHECKOUT */
+
+$("#checkoutBtn").click(function() {
+
+    if(cart.length===0) {
+
+        showToast("Your shopping bag is empty!");
+
+        return;
+
+    }
+
+    let total = cart.reduce(
+        (sum,item)=>sum+(item.price*item.quantity),0
+    );
+
+    let message = "Hello SMRITI Fashion House! I want to place an order:%0A%0A";
+
+    cart.forEach(function(item) {
+
+        message +=
+            item.name+
+            " | Size: "+item.size+
+            " | Quantity: "+item.quantity+
+            " | "+formatPrice(item.price*item.quantity)+
+            "%0A";
+
+    });
+
+    message += "%0ATotal: "+formatPrice(total);
+
+    let phone = "9779800000000";
+
+    window.open(
+        "https://wa.me/"+phone+"?text="+message,
+        "_blank"
+    );
+
+});
+
+/* NEWSLETTER */
+
+$("#newsletterForm").submit(function(e) {
+
+    e.preventDefault();
+
+    showToast("Thank you for joining SMRITI!");
+
+    this.reset();
+
+});
+
+/* MOBILE NAVIGATION */
+
+$(".menu-btn").click(function() {
+
+    $(".nav-links").toggleClass("show");
+
+    $(this).find("i").toggleClass("fa-bars fa-times");
+
+});
+
+$(".nav-links a").click(function() {
+
+    $(".nav-links").removeClass("show");
+
+    $(".menu-btn i")
+        .removeClass("fa-times")
+        .addClass("fa-bars");
+
+});
+
+/* INITIALIZE */
+
+$(document).ready(function() {
+
+    renderProducts();
+
+    updateCart();
+
+});
+
 </script>
 
 </body>
