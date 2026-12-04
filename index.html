@@ -4,23 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMRITI | Luxury Women's Fashion</title>
+<meta name="description" content="SMRITI Fashion House – Traditional Nepali fashion, modern dresses, gowns, co-ord sets and contemporary women's clothing.">
+<title>SMRITI | Fashion House Nepal</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
 :root {
-    --black:#171414;
+    --black:#201919;
     --white:#fff;
-    --cream:#f8f3ed;
-    --pink:#d4a19b;
-    --rose:#a75e65;
+    --cream:#f8f3ee;
+    --rose:#b36e75;
+    --pink:#e5c4c1;
+    --gold:#b59664;
     --gray:#777;
-    --border:#e9e1dc;
+    --border:#e9e0dc;
 }
 
 * {
@@ -35,8 +37,8 @@ html {
 
 body {
     font-family:'DM Sans',sans-serif;
-    color:var(--black);
     background:white;
+    color:var(--black);
 }
 
 button,input,select {
@@ -53,23 +55,27 @@ a {
 }
 
 img {
-    width:100%;
     display:block;
+    width:100%;
     object-fit:cover;
 }
 
-/* TOP ANNOUNCEMENT */
+/* =========================
+   ANNOUNCEMENT BAR
+========================= */
 
 .announcement {
-    background:#211c1c;
+    background:#211a1a;
     color:white;
     text-align:center;
-    padding:10px;
+    padding:11px;
     font-size:10px;
     letter-spacing:2px;
 }
 
-/* HEADER */
+/* =========================
+   NAVIGATION
+========================= */
 
 header {
     position:sticky;
@@ -81,9 +87,9 @@ header {
 
 .navbar {
     max-width:1500px;
-    margin:auto;
     height:85px;
     padding:0 5%;
+    margin:auto;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -91,31 +97,31 @@ header {
 
 .logo {
     font-family:'Playfair Display',serif;
-    font-size:35px;
+    font-size:36px;
     letter-spacing:6px;
     font-weight:600;
 }
 
 .logo span {
     display:block;
-    text-align:center;
     font-family:'DM Sans',sans-serif;
     font-size:9px;
     letter-spacing:5px;
+    text-align:center;
     margin-top:-4px;
 }
 
 .nav-links {
     display:flex;
     align-items:center;
-    gap:27px;
+    gap:25px;
     list-style:none;
 }
 
 .nav-links a {
-    font-size:11px;
-    letter-spacing:1px;
+    font-size:10px;
     text-transform:uppercase;
+    letter-spacing:1px;
     transition:.3s;
 }
 
@@ -125,9 +131,9 @@ header {
 
 .nav-icons {
     display:flex;
+    align-items:center;
     gap:20px;
     font-size:18px;
-    align-items:center;
 }
 
 .nav-icons i {
@@ -154,16 +160,18 @@ header {
     font-size:21px;
 }
 
-/* HERO */
+/* =========================
+   HERO
+========================= */
 
 .hero {
-    min-height:680px;
-    height:85vh;
+    height:82vh;
+    min-height:620px;
     background:
-    linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.02)),
+    linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.02)),
     url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=90');
-    background-position:center;
     background-size:cover;
+    background-position:center;
     display:flex;
     align-items:center;
     padding:0 10%;
@@ -175,14 +183,14 @@ header {
 }
 
 .hero small {
-    font-size:12px;
     letter-spacing:5px;
+    font-size:11px;
 }
 
 .hero h1 {
     font-family:'Playfair Display',serif;
-    font-size:85px;
-    line-height:1.08;
+    font-size:82px;
+    line-height:1.1;
     font-weight:400;
     margin:25px 0;
 }
@@ -195,10 +203,10 @@ header {
 
 .btn {
     display:inline-block;
-    background:#211c1c;
+    background:var(--black);
     color:white;
-    padding:16px 35px;
-    border:1px solid #211c1c;
+    padding:16px 34px;
+    border:1px solid var(--black);
     font-size:10px;
     letter-spacing:2px;
     transition:.3s;
@@ -206,7 +214,7 @@ header {
 
 .btn:hover {
     background:transparent;
-    color:#211c1c;
+    color:var(--black);
 }
 
 .hero .btn {
@@ -215,41 +223,40 @@ header {
     border-color:white;
 }
 
-.hero .btn:hover {
-    background:transparent;
-    color:white;
-}
-
-/* GENERAL SECTION */
+/* =========================
+   COMMON SECTIONS
+========================= */
 
 .section {
-    padding:90px 6%;
+    padding:85px 6%;
 }
 
-.section-title {
+.section-heading {
     text-align:center;
-    margin-bottom:50px;
+    margin-bottom:45px;
 }
 
-.section-title small {
-    color:var(--rose);
-    letter-spacing:4px;
+.section-heading small {
     font-size:10px;
+    letter-spacing:4px;
+    color:var(--rose);
 }
 
-.section-title h2 {
+.section-heading h2 {
     font-family:'Playfair Display',serif;
     font-size:43px;
     font-weight:400;
     margin:13px 0;
 }
 
-.section-title p {
-    font-size:13px;
+.section-heading p {
     color:var(--gray);
+    font-size:13px;
 }
 
-/* CATEGORY */
+/* =========================
+   CATEGORY CARDS
+========================= */
 
 .category-grid {
     display:grid;
@@ -258,7 +265,7 @@ header {
 }
 
 .category-card {
-    height:390px;
+    height:380px;
     position:relative;
     overflow:hidden;
     cursor:pointer;
@@ -270,13 +277,12 @@ header {
 }
 
 .category-card:hover img {
-    transform:scale(1.08);
+    transform:scale(1.07);
 }
 
 .category-overlay {
     position:absolute;
     bottom:0;
-    left:0;
     width:100%;
     padding:45px 10px 25px;
     text-align:center;
@@ -286,31 +292,38 @@ header {
 
 .category-overlay h3 {
     font-family:'Playfair Display',serif;
-    font-size:25px;
+    font-size:24px;
     font-weight:400;
 }
 
 .category-overlay span {
-    display:block;
-    margin-top:9px;
     font-size:9px;
     letter-spacing:2px;
+    display:block;
+    margin-top:9px;
 }
 
-/* PROMOTION */
+/* =========================
+   PROMOTION
+========================= */
 
 .promo {
-    background:#211c1c;
-    color:white;
     text-align:center;
-    padding:65px 20px;
+    padding:70px 20px;
+    background:#211a1a;
+    color:white;
+}
+
+.promo small {
+    color:var(--pink);
+    letter-spacing:4px;
 }
 
 .promo h2 {
     font-family:'Playfair Display',serif;
     font-size:43px;
     font-weight:400;
-    margin:12px 0;
+    margin:15px 0;
 }
 
 .promo p {
@@ -319,7 +332,9 @@ header {
     margin-bottom:25px;
 }
 
-/* SHOP SECTION */
+/* =========================
+   SHOP TOOLS
+========================= */
 
 .shop-section {
     background:#faf7f3;
@@ -327,85 +342,86 @@ header {
 
 .shop-tools {
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
     gap:15px;
     flex-wrap:wrap;
-    margin-bottom:30px;
+    margin-bottom:25px;
 }
 
 .search-box {
     position:relative;
-    width:270px;
+    width:300px;
 }
 
 .search-box input {
     width:100%;
-    padding:13px 40px 13px 15px;
-    border:1px solid #ddd;
+    padding:14px 40px 14px 15px;
     background:white;
+    border:1px solid var(--border);
     outline:none;
 }
 
 .search-box i {
     position:absolute;
     right:15px;
-    top:14px;
+    top:15px;
     color:#888;
 }
 
 .shop-tools select {
-    padding:13px 15px;
-    border:1px solid #ddd;
+    padding:14px;
     background:white;
+    border:1px solid var(--border);
     outline:none;
 }
 
 .filter-buttons {
     display:flex;
-    gap:9px;
+    gap:8px;
     flex-wrap:wrap;
-    margin-bottom:35px;
+    margin-bottom:25px;
 }
 
 .filter-btn {
-    padding:10px 17px;
     background:white;
     border:1px solid #ddd;
-    font-size:10px;
+    padding:11px 15px;
+    font-size:9px;
     letter-spacing:1px;
     transition:.3s;
 }
 
 .filter-btn.active,
 .filter-btn:hover {
-    background:#211c1c;
+    background:#211a1a;
     color:white;
-    border-color:#211c1c;
+    border-color:#211a1a;
 }
 
 .product-count {
-    color:#888;
     font-size:12px;
+    color:#888;
     margin-bottom:20px;
 }
 
-/* PRODUCTS */
+/* =========================
+   PRODUCT CARDS
+========================= */
 
 .product-grid {
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    gap:27px 18px;
+    gap:28px 17px;
 }
 
 .product-card {
     background:white;
     position:relative;
-    transition:.3s;
 }
 
 .product-image {
-    height:340px;
+    height:350px;
     overflow:hidden;
     position:relative;
     background:#eee;
@@ -424,8 +440,8 @@ header {
     position:absolute;
     top:12px;
     left:12px;
-    background:white;
     padding:7px 10px;
+    background:white;
     font-size:8px;
     letter-spacing:1px;
 }
@@ -436,24 +452,24 @@ header {
     top:12px;
     width:34px;
     height:34px;
-    background:white;
     border:0;
     border-radius:50%;
+    background:white;
 }
 
 .wishlist.active {
-    color:#c44;
+    color:#d33;
 }
 
 .quick-view {
     position:absolute;
-    bottom:45px;
     left:10px;
     right:10px;
-    padding:10px;
+    bottom:47px;
     background:white;
     border:0;
-    font-size:10px;
+    padding:11px;
+    font-size:9px;
     opacity:0;
     transition:.3s;
 }
@@ -465,11 +481,10 @@ header {
 .add-cart {
     position:absolute;
     bottom:0;
-    left:0;
     width:100%;
     padding:13px;
     border:0;
-    background:#211c1c;
+    background:#211a1a;
     color:white;
     font-size:10px;
     letter-spacing:2px;
@@ -485,53 +500,57 @@ header {
     margin-bottom:8px;
 }
 
-.product-info .price {
+.category-name {
+    font-size:10px;
+    color:#999;
+    margin-bottom:7px;
+}
+
+.price {
     font-size:13px;
-    font-weight:700;
     color:var(--rose);
+    font-weight:700;
 }
 
 .old-price {
     text-decoration:line-through;
     color:#999;
-    font-weight:400;
     margin-left:7px;
-}
-
-.product-info .category-name {
-    color:#999;
-    font-size:10px;
-    margin-bottom:7px;
+    font-weight:400;
 }
 
 .no-products {
     grid-column:1/-1;
     text-align:center;
-    padding:80px 20px;
+    padding:70px 15px;
     color:#777;
 }
 
-/* PAGINATION */
+/* =========================
+   PAGINATION
+========================= */
 
 .pagination {
     display:flex;
     justify-content:center;
     gap:10px;
-    margin-top:50px;
+    margin-top:45px;
 }
 
 .pagination button {
-    padding:12px 18px;
-    background:white;
+    padding:12px 17px;
     border:1px solid #ddd;
+    background:white;
 }
 
 .pagination button.active {
-    background:#211c1c;
+    background:#211a1a;
     color:white;
 }
 
-/* STORY */
+/* =========================
+   STORY
+========================= */
 
 .story {
     display:grid;
@@ -540,25 +559,25 @@ header {
 }
 
 .story-image {
-    min-height:560px;
+    min-height:550px;
     background:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85') center/cover;
 }
 
 .story-content {
-    padding:80px 12%;
+    padding:75px 12%;
     display:flex;
     flex-direction:column;
     justify-content:center;
 }
 
 .story-content small {
-    color:var(--rose);
     letter-spacing:4px;
+    color:var(--rose);
 }
 
 .story-content h2 {
     font-family:'Playfair Display',serif;
-    font-size:49px;
+    font-size:48px;
     font-weight:400;
     margin:20px 0;
 }
@@ -570,7 +589,9 @@ header {
     margin-bottom:25px;
 }
 
-/* FEATURES */
+/* =========================
+   FEATURES
+========================= */
 
 .features {
     display:grid;
@@ -585,8 +606,8 @@ header {
 }
 
 .feature i {
-    font-size:25px;
     color:var(--rose);
+    font-size:26px;
     margin-bottom:15px;
 }
 
@@ -600,7 +621,9 @@ header {
     color:#888;
 }
 
-/* REVIEWS */
+/* =========================
+   REVIEWS
+========================= */
 
 .reviews {
     display:grid;
@@ -609,13 +632,13 @@ header {
 }
 
 .review {
-    padding:35px;
     background:#faf6f1;
+    padding:35px;
     text-align:center;
 }
 
 .stars {
-    color:#c49a63;
+    color:var(--gold);
     margin-bottom:15px;
 }
 
@@ -631,17 +654,19 @@ header {
     letter-spacing:2px;
 }
 
-/* NEWSLETTER */
+/* =========================
+   NEWSLETTER
+========================= */
 
 .newsletter {
-    padding:80px 15px;
     text-align:center;
+    padding:75px 15px;
     background:#f3e7e3;
 }
 
 .newsletter h2 {
     font-family:'Playfair Display',serif;
-    font-size:42px;
+    font-size:40px;
     font-weight:400;
     margin-bottom:15px;
 }
@@ -668,14 +693,15 @@ header {
 
 .newsletter button {
     padding:0 25px;
-    background:#211c1c;
+    background:#211a1a;
     color:white;
     border:0;
     font-size:10px;
-    letter-spacing:1px;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
     background:#171414;
@@ -686,8 +712,8 @@ footer {
 .footer-grid {
     display:grid;
     grid-template-columns:2fr 1fr 1fr 1fr;
-    gap:40px;
-    margin-bottom:50px;
+    gap:35px;
+    margin-bottom:45px;
 }
 
 .footer-logo {
@@ -725,24 +751,25 @@ footer {
 }
 
 .copyright {
+    text-align:center;
     border-top:1px solid #393333;
     padding-top:25px;
-    text-align:center;
-    color:#aaa;
     font-size:10px;
-    letter-spacing:1px;
+    color:#aaa;
 }
 
-/* MODAL */
+/* =========================
+   PRODUCT MODAL
+========================= */
 
 .modal {
-    display:none;
     position:fixed;
-    z-index:2000;
     inset:0;
+    z-index:2000;
     background:rgba(0,0,0,.65);
-    align-items:center;
+    display:none;
     justify-content:center;
+    align-items:center;
     padding:20px;
 }
 
@@ -756,17 +783,17 @@ footer {
     max-width:750px;
     max-height:90vh;
     overflow:auto;
-    position:relative;
     padding:30px;
+    position:relative;
 }
 
 .close-modal {
     position:absolute;
     right:20px;
     top:15px;
-    font-size:24px;
-    background:none;
+    font-size:25px;
     border:0;
+    background:none;
 }
 
 .modal-product {
@@ -785,33 +812,35 @@ footer {
 
 .modal-details h2 {
     font-family:'Playfair Display',serif;
-    font-size:29px;
     font-weight:400;
-    margin-bottom:15px;
+    font-size:28px;
+    margin:15px 0;
 }
 
 .modal-details p {
-    font-size:13px;
+    font-size:12px;
     line-height:1.8;
     color:#777;
-    margin-bottom:15px;
+    margin:15px 0;
 }
 
 .modal-details select {
     width:100%;
     padding:13px;
-    margin-bottom:15px;
+    margin:15px 0;
     border:1px solid #ddd;
 }
 
-/* CART SIDEBAR */
+/* =========================
+   CART
+========================= */
 
 .cart-overlay {
+    display:none;
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.45);
     z-index:3000;
-    display:none;
+    background:rgba(0,0,0,.45);
 }
 
 .cart-overlay.show {
@@ -820,16 +849,16 @@ footer {
 
 .cart-panel {
     position:fixed;
+    z-index:3001;
     right:-450px;
     top:0;
-    height:100%;
     width:400px;
     max-width:90%;
+    height:100%;
     background:white;
-    z-index:3001;
     padding:25px;
-    transition:.4s;
     overflow:auto;
+    transition:.4s;
 }
 
 .cart-panel.show {
@@ -850,9 +879,9 @@ footer {
 }
 
 .cart-close {
-    background:none;
     border:0;
-    font-size:22px;
+    background:none;
+    font-size:23px;
 }
 
 .cart-item {
@@ -869,37 +898,37 @@ footer {
 
 .cart-item h4 {
     font-size:12px;
-    margin-bottom:10px;
+    margin-bottom:8px;
 }
 
 .cart-item p {
     color:var(--rose);
     font-size:12px;
+    margin-bottom:5px;
 }
 
 .remove-item {
-    margin-top:10px;
     background:none;
     border:0;
     color:#999;
-    font-size:11px;
+    font-size:10px;
+    margin-top:8px;
 }
 
 .cart-total {
-    margin-top:25px;
     display:flex;
     justify-content:space-between;
-    font-size:15px;
+    margin-top:25px;
     font-weight:700;
 }
 
 .checkout {
     width:100%;
-    margin-top:20px;
-    padding:16px;
-    background:#211c1c;
+    background:#211a1a;
     color:white;
     border:0;
+    padding:16px;
+    margin-top:20px;
     letter-spacing:2px;
 }
 
@@ -909,17 +938,19 @@ footer {
     color:#888;
 }
 
-/* TOAST */
+/* =========================
+   TOAST
+========================= */
 
 .toast {
     position:fixed;
     bottom:25px;
     right:25px;
-    padding:16px 25px;
-    background:#211c1c;
+    background:#211a1a;
     color:white;
-    font-size:12px;
+    padding:16px 25px;
     z-index:5000;
+    font-size:12px;
     transform:translateY(100px);
     transition:.3s;
 }
@@ -928,7 +959,9 @@ footer {
     transform:translateY(0);
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media(max-width:1100px) {
     .product-grid {
@@ -941,6 +974,7 @@ footer {
 }
 
 @media(max-width:750px) {
+
     .navbar {
         height:70px;
     }
@@ -959,8 +993,8 @@ footer {
         top:70px;
         left:0;
         width:100%;
-        background:white;
         padding:25px;
+        background:white;
         flex-direction:column;
         align-items:flex-start;
     }
@@ -970,21 +1004,21 @@ footer {
     }
 
     .hero {
-        min-height:550px;
+        min-height:530px;
         height:75vh;
         padding:0 7%;
         background-position:60% center;
     }
 
     .hero h1 {
-        font-size:51px;
+        font-size:50px;
     }
 
     .section {
-        padding:65px 5%;
+        padding:60px 5%;
     }
 
-    .section-title h2 {
+    .section-heading h2 {
         font-size:34px;
     }
 
@@ -994,7 +1028,7 @@ footer {
     }
 
     .product-image {
-        height:270px;
+        height:260px;
     }
 
     .quick-view {
@@ -1006,15 +1040,11 @@ footer {
     }
 
     .story-image {
-        min-height:400px;
+        min-height:380px;
     }
 
     .story-content {
-        padding:60px 8%;
-    }
-
-    .story-content h2 {
-        font-size:38px;
+        padding:55px 8%;
     }
 
     .features {
@@ -1039,24 +1069,13 @@ footer {
 }
 
 @media(max-width:450px) {
-    .category-grid {
-        gap:10px;
-    }
 
     .category-card {
-        height:250px;
-    }
-
-    .category-overlay h3 {
-        font-size:19px;
+        height:245px;
     }
 
     .product-image {
         height:220px;
-    }
-
-    .product-info h3 {
-        font-size:11px;
     }
 
     .shop-tools {
@@ -1089,9 +1108,13 @@ footer {
 
 <body>
 
+<!-- ANNOUNCEMENT -->
+
 <div class="announcement">
-    WELCOME TO SMRITI FASHION HOUSE | FREE SHIPPING ABOVE NPR 5,000
+    SMRITI FASHION HOUSE | DISCOVER YOUR SIGNATURE STYLE | SHIPPING ACROSS NEPAL
 </div>
+
+<!-- NAVBAR -->
 
 <header>
 <nav class="navbar">
@@ -1107,7 +1130,7 @@ footer {
 
     <ul class="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="#collections">Collections</a></li>
+        <li><a href="#collections">Categories</a></li>
         <li><a href="#shop">Shop All</a></li>
         <li><a href="#story">Our Story</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1125,84 +1148,141 @@ footer {
 </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
+
     <div class="hero-content">
-        <small>THE NEW ERA OF FEMININE ELEGANCE</small>
-        <h1>Style That<br>Speaks You.</h1>
-        <p>Discover your signature look with SMRITI.</p>
-        <a href="#shop" class="btn">SHOP COLLECTION →</a>
+
+        <small>CELEBRATE YOUR OWN STYLE</small>
+
+        <h1>Elegance Is<br>Your Identity.</h1>
+
+        <p>Traditional roots. Modern fashion. Timeless confidence.</p>
+
+        <a href="#shop" class="btn">
+            SHOP THE COLLECTION →
+        </a>
+
     </div>
+
 </section>
+
+<!-- CATEGORIES -->
 
 <section class="section" id="collections">
 
-    <div class="section-title">
-        <small>EXPLORE SMRITI</small>
-        <h2>Shop By Category</h2>
-        <p>Everything you love, all in one place.</p>
+    <div class="section-heading">
+        <small>DISCOVER SMRITI</small>
+        <h2>Explore Our Collections</h2>
+        <p>Fashion for every occasion and every mood.</p>
     </div>
 
     <div class="category-grid">
 
-        <a href="#shop" class="category-card" data-category="Co-ord Sets">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85">
+        <div class="category-card" data-category="Nepali Traditional">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" alt="Traditional Nepali fashion">
             <div class="category-overlay">
-                <h3>Co-ord Sets</h3>
-                <span>DISCOVER →</span>
+                <h3>Nepali Traditional</h3>
+                <span>SHOP COLLECTION →</span>
             </div>
-        </a>
+        </div>
 
-        <a href="#shop" class="category-card" data-category="Dresses">
-            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85">
+        <div class="category-card" data-category="Gowns">
+            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85" alt="Designer gowns">
             <div class="category-overlay">
-                <h3>One Pieces</h3>
-                <span>DISCOVER →</span>
+                <h3>Luxury Gowns</h3>
+                <span>SHOP COLLECTION →</span>
             </div>
-        </a>
+        </div>
 
-        <a href="#shop" class="category-card" data-category="Tops">
-            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85">
+        <div class="category-card" data-category="Modern Dresses">
+            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85" alt="Modern dresses">
+            <div class="category-overlay">
+                <h3>Modern Dresses</h3>
+                <span>SHOP COLLECTION →</span>
+            </div>
+        </div>
+
+        <div class="category-card" data-category="Tops">
+            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85" alt="Women's tops">
             <div class="category-overlay">
                 <h3>Tops & Corsets</h3>
-                <span>DISCOVER →</span>
+                <span>SHOP COLLECTION →</span>
             </div>
-        </a>
+        </div>
 
-        <a href="#shop" class="category-card" data-category="Sarees">
-            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85">
+        <div class="category-card" data-category="Pants">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85" alt="Women's pants">
+            <div class="category-overlay">
+                <h3>Pants & Trousers</h3>
+                <span>SHOP COLLECTION →</span>
+            </div>
+        </div>
+
+        <div class="category-card" data-category="Short Dresses">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85" alt="Short dresses">
+            <div class="category-overlay">
+                <h3>Short Dresses</h3>
+                <span>SHOP COLLECTION →</span>
+            </div>
+        </div>
+
+        <div class="category-card" data-category="Long Dresses">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" alt="Long dresses">
+            <div class="category-overlay">
+                <h3>Long Dresses</h3>
+                <span>SHOP COLLECTION →</span>
+            </div>
+        </div>
+
+        <div class="category-card" data-category="Sarees">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" alt="Sarees">
             <div class="category-overlay">
                 <h3>Drape Sarees</h3>
-                <span>DISCOVER →</span>
+                <span>SHOP COLLECTION →</span>
             </div>
-        </a>
+        </div>
 
     </div>
+
 </section>
 
+<!-- PROMOTION -->
+
 <section class="promo">
-    <small style="letter-spacing:4px;color:#d6a6a1;">SMRITI EXCLUSIVE</small>
-    <h2>New Season. New Attitude.</h2>
-    <p>Find your next favourite outfit today.</p>
-    <a href="#shop" class="btn" style="background:white;color:black;border-color:white;">EXPLORE NOW</a>
+
+    <small>THE SMRITI FESTIVE EDIT</small>
+
+    <h2>Tradition Meets Modern Elegance.</h2>
+
+    <p>Celebrate every occasion with unforgettable fashion.</p>
+
+    <a href="#shop" class="btn" style="background:white;color:black;border-color:white;">
+        DISCOVER NOW
+    </a>
+
 </section>
+
+<!-- SHOP -->
 
 <section class="section shop-section" id="shop">
 
-    <div class="section-title">
-        <small>THE SMRITI EDIT</small>
-        <h2>Our Fashion Collection</h2>
-        <p>Curated pieces for every moment and every mood.</p>
+    <div class="section-heading">
+        <small>THE SMRITI WARDROBE</small>
+        <h2>Our Complete Collection</h2>
+        <p>Unique styles for every woman, every day and every occasion.</p>
     </div>
 
     <div class="shop-tools">
 
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search your favourite style...">
+            <input type="text" id="searchInput" placeholder="Search dresses, gowns, sarees...">
             <i class="fas fa-search"></i>
         </div>
 
         <select id="sortProducts">
-            <option value="default">Sort By: Featured</option>
+            <option value="default">Featured Products</option>
             <option value="low">Price: Low To High</option>
             <option value="high">Price: High To Low</option>
             <option value="name">Name: A To Z</option>
@@ -1211,19 +1291,45 @@ footer {
     </div>
 
     <div class="filter-buttons" id="filterButtons">
-        <button class="filter-btn active" data-filter="All">ALL PRODUCTS</button>
-        <button class="filter-btn" data-filter="Co-ord Sets">CO-ORD SETS</button>
-        <button class="filter-btn" data-filter="Corsets">CORSETS</button>
-        <button class="filter-btn" data-filter="Dresses">ONE PIECES</button>
-        <button class="filter-btn" data-filter="Tops">TOPS</button>
-        <button class="filter-btn" data-filter="Pants">PANTS</button>
-        <button class="filter-btn" data-filter="Jeans">JEANS</button>
-        <button class="filter-btn" data-filter="Coats">LONG COATS</button>
-        <button class="filter-btn" data-filter="Party Wear">PARTY WEAR</button>
-        <button class="filter-btn" data-filter="Sarees">SAREES</button>
+
+        <button class="filter-btn active" data-filter="All">ALL</button>
+
+        <button class="filter-btn" data-filter="Nepali Traditional">NEPALI TRADITIONAL</button>
+
         <button class="filter-btn" data-filter="Gowns">GOWNS</button>
+
+        <button class="filter-btn" data-filter="Modern Dresses">MODERN DRESSES</button>
+
+        <button class="filter-btn" data-filter="Short Dresses">SHORT DRESSES</button>
+
+        <button class="filter-btn" data-filter="Long Dresses">LONG DRESSES</button>
+
+        <button class="filter-btn" data-filter="Tops">TOPS</button>
+
+        <button class="filter-btn" data-filter="Corsets">CORSETS</button>
+
+        <button class="filter-btn" data-filter="Pants">PANTS</button>
+
+        <button class="filter-btn" data-filter="Jeans">JEANS</button>
+
+        <button class="filter-btn" data-filter="Shirts">SHIRTS</button>
+
         <button class="filter-btn" data-filter="Skirts">SKIRTS</button>
+
+        <button class="filter-btn" data-filter="Co-ord Sets">CO-ORD SETS</button>
+
+        <button class="filter-btn" data-filter="Coats">LONG COATS</button>
+
+        <button class="filter-btn" data-filter="Party Wear">PARTY WEAR</button>
+
+        <button class="filter-btn" data-filter="Sarees">SAREES</button>
+
+        <button class="filter-btn" data-filter="Kurta Sets">KURTA SETS</button>
+
         <button class="filter-btn" data-filter="Ethnic Wear">ETHNIC WEAR</button>
+
+        <button class="filter-btn" data-filter="Jumpsuits">JUMPSUITS</button>
+
     </div>
 
     <div class="product-count" id="productCount"></div>
@@ -1234,103 +1340,123 @@ footer {
 
 </section>
 
+<!-- BRAND STORY -->
+
 <section class="story" id="story">
 
     <div class="story-image"></div>
 
     <div class="story-content">
-        <small>OUR PHILOSOPHY</small>
-        <h2>Fashion Is Your Own Beautiful Story.</h2>
+
+        <small>THE SMRITI PHILOSOPHY</small>
+
+        <h2>Beautiful Fashion. Beautiful You.</h2>
+
         <p>
-            SMRITI is created for women who believe in expressing
-            themselves through fashion. We bring together contemporary
-            silhouettes, elegant details and timeless sophistication.
-            From everyday essentials to statement occasion wear,
-            discover fashion that makes you feel extraordinary.
+            SMRITI Fashion House celebrates the beauty of women
+            through a blend of Nepali heritage and contemporary
+            fashion. From traditional cultural outfits to modern
+            statement dresses, we believe that fashion should
+            express your personality and confidence.
         </p>
-        <a href="#shop" class="btn">EXPLORE OUR WORLD →</a>
+
+        <a href="#shop" class="btn">EXPLORE SMRITI →</a>
+
     </div>
 
 </section>
+
+<!-- FEATURES -->
 
 <section class="features">
 
     <div class="feature">
         <i class="fas fa-truck"></i>
-        <h4>FAST DELIVERY</h4>
-        <p>Delivery across Nepal</p>
+        <h4>DELIVERY ACROSS NEPAL</h4>
+        <p>Convenient nationwide delivery</p>
     </div>
 
     <div class="feature">
         <i class="fas fa-heart"></i>
-        <h4>QUALITY FASHION</h4>
-        <p>Carefully selected designs</p>
+        <h4>CURATED FASHION</h4>
+        <p>Styles for every occasion</p>
     </div>
 
     <div class="feature">
         <i class="fas fa-shield-alt"></i>
         <h4>SECURE SHOPPING</h4>
-        <p>Safe shopping experience</p>
+        <p>Shop with confidence</p>
     </div>
 
     <div class="feature">
         <i class="fas fa-headset"></i>
-        <h4>SUPPORT</h4>
-        <p>Here to help you</p>
+        <h4>CUSTOMER SUPPORT</h4>
+        <p>We're here to help</p>
     </div>
 
 </section>
 
+<!-- REVIEWS -->
+
 <section class="section">
 
-    <div class="section-title">
-        <small>CUSTOMER LOVE</small>
-        <h2>What Our Customers Say</h2>
+    <div class="section-heading">
+        <small>LOVE FROM OUR CUSTOMERS</small>
+        <h2>Customer Stories</h2>
     </div>
 
     <div class="reviews">
 
         <div class="review">
             <div class="stars">★★★★★</div>
-            <p>"Beautiful designs and such elegant quality. I absolutely love my SMRITI outfit!"</p>
-            <h4>HAPPY CUSTOMER</h4>
+            <p>"I love the beautiful traditional and modern designs. The collection is so elegant!"</p>
+            <h4>SMRITI CUSTOMER</h4>
         </div>
 
         <div class="review">
             <div class="stars">★★★★★</div>
-            <p>"The collection is stylish, modern and perfect for every occasion."</p>
-            <h4>HAPPY CUSTOMER</h4>
+            <p>"The outfits are stylish and perfect for special occasions. Absolutely beautiful!"</p>
+            <h4>SMRITI CUSTOMER</h4>
         </div>
 
         <div class="review">
             <div class="stars">★★★★★</div>
-            <p>"Amazing fashion collection. I love the modern and feminine designs."</p>
-            <h4>HAPPY CUSTOMER</h4>
+            <p>"Such a lovely fashion collection. I love how modern and feminine everything feels."</p>
+            <h4>SMRITI CUSTOMER</h4>
         </div>
 
     </div>
 
 </section>
 
+<!-- NEWSLETTER -->
+
 <section class="newsletter">
-    <h2>Join The SMRITI Club.</h2>
-    <p>Get updates about new collections, special launches and exclusive offers.</p>
+
+    <h2>Be Part of SMRITI.</h2>
+
+    <p>Get updates on new arrivals, exclusive collections and special offers.</p>
 
     <form id="newsletterForm">
-        <input type="email" placeholder="Enter your email address" required>
+        <input type="email" placeholder="Your email address" required>
         <button type="submit">SUBSCRIBE</button>
     </form>
+
 </section>
+
+<!-- FOOTER -->
 
 <footer id="contact">
 
     <div class="footer-grid">
 
         <div class="footer-col">
+
             <div class="footer-logo">SMRITI</div>
+
             <p style="margin-top:15px;">
-                Contemporary fashion for modern women.
-                Discover confidence, beauty and elegance with SMRITI.
+                Nepali heritage meets contemporary fashion.
+                A fashion destination for confident and stylish women.
             </p>
 
             <div class="social">
@@ -1339,18 +1465,19 @@ footer {
                 <a href="https://pinterest.com/" target="_blank"><i class="fab fa-pinterest"></i></a>
                 <a href="https://tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i></a>
             </div>
+
         </div>
 
         <div class="footer-col">
             <h4>SHOP</h4>
             <a href="#shop">New Arrivals</a>
-            <a href="#shop">Best Sellers</a>
-            <a href="#shop">Party Wear</a>
-            <a href="#shop">Ethnic Collection</a>
+            <a href="#shop">Traditional Wear</a>
+            <a href="#shop">Party Dresses</a>
+            <a href="#shop">Modern Collection</a>
         </div>
 
         <div class="footer-col">
-            <h4>HELP</h4>
+            <h4>INFORMATION</h4>
             <a href="#contact">Shipping Policy</a>
             <a href="#contact">Return Policy</a>
             <a href="#contact">Size Guide</a>
@@ -1358,12 +1485,12 @@ footer {
         </div>
 
         <div class="footer-col">
-            <h4>CONTACT US</h4>
+            <h4>CONTACT</h4>
             <p>Nepal</p>
             <p>hello@smritifashion.com</p>
             <p>+977 9800000000</p>
             <a href="https://wa.me/9779800000000" target="_blank">
-                <i class="fab fa-whatsapp"></i> Chat With Us
+                <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
         </div>
 
@@ -1375,27 +1502,33 @@ footer {
 
 </footer>
 
-<!-- PRODUCT DETAILS MODAL -->
+<!-- PRODUCT MODAL -->
 
 <div class="modal" id="productModal">
+
     <div class="modal-content">
 
         <button class="close-modal">&times;</button>
 
         <div class="modal-product">
-            <img id="modalImage" src="" alt="Product">
+
+            <img id="modalImage" src="" alt="Selected clothing">
 
             <div class="modal-details">
+
                 <small id="modalCategory"></small>
+
                 <h2 id="modalName"></h2>
+
                 <h3 id="modalPrice"></h3>
 
                 <p>
-                    Discover contemporary elegance with this SMRITI
-                    fashion piece. Designed for style, confidence and comfort.
+                    Discover beautiful fashion with SMRITI.
+                    Carefully selected designs for your unique style.
                 </p>
 
                 <label>Select Size</label>
+
                 <select id="modalSize">
                     <option value="">Choose Size</option>
                     <option>XS</option>
@@ -1409,13 +1542,16 @@ footer {
                 <button class="btn" id="modalAddCart">
                     ADD TO BAG
                 </button>
+
             </div>
+
         </div>
 
     </div>
+
 </div>
 
-<!-- SHOPPING CART -->
+<!-- CART -->
 
 <div class="cart-overlay" id="cartOverlay"></div>
 
@@ -1434,7 +1570,7 @@ footer {
     </div>
 
     <button class="checkout" id="checkoutBtn">
-        PROCEED TO CHECKOUT
+        ORDER THROUGH WHATSAPP
     </button>
 
 </div>
@@ -1443,408 +1579,1194 @@ footer {
 
 <script>
 
-/* =====================================
+/* ==========================================
    SMRITI FASHION PRODUCT DATABASE
-===================================== */
+   Every product has a unique ID and name.
+========================================== */
 
 const products = [
 
+/* ==========================================
+   NEPALI TRADITIONAL COLLECTION
+========================================== */
+
 {
 id:1,
-name:"Classic Black Corset Top",
-category:"Corsets",
-price:2200,
-oldPrice:2800,
-tag:"BESTSELLER",
-image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+name:"Red Traditional Nepali Gunyu Cholo",
+category:"Nepali Traditional",
+price:6500,
+oldPrice:7500,
+tag:"TRADITIONAL",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:2,
-name:"Luxury Beige Co-ord Set",
-category:"Co-ord Sets",
-price:4500,
-oldPrice:5200,
-tag:"NEW",
-image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+name:"Elegant Black Daura Style Women's Set",
+category:"Nepali Traditional",
+price:5800,
+oldPrice:6800,
+tag:"ETHNIC",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:3,
-name:"Midnight Black One Piece",
-category:"Dresses",
-price:3800,
-oldPrice:4500,
-tag:"TRENDING",
-image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+name:"Premium Red Bridal Lehenga",
+category:"Nepali Traditional",
+price:14500,
+oldPrice:16000,
+tag:"BRIDAL",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:4,
-name:"Premium White Wide Leg Pants",
-category:"Pants",
-price:2800,
-oldPrice:3300,
-tag:"NEW",
-image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+name:"Traditional Maroon Kurta Suruwal",
+category:"Nepali Traditional",
+price:5200,
+oldPrice:6000,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:5,
-name:"Elegant Floral Summer Dress",
-category:"Dresses",
-price:3500,
-oldPrice:4200,
-tag:"POPULAR",
-image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+name:"Pink Embroidered Nepali Cholo Set",
+category:"Nepali Traditional",
+price:4800,
+oldPrice:5500,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:6,
-name:"Luxury Long Beige Coat",
-category:"Coats",
-price:6800,
-oldPrice:7500,
-tag:"EXCLUSIVE",
-image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+name:"Royal Blue Ethnic Lehenga",
+category:"Nepali Traditional",
+price:12500,
+oldPrice:14000,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:7,
-name:"Rose Gold Party Dress",
-category:"Party Wear",
-price:5200,
-oldPrice:6000,
-tag:"PARTY EDIT",
-image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+name:"Traditional Green Festive Set",
+category:"Nepali Traditional",
+price:7200,
+oldPrice:8000,
+tag:"FESTIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:8,
-name:"Luxury Drape Saree",
-category:"Sarees",
-price:7500,
-oldPrice:8500,
+name:"Golden Embroidered Cultural Dress",
+category:"Nepali Traditional",
+price:8900,
+oldPrice:9900,
 tag:"EXCLUSIVE",
 image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:9,
-name:"Satin Champagne Top",
-category:"Tops",
-price:1900,
-oldPrice:2400,
-tag:"NEW",
-image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+name:"Purple Traditional Wedding Outfit",
+category:"Nepali Traditional",
+price:11200,
+oldPrice:12500,
+tag:"WEDDING",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:10,
-name:"Modern Denim Jeans",
-category:"Jeans",
-price:3200,
-oldPrice:3900,
-tag:"TRENDING",
-image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+name:"Handcrafted Dhaka Inspired Dress",
+category:"Nepali Traditional",
+price:6200,
+oldPrice:7000,
+tag:"NEPALI EDIT",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
 },
+
+/* ==========================================
+   GOWNS COLLECTION
+========================================== */
 
 {
 id:11,
-name:"Elegant Evening Gown",
+name:"Midnight Black Mermaid Gown",
 category:"Gowns",
-price:8500,
-oldPrice:9500,
-tag:"LUXURY",
+price:9500,
+oldPrice:10800,
+tag:"BESTSELLER",
 image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
 },
 
 {
 id:12,
-name:"Premium Pleated Skirt",
-category:"Skirts",
-price:2600,
-oldPrice:3200,
-tag:"NEW",
-image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:13,
-name:"Modern Black Co-ord Set",
-category:"Co-ord Sets",
-price:4200,
-oldPrice:4900,
-tag:"POPULAR",
-image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:14,
-name:"Structured White Corset",
-category:"Corsets",
-price:2400,
-oldPrice:2900,
-tag:"NEW",
-image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:15,
-name:"Elegant Burgundy One Piece",
-category:"Dresses",
-price:4100,
-oldPrice:4800,
-tag:"TRENDING",
-image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:16,
-name:"Classic Black Trousers",
-category:"Pants",
-price:2700,
-oldPrice:3200,
-tag:"BESTSELLER",
-image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:17,
-name:"Premium Silk Party Dress",
-category:"Party Wear",
-price:5900,
-oldPrice:6800,
-tag:"PARTY EDIT",
-image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:18,
-name:"Traditional Modern Saree",
-category:"Sarees",
-price:6800,
-oldPrice:7500,
-tag:"EXCLUSIVE",
-image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:19,
-name:"Oversized Winter Coat",
-category:"Coats",
-price:7200,
-oldPrice:8000,
-tag:"WINTER EDIT",
-image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:20,
-name:"Casual Summer Top",
-category:"Tops",
-price:1700,
-oldPrice:2100,
-tag:"NEW",
-image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:21,
-name:"Blue Straight Fit Jeans",
-category:"Jeans",
-price:3100,
-oldPrice:3600,
-tag:"POPULAR",
-image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
-},
-
-{
-id:22,
-name:"Luxury Pink Evening Gown",
+name:"Champagne Satin Evening Gown",
 category:"Gowns",
-price:9200,
-oldPrice:10500,
+price:10500,
+oldPrice:11800,
 tag:"LUXURY",
 image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
 },
 
 {
+id:13,
+name:"Royal Blue Princess Ball Gown",
+category:"Gowns",
+price:12500,
+oldPrice:14000,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:14,
+name:"Rose Pink Off Shoulder Gown",
+category:"Gowns",
+price:8800,
+oldPrice:9800,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:15,
+name:"Elegant White Reception Gown",
+category:"Gowns",
+price:15500,
+oldPrice:17000,
+tag:"BRIDAL",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:16,
+name:"Emerald Green Satin Gown",
+category:"Gowns",
+price:9200,
+oldPrice:10200,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:17,
+name:"Burgundy Velvet Evening Gown",
+category:"Gowns",
+price:11000,
+oldPrice:12200,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:18,
+name:"Silver Sequin Party Gown",
+category:"Gowns",
+price:9800,
+oldPrice:10900,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:19,
+name:"Lavender Flowing Maxi Gown",
+category:"Gowns",
+price:8500,
+oldPrice:9500,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:20,
+name:"Black One Shoulder Luxury Gown",
+category:"Gowns",
+price:11500,
+oldPrice:12800,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   MODERN DRESSES
+========================================== */
+
+{
+id:21,
+name:"White Minimalist Shirt Dress",
+category:"Modern Dresses",
+price:3500,
+oldPrice:4200,
+tag:"MINIMAL",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:22,
+name:"Black Elegant Wrap Dress",
+category:"Modern Dresses",
+price:3900,
+oldPrice:4600,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
 id:23,
-name:"Satin Midi Skirt",
-category:"Skirts",
+name:"Beige Linen Summer Dress",
+category:"Modern Dresses",
+price:3200,
+oldPrice:3900,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:24,
+name:"Olive Green Modern Midi Dress",
+category:"Modern Dresses",
+price:4100,
+oldPrice:4800,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:25,
+name:"Chocolate Brown Bodycon Dress",
+category:"Modern Dresses",
+price:3600,
+oldPrice:4300,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:26,
+name:"Blue Floral Casual Dress",
+category:"Modern Dresses",
+price:3400,
+oldPrice:4000,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:27,
+name:"Burgundy Pleated Midi Dress",
+category:"Modern Dresses",
+price:4300,
+oldPrice:5000,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:28,
+name:"Navy Blue Elegant Dress",
+category:"Modern Dresses",
+price:3800,
+oldPrice:4500,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   SHORT DRESSES
+========================================== */
+
+{
+id:29,
+name:"Pink Floral Mini Dress",
+category:"Short Dresses",
 price:2900,
+oldPrice:3500,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:30,
+name:"Black Square Neck Mini Dress",
+category:"Short Dresses",
+price:3100,
+oldPrice:3700,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:31,
+name:"Red Party Mini Dress",
+category:"Short Dresses",
+price:3500,
+oldPrice:4200,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:32,
+name:"Blue Denim Mini Dress",
+category:"Short Dresses",
+price:3200,
+oldPrice:3900,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:33,
+name:"Lavender Puff Sleeve Mini Dress",
+category:"Short Dresses",
+price:3300,
+oldPrice:4000,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:34,
+name:"Satin Champagne Mini Dress",
+category:"Short Dresses",
+price:3900,
+oldPrice:4600,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:35,
+name:"Green Floral Short Dress",
+category:"Short Dresses",
+price:2800,
 oldPrice:3400,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:36,
+name:"White Lace Mini Dress",
+category:"Short Dresses",
+price:4200,
+oldPrice:4900,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   LONG DRESSES
+========================================== */
+
+{
+id:37,
+name:"Ivory Pleated Maxi Dress",
+category:"Long Dresses",
+price:4800,
+oldPrice:5500,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:38,
+name:"Floral Chiffon Long Dress",
+category:"Long Dresses",
+price:4300,
+oldPrice:5100,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:39,
+name:"Black High Slit Maxi Dress",
+category:"Long Dresses",
+price:5100,
+oldPrice:5900,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:40,
+name:"Rose Pink Satin Maxi Dress",
+category:"Long Dresses",
+price:4900,
+oldPrice:5700,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:41,
+name:"Emerald Long Evening Dress",
+category:"Long Dresses",
+price:5500,
+oldPrice:6300,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:42,
+name:"Navy Blue Long Wrap Dress",
+category:"Long Dresses",
+price:4600,
+oldPrice:5300,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:43,
+name:"Peach Chiffon Maxi Dress",
+category:"Long Dresses",
+price:4400,
+oldPrice:5100,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:44,
+name:"Black Elegant Long Shirt Dress",
+category:"Long Dresses",
+price:4200,
+oldPrice:4900,
+tag:"MINIMAL",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   TOPS
+========================================== */
+
+{
+id:45,
+name:"Classic White Everyday Top",
+category:"Tops",
+price:1600,
+oldPrice:2000,
+tag:"BASIC",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:46,
+name:"Pink Satin Evening Top",
+category:"Tops",
+price:2200,
+oldPrice:2700,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:47,
+name:"Black Off Shoulder Top",
+category:"Tops",
+price:1900,
+oldPrice:2400,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:48,
+name:"Blue Striped Casual Top",
+category:"Tops",
+price:1800,
+oldPrice:2300,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:49,
+name:"Cream Ruffle Sleeve Top",
+category:"Tops",
+price:2100,
+oldPrice:2600,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:50,
+name:"Chocolate Brown Knit Top",
+category:"Tops",
+price:2000,
+oldPrice:2500,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:51,
+name:"Lavender Square Neck Top",
+category:"Tops",
+price:1750,
+oldPrice:2200,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:52,
+name:"Elegant Green Peplum Top",
+category:"Tops",
+price:2400,
+oldPrice:2900,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   CORSETS
+========================================== */
+
+{
+id:53,
+name:"Black Structured Corset",
+category:"Corsets",
+price:2600,
+oldPrice:3100,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:54,
+name:"White Lace Corset Top",
+category:"Corsets",
+price:2900,
+oldPrice:3500,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:55,
+name:"Burgundy Satin Corset",
+category:"Corsets",
+price:2800,
+oldPrice:3300,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:56,
+name:"Denim Blue Corset",
+category:"Corsets",
+price:2500,
+oldPrice:3000,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   PANTS
+========================================== */
+
+{
+id:57,
+name:"Beige Wide Leg Formal Pants",
+category:"Pants",
+price:2900,
+oldPrice:3500,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:58,
+name:"Black Tailored Office Trousers",
+category:"Pants",
+price:3100,
+oldPrice:3700,
+tag:"FORMAL",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:59,
+name:"Cream High Waist Palazzo",
+category:"Pants",
+price:2800,
+oldPrice:3400,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:60,
+name:"Brown Relaxed Fit Pants",
+category:"Pants",
+price:2700,
+oldPrice:3200,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:61,
+name:"Olive Green Cargo Pants",
+category:"Pants",
+price:3200,
+oldPrice:3800,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:62,
+name:"Navy Blue Straight Trousers",
+category:"Pants",
+price:3000,
+oldPrice:3600,
+tag:"FORMAL",
+image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   JEANS
+========================================== */
+
+{
+id:63,
+name:"Classic Blue Straight Jeans",
+category:"Jeans",
+price:3200,
+oldPrice:3900,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:64,
+name:"High Waist Black Denim",
+category:"Jeans",
+price:3400,
+oldPrice:4000,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:65,
+name:"Light Wash Wide Leg Jeans",
+category:"Jeans",
+price:3600,
+oldPrice:4300,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:66,
+name:"Dark Blue Bootcut Jeans",
+category:"Jeans",
+price:3500,
+oldPrice:4100,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   SHIRTS
+========================================== */
+
+{
+id:67,
+name:"Oversized White Cotton Shirt",
+category:"Shirts",
+price:2300,
+oldPrice:2800,
+tag:"BASIC",
+image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:68,
+name:"Blue Classic Striped Shirt",
+category:"Shirts",
+price:2500,
+oldPrice:3000,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:69,
+name:"Pink Formal Button Shirt",
+category:"Shirts",
+price:2400,
+oldPrice:2900,
+tag:"OFFICE",
+image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:70,
+name:"Beige Linen Relaxed Shirt",
+category:"Shirts",
+price:2600,
+oldPrice:3100,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:71,
+name:"Black Satin Button Shirt",
+category:"Shirts",
+price:2700,
+oldPrice:3200,
+tag:"ELEGANT",
+image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:72,
+name:"Chocolate Brown Crop Shirt",
+category:"Shirts",
+price:2200,
+oldPrice:2700,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   SKIRTS
+========================================== */
+
+{
+id:73,
+name:"Black Pleated Mini Skirt",
+category:"Skirts",
+price:2300,
+oldPrice:2800,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:74,
+name:"Champagne Satin Midi Skirt",
+category:"Skirts",
+price:2800,
+oldPrice:3300,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:75,
+name:"Brown A-Line Long Skirt",
+category:"Skirts",
+price:2600,
+oldPrice:3100,
 tag:"TRENDING",
 image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
 },
 
 {
-id:24,
-name:"Ethnic Fusion Outfit",
-category:"Ethnic Wear",
+id:76,
+name:"White Elegant Maxi Skirt",
+category:"Skirts",
+price:2900,
+oldPrice:3400,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:77,
+name:"Denim Blue Mini Skirt",
+category:"Skirts",
+price:2400,
+oldPrice:2900,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:78,
+name:"Floral Printed Midi Skirt",
+category:"Skirts",
+price:2500,
+oldPrice:3000,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   CO-ORD SETS
+========================================== */
+
+{
+id:79,
+name:"Beige Luxury Blazer Co-ord",
+category:"Co-ord Sets",
+price:5800,
+oldPrice:6500,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:80,
+name:"Black Minimalist Two Piece Set",
+category:"Co-ord Sets",
+price:4500,
+oldPrice:5200,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:81,
+name:"Pink Summer Co-ord Set",
+category:"Co-ord Sets",
+price:3900,
+oldPrice:4600,
+tag:"SUMMER",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:82,
+name:"Chocolate Brown Formal Set",
+category:"Co-ord Sets",
+price:5200,
+oldPrice:5900,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:83,
+name:"Cream Knit Co-ord Set",
+category:"Co-ord Sets",
+price:4200,
+oldPrice:4900,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:84,
+name:"Olive Green Casual Set",
+category:"Co-ord Sets",
+price:4100,
+oldPrice:4800,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   LONG COATS
+========================================== */
+
+{
+id:85,
+name:"Classic Camel Long Coat",
+category:"Coats",
+price:7500,
+oldPrice:8500,
+tag:"WINTER",
+image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:86,
+name:"Black Double Breasted Coat",
+category:"Coats",
+price:7900,
+oldPrice:8900,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:87,
+name:"Cream Wool Long Coat",
+category:"Coats",
+price:8200,
+oldPrice:9200,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:88,
+name:"Chocolate Brown Trench Coat",
+category:"Coats",
+price:7800,
+oldPrice:8800,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   PARTY WEAR
+========================================== */
+
+{
+id:89,
+name:"Red Sequin Party Mini Dress",
+category:"Party Wear",
 price:5500,
 oldPrice:6200,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:90,
+name:"Silver Shimmer Evening Dress",
+category:"Party Wear",
+price:6200,
+oldPrice:7000,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:91,
+name:"Black Elegant Cocktail Dress",
+category:"Party Wear",
+price:4800,
+oldPrice:5500,
+tag:"BESTSELLER",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:92,
+name:"Gold Embellished Party Gown",
+category:"Party Wear",
+price:8900,
+oldPrice:9900,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   SAREES
+========================================== */
+
+{
+id:93,
+name:"Black Modern Pre Stitched Saree",
+category:"Sarees",
+price:7800,
+oldPrice:8800,
+tag:"MODERN",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:94,
+name:"Pink Luxury Organza Saree",
+category:"Sarees",
+price:8500,
+oldPrice:9500,
+tag:"LUXURY",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:95,
+name:"Royal Blue Silk Saree",
+category:"Sarees",
+price:9200,
+oldPrice:10200,
 tag:"EXCLUSIVE",
 image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:96,
+name:"Maroon Party Wear Drape Saree",
+category:"Sarees",
+price:8100,
+oldPrice:9100,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   KURTA SETS
+========================================== */
+
+{
+id:97,
+name:"White Embroidered Kurta Palazzo",
+category:"Kurta Sets",
+price:4500,
+oldPrice:5200,
+tag:"ETHNIC",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:98,
+name:"Pastel Pink Festive Kurta Set",
+category:"Kurta Sets",
+price:4800,
+oldPrice:5500,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:99,
+name:"Green Anarkali Kurta Set",
+category:"Kurta Sets",
+price:6200,
+oldPrice:7000,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:100,
+name:"Blue Straight Kurta Trouser Set",
+category:"Kurta Sets",
+price:4300,
+oldPrice:5000,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   ETHNIC WEAR
+========================================== */
+
+{
+id:101,
+name:"Peach Embroidered Sharara Set",
+category:"Ethnic Wear",
+price:7500,
+oldPrice:8500,
+tag:"FESTIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:102,
+name:"Royal Purple Anarkali Dress",
+category:"Ethnic Wear",
+price:8200,
+oldPrice:9200,
+tag:"EXCLUSIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:103,
+name:"Golden Festive Palazzo Outfit",
+category:"Ethnic Wear",
+price:6800,
+oldPrice:7800,
+tag:"FESTIVE",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:104,
+name:"Maroon Embroidered Ethnic Suit",
+category:"Ethnic Wear",
+price:5900,
+oldPrice:6900,
+tag:"POPULAR",
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
+},
+
+/* ==========================================
+   JUMPSUITS
+========================================== */
+
+{
+id:105,
+name:"Black Elegant Tailored Jumpsuit",
+category:"Jumpsuits",
+price:4200,
+oldPrice:4900,
+tag:"TRENDING",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:106,
+name:"Beige Wide Leg Jumpsuit",
+category:"Jumpsuits",
+price:3900,
+oldPrice:4600,
+tag:"NEW",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:107,
+name:"Navy Blue Evening Jumpsuit",
+category:"Jumpsuits",
+price:4800,
+oldPrice:5500,
+tag:"PARTY",
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+},
+
+{
+id:108,
+name:"Olive Green Casual Jumpsuit",
+category:"Jumpsuits",
+price:3700,
+oldPrice:4400,
+tag:"CASUAL",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"
 }
 
 ];
 
-/* =====================================
-   GENERATE 100+ PRODUCTS
-   Add actual product records here.
-   This creates demo catalogue entries.
-===================================== */
+/* ==========================================
+   CATALOGUE DATA VALIDATION
+========================================== */
 
-const extraNames = {
-"Co-ord Sets":[
-"Luxury Co-ord Set",
-"Chic Two Piece Set",
-"Premium Lounge Set",
-"Minimalist Co-ord",
-"Elegant Summer Set",
-"Modern Tailored Set",
-"Soft Neutral Co-ord",
-"Designer Evening Set"
-],
+function validateCatalogue() {
 
-"Corsets":[
-"Structured Corset Top",
-"Satin Corset",
-"Classic White Corset",
-"Romantic Lace Corset",
-"Modern Denim Corset",
-"Premium Black Corset"
-],
+    const ids = products.map(p=>p.id);
 
-"Dresses":[
-"Floral Midi Dress",
-"Elegant Maxi Dress",
-"Summer One Piece",
-"Classic Shirt Dress",
-"Minimalist Mini Dress",
-"Printed Wrap Dress",
-"Satin Slip Dress",
-"Luxury Long Dress"
-],
+    const names = products.map(p=>p.name.toLowerCase());
 
-"Tops":[
-"Classic Everyday Top",
-"Premium Satin Blouse",
-"Off Shoulder Top",
-"Minimal White Shirt",
-"Elegant Evening Top",
-"Statement Sleeve Top",
-"Basic Ribbed Top"
-],
+    if(new Set(ids).size !== ids.length) {
+        console.error("Duplicate product IDs found.");
+    }
 
-"Pants":[
-"Wide Leg Trousers",
-"Tailored Formal Pants",
-"Palazzo Pants",
-"Premium Straight Pants",
-"High Waist Pants",
-"Relaxed Fit Trousers"
-],
+    if(new Set(names).size !== names.length) {
+        console.error("Duplicate product names found.");
+    }
 
-"Jeans":[
-"Straight Fit Denim",
-"Wide Leg Denim",
-"Classic Blue Jeans",
-"High Waist Jeans",
-"Baggy Denim Jeans"
-],
+    console.log("SMRITI products:",products.length);
 
-"Coats":[
-"Classic Long Coat",
-"Premium Wool Coat",
-"Winter Statement Coat",
-"Elegant Trench Coat",
-"Minimal Beige Coat"
-],
+}
 
-"Party Wear":[
-"Luxury Party Dress",
-"Sequin Evening Dress",
-"Satin Party Outfit",
-"Elegant Cocktail Dress",
-"Statement Party Gown"
-],
+validateCatalogue();
 
-"Sarees":[
-"Modern Drape Saree",
-"Luxury Silk Saree",
-"Designer Party Saree",
-"Pre Stitched Saree",
-"Elegant Organza Saree"
-],
-
-"Gowns":[
-"Luxury Evening Gown",
-"Princess Ball Gown",
-"Elegant Reception Gown",
-"Minimal Satin Gown",
-"Statement Bridal Gown"
-],
-
-"Skirts":[
-"Pleated Midi Skirt",
-"Satin Maxi Skirt",
-"Elegant Mini Skirt",
-"Classic Denim Skirt",
-"Statement A Line Skirt"
-],
-
-"Ethnic Wear":[
-"Modern Kurta Set",
-"Elegant Festive Set",
-"Designer Fusion Outfit",
-"Traditional Palazzo Set",
-"Contemporary Ethnic Dress"
-]
-};
-
-const demoImages = [
-"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85",
-"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"
-];
-
-let nextId = 25;
-
-Object.keys(extraNames).forEach(function(category) {
-
-    extraNames[category].forEach(function(name,index) {
-
-        for(let variation=1;variation<=3;variation++) {
-
-            products.push({
-                id:nextId,
-                name:name + " " + variation,
-                category:category,
-                price:1800 + (nextId*137)%6500,
-                oldPrice:2200 + (nextId*137)%6500,
-                tag:variation===1?"NEW":"TRENDING",
-                image:demoImages[(nextId-25)%demoImages.length]
-            });
-
-            nextId++;
-
-        }
-
-    });
-
-});
-
-/* =====================================
+/* ==========================================
    SHOPPING SYSTEM
-===================================== */
+========================================== */
 
 let currentFilter = "All";
 let searchText = "";
@@ -1852,85 +2774,110 @@ let currentPage = 1;
 let perPage = 12;
 let cart = [];
 let selectedProduct = null;
+let wishlist = [];
+
+/* PRICE FORMAT */
 
 function formatPrice(price) {
+
     return "NPR " + price.toLocaleString("en-IN");
+
 }
 
+/* TOAST */
+
 function showToast(message) {
+
     $("#toast").text(message).addClass("show");
 
     setTimeout(function() {
+
         $("#toast").removeClass("show");
+
     },2500);
+
 }
 
-/* RENDER PRODUCTS */
+/* ==========================================
+   PRODUCT FILTERING
+========================================== */
 
-function renderProducts() {
+function getFilteredProducts() {
 
-    let filtered = products.filter(function(product) {
+    let result = products.filter(function(product) {
 
-        let matchesCategory =
+        let categoryMatch =
             currentFilter === "All" ||
             product.category === currentFilter;
 
-        let matchesSearch =
+        let searchMatch =
             product.name.toLowerCase().includes(searchText.toLowerCase()) ||
             product.category.toLowerCase().includes(searchText.toLowerCase());
 
-        return matchesCategory && matchesSearch;
+        return categoryMatch && searchMatch;
 
     });
 
-    let sorting = $("#sortProducts").val();
+    let sort = $("#sortProducts").val();
 
-    if(sorting === "low") {
-        filtered.sort((a,b)=>a.price-b.price);
+    if(sort === "low") {
+        result.sort((a,b)=>a.price-b.price);
     }
 
-    if(sorting === "high") {
-        filtered.sort((a,b)=>b.price-a.price);
+    if(sort === "high") {
+        result.sort((a,b)=>b.price-a.price);
     }
 
-    if(sorting === "name") {
-        filtered.sort((a,b)=>a.name.localeCompare(b.name));
+    if(sort === "name") {
+        result.sort((a,b)=>a.name.localeCompare(b.name));
     }
+
+    return result;
+
+}
+
+/* ==========================================
+   RENDER PRODUCTS
+========================================== */
+
+function renderProducts() {
+
+    let filtered = getFilteredProducts();
 
     $("#productCount").text(
-        "Showing " + filtered.length + " products"
+        "Showing "+filtered.length+" unique clothing products"
     );
 
     let totalPages = Math.ceil(filtered.length/perPage);
 
-    if(currentPage > totalPages) {
+    if(currentPage>totalPages) {
         currentPage = Math.max(1,totalPages);
     }
 
     let start = (currentPage-1)*perPage;
 
-    let visibleProducts = filtered.slice(
-        start,
-        start+perPage
-    );
+    let visible = filtered.slice(start,start+perPage);
 
     let html = "";
 
-    if(visibleProducts.length===0) {
+    if(visible.length===0) {
 
         html = `
             <div class="no-products">
-                <i class="fas fa-search" style="font-size:35px;margin-bottom:20px;"></i>
+                <i class="fas fa-search" style="font-size:35px;margin-bottom:15px;"></i>
                 <h3>No Products Found</h3>
-                <p>Try another category or search keyword.</p>
+                <p>Please try another search.</p>
             </div>
         `;
 
     } else {
 
-        visibleProducts.forEach(function(product) {
+        visible.forEach(function(product) {
+
+            let isLiked = wishlist.includes(product.id);
 
             html += `
+
                 <div class="product-card">
 
                     <div class="product-image">
@@ -1946,10 +2893,10 @@ function renderProducts() {
                         </span>
 
                         <button
-                            class="wishlist"
+                            class="wishlist ${isLiked?"active":""}"
                             data-id="${product.id}"
                         >
-                            <i class="far fa-heart"></i>
+                            <i class="${isLiked?"fas":"far"} fa-heart"></i>
                         </button>
 
                         <button
@@ -1977,15 +2924,19 @@ function renderProducts() {
                         <h3>${product.name}</h3>
 
                         <div class="price">
+
                             ${formatPrice(product.price)}
+
                             <span class="old-price">
                                 ${formatPrice(product.oldPrice)}
                             </span>
+
                         </div>
 
                     </div>
 
                 </div>
+
             `;
 
         });
@@ -1998,7 +2949,9 @@ function renderProducts() {
 
 }
 
-/* PAGINATION */
+/* ==========================================
+   PAGINATION
+========================================== */
 
 function renderPagination(totalPages) {
 
@@ -2007,12 +2960,14 @@ function renderPagination(totalPages) {
     for(let i=1;i<=totalPages;i++) {
 
         html += `
+
             <button
-                class="${i===currentPage?"active":""}"
                 data-page="${i}"
+                class="${i===currentPage?"active":""}"
             >
                 ${i}
             </button>
+
         `;
 
     }
@@ -2021,7 +2976,9 @@ function renderPagination(totalPages) {
 
 }
 
-/* CATEGORY FILTER */
+/* ==========================================
+   FILTER BUTTON
+========================================== */
 
 $(document).on("click",".filter-btn",function() {
 
@@ -2037,7 +2994,9 @@ $(document).on("click",".filter-btn",function() {
 
 });
 
-/* CATEGORY IMAGE CLICK */
+/* ==========================================
+   CATEGORY CARD FILTER
+========================================== */
 
 $(".category-card").click(function() {
 
@@ -2053,9 +3012,15 @@ $(".category-card").click(function() {
 
     renderProducts();
 
+    $("#shop").get(0).scrollIntoView({
+        behavior:"smooth"
+    });
+
 });
 
-/* SEARCH */
+/* ==========================================
+   SEARCH
+========================================== */
 
 $("#searchInput").on("input",function() {
 
@@ -2067,7 +3032,9 @@ $("#searchInput").on("input",function() {
 
 });
 
-/* SORT */
+/* ==========================================
+   SORT
+========================================== */
 
 $("#sortProducts").change(function() {
 
@@ -2077,7 +3044,9 @@ $("#sortProducts").change(function() {
 
 });
 
-/* PAGINATION CLICK */
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
 
 $(document).on("click","#pagination button",function() {
 
@@ -2091,29 +3060,37 @@ $(document).on("click","#pagination button",function() {
 
 });
 
-/* WISHLIST */
+/* ==========================================
+   WISHLIST
+========================================== */
 
 $(document).on("click",".wishlist",function() {
 
-    $(this).toggleClass("active");
+    let id = Number($(this).data("id"));
 
-    $(this).find("i").toggleClass("far fas");
+    if(wishlist.includes(id)) {
 
-    showToast(
-        $(this).hasClass("active")
-        ? "Added to wishlist!"
-        : "Removed from wishlist!"
-    );
+        wishlist = wishlist.filter(item=>item!==id);
+
+        showToast("Removed from wishlist");
+
+    } else {
+
+        wishlist.push(id);
+
+        showToast("Added to wishlist");
+
+    }
+
+    renderProducts();
 
 });
 
-/* QUICK VIEW */
+/* ==========================================
+   QUICK VIEW
+========================================== */
 
-$(document).on("click",".quick-view",function() {
-
-    let id = Number($(this).data("id"));
-
-    let product = products.find(p=>p.id===id);
+function openProductModal(product) {
 
     selectedProduct = product;
 
@@ -2121,15 +3098,29 @@ $(document).on("click",".quick-view",function() {
 
     $("#modalName").text(product.name);
 
+    $("#modalCategory").text(product.category);
+
     $("#modalPrice").text(formatPrice(product.price));
 
-    $("#modalCategory").text(product.category);
+    $("#modalSize").val("");
 
     $("#productModal").addClass("show");
 
+}
+
+$(document).on("click",".quick-view",function() {
+
+    let id = Number($(this).data("id"));
+
+    let product = products.find(p=>p.id===id);
+
+    openProductModal(product);
+
 });
 
-/* CLOSE MODAL */
+/* ==========================================
+   CLOSE PRODUCT MODAL
+========================================== */
 
 $(".close-modal").click(function() {
 
@@ -2140,18 +3131,24 @@ $(".close-modal").click(function() {
 $("#productModal").click(function(e) {
 
     if(e.target===this) {
+
         $(this).removeClass("show");
+
     }
 
 });
 
-/* ADD TO CART */
+/* ==========================================
+   ADD TO CART
+========================================== */
 
-function addToCart(product,size="M") {
+function addToCart(product,size) {
 
-    let existing = cart.find(
-        item=>item.id===product.id && item.size===size
-    );
+    let existing = cart.find(function(item) {
+
+        return item.id===product.id && item.size===size;
+
+    });
 
     if(existing) {
 
@@ -2160,23 +3157,27 @@ function addToCart(product,size="M") {
     } else {
 
         cart.push({
+
             id:product.id,
             name:product.name,
             price:product.price,
             image:product.image,
             size:size,
             quantity:1
+
         });
 
     }
 
     updateCart();
 
-    showToast(product.name+" added to your bag!");
+    showToast(product.name+" added to shopping bag");
 
 }
 
-/* PRODUCT GRID ADD */
+/* ==========================================
+   PRODUCT ADD BUTTON
+========================================== */
 
 $(document).on("click",".add-cart",function() {
 
@@ -2184,23 +3185,13 @@ $(document).on("click",".add-cart",function() {
 
     let product = products.find(p=>p.id===id);
 
-    selectedProduct = product;
-
-    $("#modalImage").attr("src",product.image);
-
-    $("#modalName").text(product.name);
-
-    $("#modalPrice").text(formatPrice(product.price));
-
-    $("#modalCategory").text(product.category);
-
-    $("#modalSize").val("");
-
-    $("#productModal").addClass("show");
+    openProductModal(product);
 
 });
 
-/* MODAL ADD */
+/* ==========================================
+   MODAL ADD BUTTON
+========================================== */
 
 $("#modalAddCart").click(function() {
 
@@ -2210,7 +3201,7 @@ $("#modalAddCart").click(function() {
 
     if(!size) {
 
-        showToast("Please select a size first!");
+        showToast("Please select your size");
 
         return;
 
@@ -2222,7 +3213,9 @@ $("#modalAddCart").click(function() {
 
 });
 
-/* UPDATE CART */
+/* ==========================================
+   UPDATE CART
+========================================== */
 
 function updateCart() {
 
@@ -2237,10 +3230,17 @@ function updateCart() {
     if(cart.length===0) {
 
         html = `
+
             <div class="empty-cart">
+
                 <i class="fas fa-shopping-bag" style="font-size:35px;"></i>
-                <p style="margin-top:20px;">Your bag is currently empty.</p>
+
+                <p style="margin-top:20px;">
+                    Your shopping bag is empty.
+                </p>
+
             </div>
+
         `;
 
     } else {
@@ -2248,6 +3248,7 @@ function updateCart() {
         cart.forEach(function(item,index) {
 
             html += `
+
                 <div class="cart-item">
 
                     <img src="${item.image}" alt="${item.name}">
@@ -2266,12 +3267,13 @@ function updateCart() {
                             class="remove-item"
                             data-index="${index}"
                         >
-                            REMOVE
+                            REMOVE ITEM
                         </button>
 
                     </div>
 
                 </div>
+
             `;
 
         });
@@ -2281,14 +3283,16 @@ function updateCart() {
     $("#cartItems").html(html);
 
     let total = cart.reduce(
-        (sum,item)=>sum+(item.price*item.quantity),0
+        (sum,item)=>sum+item.price*item.quantity,0
     );
 
     $("#cartTotal").text(formatPrice(total));
 
 }
 
-/* REMOVE ITEM */
+/* ==========================================
+   REMOVE CART PRODUCT
+========================================== */
 
 $(document).on("click",".remove-item",function() {
 
@@ -2298,9 +3302,13 @@ $(document).on("click",".remove-item",function() {
 
     updateCart();
 
+    showToast("Product removed");
+
 });
 
-/* OPEN CART */
+/* ==========================================
+   OPEN CART
+========================================== */
 
 $("#openCart").click(function() {
 
@@ -2310,7 +3318,9 @@ $("#openCart").click(function() {
 
 });
 
-/* CLOSE CART */
+/* ==========================================
+   CLOSE CART
+========================================== */
 
 $("#closeCart,#cartOverlay").click(function() {
 
@@ -2320,23 +3330,25 @@ $("#closeCart,#cartOverlay").click(function() {
 
 });
 
-/* CHECKOUT */
+/* ==========================================
+   WHATSAPP CHECKOUT
+========================================== */
 
 $("#checkoutBtn").click(function() {
 
     if(cart.length===0) {
 
-        showToast("Your shopping bag is empty!");
+        showToast("Your shopping bag is empty");
 
         return;
 
     }
 
     let total = cart.reduce(
-        (sum,item)=>sum+(item.price*item.quantity),0
+        (sum,item)=>sum+item.price*item.quantity,0
     );
 
-    let message = "Hello SMRITI Fashion House! I want to place an order:%0A%0A";
+    let message = "Hello SMRITI Fashion House! I want to order:%0A%0A";
 
     cart.forEach(function(item) {
 
@@ -2351,6 +3363,8 @@ $("#checkoutBtn").click(function() {
 
     message += "%0ATotal: "+formatPrice(total);
 
+    /* CHANGE THIS TO YOUR REAL WHATSAPP NUMBER */
+
     let phone = "9779800000000";
 
     window.open(
@@ -2360,7 +3374,9 @@ $("#checkoutBtn").click(function() {
 
 });
 
-/* NEWSLETTER */
+/* ==========================================
+   NEWSLETTER
+========================================== */
 
 $("#newsletterForm").submit(function(e) {
 
@@ -2372,7 +3388,9 @@ $("#newsletterForm").submit(function(e) {
 
 });
 
-/* MOBILE NAVIGATION */
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
 
 $(".menu-btn").click(function() {
 
@@ -2392,13 +3410,19 @@ $(".nav-links a").click(function() {
 
 });
 
-/* INITIALIZE */
+/* ==========================================
+   INITIALIZE WEBSITE
+========================================== */
 
 $(document).ready(function() {
 
     renderProducts();
 
     updateCart();
+
+    console.log("SMRITI Fashion House is ready.");
+
+    console.log("Total unique products:",products.length);
 
 });
 
