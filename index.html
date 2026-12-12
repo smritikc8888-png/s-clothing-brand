@@ -1,563 +1,649 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S Clothing | Women's Fashion Store</title>
+<meta name="description" content="S Clothing — women's fashion, everyday essentials, occasionwear and Nepali traditional styles.">
+<title>S Clothing | Women's Fashion</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
-:root {
-  --pink:#e9b9c6;
-  --dark:#30232a;
-  --cream:#fff8f5;
-  --accent:#a34f68;
-  --white:#ffffff;
+:root{
+  --ink:#262321;
+  --muted:#77716d;
+  --cream:#f8f5f0;
+  --rose:#b87579;
+  --rose-dark:#96575d;
+  --line:#e9e2db;
+  --white:#fff;
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
 }
-* {margin:0;padding:0;box-sizing:border-box}
-body {font-family:'Poppins',sans-serif;background:var(--cream);color:var(--dark)}
-a {text-decoration:none;color:inherit}
-button {cursor:pointer;font-family:inherit}
-header {background:white;position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px #0000000d}
-.topbar {background:var(--dark);color:white;text-align:center;padding:8px;font-size:12px}
-.nav {max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 5%;gap:20px}
-.logo {font-family:'Playfair Display',serif;font-size:30px;font-weight:700;letter-spacing:2px;color:var(--accent)}
-.logo span {color:var(--dark)}
-.navlinks {display:flex;gap:25px;font-size:13px;font-weight:500}
-.navlinks a:hover {color:var(--accent)}
-.navicons {display:flex;gap:18px;font-size:19px}
-.navicons button {border:0;background:none;color:var(--dark);font-size:19px;position:relative}
-#cartCount {position:absolute;top:-10px;right:-10px;background:var(--accent);color:white;border-radius:50%;font-size:10px;padding:3px 6px}
-.menu-toggle {display:none}
-.hero {min-height:540px;background:linear-gradient(90deg,#fff8f5 0%,#fff8f5dd 45%,#ffffff00 100%),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800') center/cover;display:flex;align-items:center;padding:60px 9%}
-.hero-content {max-width:520px}
-.eyebrow {color:var(--accent);letter-spacing:4px;font-size:12px;font-weight:600;margin-bottom:20px}
-.hero h1 {font-family:'Playfair Display',serif;font-size:62px;line-height:1.12;margin-bottom:20px}
-.hero p {line-height:1.8;color:#65565c;margin-bottom:30px}
-.btn {display:inline-block;background:var(--dark);color:white;padding:14px 28px;border:0;transition:.3s}
-.btn:hover {background:var(--accent);transform:translateY(-2px)}
-.section {max-width:1400px;margin:auto;padding:65px 5%}
-.section-title {text-align:center;margin-bottom:35px}
-.section-title small {color:var(--accent);letter-spacing:3px;font-size:11px}
-.section-title h2 {font-family:'Playfair Display',serif;font-size:38px;margin-top:8px}
-.categories {display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.category {height:300px;position:relative;overflow:hidden;cursor:pointer}
-.category img {width:100%;height:100%;object-fit:cover;transition:.5s}
-.category:hover img {transform:scale(1.08)}
-.category-info {position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#0009);color:white;padding:35px 20px 20px}
-.category-info h3 {font-family:'Playfair Display',serif;font-size:25px}
-.shop-toolbar {display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-.filters {display:flex;gap:10px;flex-wrap:wrap}
-.filters button {padding:9px 16px;border:1px solid #e3cfd5;background:white;color:var(--dark);font-size:12px}
-.filters button.active,.filters button:hover {background:var(--dark);color:white}
-.search-sort {display:flex;gap:10px}
-.search-sort input,.search-sort select {padding:10px;border:1px solid #e3cfd5;background:white;font-family:inherit;max-width:180px}
-.products {display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
-.product-card {background:white;position:relative;overflow:hidden}
-.product-image {height:330px;position:relative;overflow:hidden;background:#f0e7e7}
-.product-image img {width:100%;height:100%;object-fit:cover;transition:.5s}
-.product-card:hover .product-image img {transform:scale(1.06)}
-.product-tag {position:absolute;top:12px;left:12px;background:white;color:var(--accent);font-size:10px;padding:6px 10px}
-.wishlist {position:absolute;top:12px;right:12px;border:0;border-radius:50%;background:white;width:35px;height:35px;color:#777}
-.wishlist.liked {color:#d34c75}
-.product-info {padding:15px}
-.product-info small {color:#9b7b85;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.product-info h3 {font-size:14px;font-weight:500;margin:7px 0}
-.price {font-weight:600;color:var(--accent)}
-.old-price {font-size:11px;color:#999;text-decoration:line-through;margin-left:7px}
-.add-cart {width:100%;margin-top:12px;padding:10px;border:1px solid var(--dark);background:white;color:var(--dark);font-size:11px;letter-spacing:1px}
-.add-cart:hover {background:var(--dark);color:white}
-.banner {background:linear-gradient(90deg,#30232aee,#30232a88),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600') center/cover;color:white;text-align:center;padding:90px 20px}
-.banner h2 {font-family:'Playfair Display',serif;font-size:45px;margin-bottom:12px}
-.banner p {margin-bottom:25px}
-.banner .btn {background:white;color:var(--dark)}
-.benefits {display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.benefit {padding:25px;background:white}
-.benefit i {font-size:27px;color:var(--accent);margin-bottom:14px}
-.benefit h3 {font-size:14px;margin-bottom:7px}
-.benefit p {font-size:11px;color:#88777d}
-.newsletter {background:#f3e2e6;text-align:center;padding:65px 20px}
-.newsletter h2 {font-family:'Playfair Display',serif;font-size:34px;margin-bottom:12px}
-.newsletter p {font-size:13px;margin-bottom:20px}
-.newsletter form {display:flex;max-width:480px;margin:auto}
-.newsletter input {flex:1;padding:14px;border:0;min-width:0}
-.newsletter button {border:0;background:var(--dark);color:white;padding:14px 20px}
-footer {background:var(--dark);color:white;padding:55px 6% 20px}
-.footer-grid {display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px;max-width:1300px;margin:auto}
-footer h3 {font-family:'Playfair Display',serif;font-size:23px;margin-bottom:18px}
-footer h4 {margin-bottom:16px;font-size:13px}
-footer p,footer a {font-size:12px;color:#d5c6cc;line-height:2}
-footer a {display:block}
-footer a:hover {color:white}
-.socials {display:flex;gap:15px;margin-top:18px}
-.socials a {font-size:17px}
-.copyright {text-align:center;border-top:1px solid #ffffff25;margin-top:35px;padding-top:20px;font-size:11px;color:#b9a8ae}
-.overlay {display:none;position:fixed;inset:0;background:#0008;z-index:2000}
-.overlay.show {display:block}
-.cart-panel {position:absolute;right:0;top:0;height:100%;width:400px;max-width:100%;background:white;padding:25px;overflow:auto}
-.panel-head {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:18px}
-.panel-head h2 {font-family:'Playfair Display',serif}
-.close {background:none;border:0;font-size:24px}
-.cart-item {display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #eee}
-.cart-item img {width:75px;height:90px;object-fit:cover}
-.cart-item h4 {font-size:12px;margin-bottom:6px}
-.cart-item p {font-size:12px;color:var(--accent)}
-.qty {display:flex;gap:10px;align-items:center;margin-top:8px}
-.qty button {border:1px solid #ddd;background:white;width:25px;height:25px}
-.remove {margin-left:auto;border:0;background:none;color:#a34f68}
-.cart-total {display:flex;justify-content:space-between;padding:20px 0;font-weight:600}
-.checkout {width:100%;padding:15px;background:var(--dark);color:white;border:0}
-.quick-modal {display:none;position:fixed;inset:0;z-index:3000;background:#0009;align-items:center;justify-content:center;padding:20px}
-.quick-modal.show {display:flex}
-.modal-box {background:white;max-width:750px;width:100%;display:grid;grid-template-columns:1fr 1fr;position:relative}
-.modal-box img {width:100%;height:100%;min-height:350px;object-fit:cover}
-.modal-content {padding:35px}
-.modal-content h2 {font-family:'Playfair Display',serif;margin:15px 0}
-.modal-content p {font-size:13px;line-height:1.8;color:#777}
-.modal-close {position:absolute;right:12px;top:10px;border:0;background:white;font-size:23px}
-.size-select {padding:12px;width:100%;margin:20px 0;border:1px solid #ddd}
-.toast {position:fixed;bottom:25px;right:25px;background:var(--dark);color:white;padding:14px 22px;z-index:4000;display:none;font-size:12px}
-@media(max-width:1000px) {
- .products {grid-template-columns:repeat(3,1fr)}
- .categories {grid-template-columns:repeat(2,1fr)}
- .navlinks {gap:12px}
- .footer-grid {grid-template-columns:repeat(2,1fr)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+.topbar{
+  background:var(--ink);color:white;text-align:center;
+  padding:9px 12px;font-size:11px;letter-spacing:1.4px
 }
-@media(max-width:700px) {
- .nav {padding:14px 5%}
- .menu-toggle {display:block;border:0;background:none;font-size:20px}
- .navlinks {display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:20px;flex-direction:column}
- .navlinks.open {display:flex}
- .hero {min-height:450px;background-position:60% center;padding:35px 7%}
- .hero h1 {font-size:43px}
- .products {grid-template-columns:repeat(2,1fr);gap:12px}
- .product-image {height:230px}
- .categories {gap:12px}
- .category {height:220px}
- .section {padding:45px 4%}
- .section-title h2 {font-size:30px}
- .benefits {grid-template-columns:repeat(2,1fr)}
- .banner h2 {font-size:33px}
- .footer-grid {grid-template-columns:1fr 1fr;gap:25px}
- .modal-box {grid-template-columns:1fr;max-height:90vh;overflow:auto}
- .modal-box img {height:250px;min-height:0}
+header{
+  position:sticky;top:0;z-index:20;background:#fff;
+  border-bottom:1px solid var(--line)
 }
-@media(max-width:420px) {
- .products {grid-template-columns:1fr 1fr}
- .product-image {height:190px}
- .product-info {padding:10px}
- .product-info h3 {font-size:12px}
- .search-sort input {width:125px}
- .footer-grid {grid-template-columns:1fr}
+.nav{
+  max-width:1400px;margin:auto;padding:17px 5%;
+  display:flex;align-items:center;justify-content:space-between;gap:25px
+}
+.logo{font:700 28px var(--serif);letter-spacing:2px}
+.logo span{color:var(--rose)}
+.navlinks{display:flex;gap:25px;font-size:12px;letter-spacing:1px}
+.navlinks a:hover{color:var(--rose)}
+.navicons{display:flex;gap:18px;align-items:center}
+.iconbtn{border:0;background:none;font-size:18px;color:var(--ink);position:relative}
+.bagcount{
+  position:absolute;top:-9px;right:-10px;background:var(--rose);
+  color:white;border-radius:50%;font-size:10px;width:17px;height:17px;
+  display:grid;place-items:center
+}
+.mobile-menu{display:none}
+.hero{
+  min-height:570px;display:grid;grid-template-columns:1fr 1fr;
+  background:var(--cream)
+}
+.hero-copy{padding:90px 10%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--rose);font-weight:700}
+.hero h1{font:600 clamp(42px,5vw,68px)/1.12 var(--serif);margin:20px 0}
+.hero p{color:var(--muted);font-size:14px;line-height:1.9;max-width:420px}
+.primary{
+  background:var(--ink);color:white;border:1px solid var(--ink);
+  padding:15px 28px;letter-spacing:1.5px;font-size:11px;
+  display:inline-block;width:max-content;margin-top:28px;transition:.25s
+}
+.primary:hover{background:var(--rose);border-color:var(--rose)}
+.hero-image{min-height:570px;overflow:hidden}
+.hero-image img{height:100%;min-height:570px}
+.section{padding:75px 5%;max-width:1500px;margin:auto}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font:600 38px var(--serif);margin:10px 0}
+.section-head p{font-size:13px;color:var(--muted)}
+.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px
+}
+.category{position:relative;overflow:hidden;background:var(--cream)}
+.category img{height:310px;transition:transform .5s}
+.category:hover img{transform:scale(1.05)}
+.category-label{
+  position:absolute;bottom:0;left:0;right:0;padding:20px;
+  color:white;background:linear-gradient(transparent,rgba(0,0,0,.65))
+}
+.category-label h3{font:24px var(--serif)}
+.category-label span{font-size:10px;letter-spacing:1.5px}
+.shopbar{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;margin:25px 0
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+  border:1px solid var(--line);background:white;padding:9px 14px;
+  font-size:11px;color:var(--muted)
+}
+.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.search-sort{display:flex;gap:8px}
+.search-sort input,.search-sort select{
+  border:1px solid var(--line);padding:10px 12px;font-size:12px;outline:none
+}
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:28px 17px
+}
+.product{min-width:0}
+.product-photo{position:relative;background:var(--cream);overflow:hidden}
+.product-photo img{height:330px;transition:transform .4s}
+.product:hover .product-photo img{transform:scale(1.035)}
+.product-tag{
+  position:absolute;top:12px;left:12px;background:white;
+  padding:6px 9px;font-size:9px;letter-spacing:1px
+}
+.wish{
+  position:absolute;right:12px;top:12px;background:white;border:0;
+  width:34px;height:34px;border-radius:50%;font-size:15px
+}
+.wish.selected{color:#c14e65}
+.product-info{padding:13px 2px}
+.product-category{font-size:9px;letter-spacing:1.4px;color:var(--rose)}
+.product-name{font-size:13px;font-weight:600;margin:7px 0}
+.product-price{font-size:13px}
+.old-price{text-decoration:line-through;color:#aaa;margin-left:7px;font-size:11px}
+.product-actions{display:flex;gap:8px;margin-top:11px}
+.small-btn{
+  flex:1;padding:10px 5px;border:1px solid var(--ink);
+  background:white;font-size:10px;letter-spacing:.7px
+}
+.small-btn.dark{background:var(--ink);color:white}
+.small-btn:hover{background:var(--rose);color:white;border-color:var(--rose)}
+.editorial{
+  display:grid;grid-template-columns:1fr 1fr;background:var(--cream);
+  margin:30px 0
+}
+.editorial img{height:470px}
+.editorial-copy{padding:65px;display:flex;flex-direction:column;justify-content:center}
+.editorial-copy h2{font:42px var(--serif);margin:15px 0}
+.editorial-copy p{font-size:13px;line-height:2;color:var(--muted)}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.benefit i{font-size:24px;color:var(--rose);margin-bottom:15px}
+.benefit h3{font-size:12px;margin-bottom:8px}
+.benefit p{font-size:11px;color:var(--muted);line-height:1.7}
+.newsletter{background:var(--cream);text-align:center;padding:65px 20px}
+.newsletter h2{font:36px var(--serif);margin-bottom:10px}
+.newsletter p{font-size:12px;color:var(--muted);margin-bottom:22px}
+.newsletter form{display:flex;max-width:450px;margin:auto}
+.newsletter input{flex:1;min-width:0;border:1px solid var(--line);padding:14px}
+.newsletter button{background:var(--ink);color:white;border:0;padding:0 20px;font-size:11px}
+footer{background:#262321;color:#fff;padding:55px 5% 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px;max-width:1400px;margin:auto}
+footer h3{font:24px var(--serif);margin-bottom:18px}
+footer h4{font-size:11px;letter-spacing:1px;margin-bottom:18px}
+footer p,footer a{font-size:11px;color:#c7c0bb;line-height:2.2;display:block}
+footer a:hover{color:white}
+.social{display:flex;gap:15px;margin-top:18px}
+.copyright{
+  border-top:1px solid #514b47;margin:35px auto 0;padding-top:18px;
+  text-align:center;color:#aaa;font-size:10px;max-width:1400px
+}
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;
+  display:none
+}
+.drawer{
+  position:fixed;right:-450px;top:0;height:100%;width:min(420px,92%);
+  background:white;z-index:50;padding:25px;transition:right .3s;
+  overflow-y:auto
+}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font:25px var(--serif)}
+.close{border:0;background:none;font-size:23px}
+.cart-item{display:grid;grid-template-columns:85px 1fr auto;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}
+.cart-item img{height:105px}
+.cart-item h4{font-size:12px;margin:5px 0}
+.cart-item p{font-size:11px;color:var(--muted)}
+.qty{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qty button{width:23px;height:23px;border:1px solid var(--line);background:white}
+.remove{border:0;background:none;color:#a44;font-size:11px}
+.cart-total{display:flex;justify-content:space-between;padding:20px 0;font-weight:700}
+.checkout{width:100%;padding:15px;background:var(--ink);color:white;border:0;letter-spacing:1px}
+.empty{text-align:center;color:var(--muted);padding:45px 0;font-size:13px}
+.modal{
+  display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);
+  align-items:center;justify-content:center;padding:20px
+}
+.modal-box{
+  background:white;max-width:750px;width:100%;display:grid;
+  grid-template-columns:1fr 1fr;position:relative
+}
+.modal-box img{height:440px}
+.modal-info{padding:35px;display:flex;flex-direction:column;justify-content:center}
+.modal-info h2{font:28px var(--serif);margin:10px 0}
+.modal-info p{font-size:12px;line-height:1.8;color:var(--muted)}
+.modal-close{position:absolute;right:12px;top:10px;border:0;background:white;font-size:22px}
+.size-select{margin-top:20px;padding:12px;border:1px solid var(--line)}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:white;padding:13px 22px;font-size:12px;
+  z-index:100;display:none
+}
+@media(max-width:900px){
+  .navlinks{gap:12px}
+  .products{grid-template-columns:repeat(3,1fr)}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .product-photo img{height:290px}
+}
+@media(max-width:650px){
+  .nav{padding:14px 5%}
+  .navlinks{display:none}
+  .mobile-menu{display:block}
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:65px 8%}
+  .hero-image,.hero-image img{min-height:350px;height:350px}
+  .section{padding:55px 5%}
+  .section-head h2{font-size:30px}
+  .products{grid-template-columns:repeat(2,1fr);gap:20px 10px}
+  .product-photo img{height:235px}
+  .categories{gap:10px}
+  .category img{height:230px}
+  .shopbar{align-items:flex-start}
+  .search-sort{width:100%}
+  .search-sort input{flex:1;min-width:0}
+  .editorial{grid-template-columns:1fr}
+  .editorial img{height:330px}
+  .editorial-copy{padding:35px 25px}
+  .benefits{grid-template-columns:repeat(2,1fr);gap:30px 15px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .modal-box{grid-template-columns:1fr;max-height:90vh;overflow:auto}
+  .modal-box img{height:260px}
+  .modal-info{padding:22px}
 }
 </style>
 </head>
 
 <body>
+
+<div class="topbar">COMPLIMENTARY DELIVERY ON ORDERS ABOVE NPR 5,000 · NEW COLLECTION AVAILABLE</div>
+
 <header>
-<div class="topbar">WELCOME TO S CLOTHING — STYLE THAT DEFINES YOU</div>
-<div class="nav">
-<button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
-<a href="#" class="logo">S <span>CLOTHING</span></a>
-<nav class="navlinks" id="navLinks">
-<a href="#home">HOME</a>
-<a href="#categories">CATEGORIES</a>
-<a href="#shop">SHOP</a>
-<a href="#new">NEW ARRIVALS</a>
-<a href="#contact">CONTACT</a>
+<nav class="nav">
+  <button class="iconbtn mobile-menu" onclick="document.getElementById('categories').scrollIntoView()">☰</button>
+  <a href="#" class="logo">S <span>CLOTHING</span></a>
+  <div class="navlinks">
+    <a href="#new">NEW ARRIVALS</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#footer">CONTACT</a>
+  </div>
+  <div class="navicons">
+    <button class="iconbtn" onclick="document.getElementById('search').focus()"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button class="iconbtn" onclick="showWishlist()"><i class="fa-regular fa-heart"></i></button>
+    <button class="iconbtn" onclick="openCart()">
+      <i class="fa-solid fa-bag-shopping"></i><span class="bagcount" id="bagcount">0</span>
+    </button>
+  </div>
 </nav>
-<div class="navicons">
-<button onclick="showToast('Wishlist feature')"><i class="far fa-heart"></i></button>
-<button id="openCart"><i class="fa fa-shopping-bag"></i><span id="cartCount">0</span></button>
-</div>
-</div>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-content">
-<div class="eyebrow">NEW SEASON COLLECTION</div>
-<h1>Fashion Is Your Own Beautiful Story.</h1>
-<p>Discover beautiful outfits for every mood, every moment and every version of you. Explore modern and traditional women's fashion at S Clothing.</p>
-<a href="#shop" class="btn">SHOP COLLECTION <i class="fa fa-arrow-right"></i></a>
-</div>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">THE NEW WOMENSWEAR EDIT</span>
+    <h1>Style that<br>speaks for you.</h1>
+    <p>Discover a thoughtfully selected collection of contemporary fashion and timeless classics. From everyday essentials to unforgettable occasionwear.</p>
+    <a href="#new" class="primary">SHOP THE COLLECTION &nbsp; →</a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" alt="Women's fashion collection">
+  </div>
 </section>
 
 <section class="section" id="categories">
-<div class="section-title">
-<small>EXPLORE OUR COLLECTION</small>
-<h2>Shop By Category</h2>
-</div>
-<div class="categories">
-<div class="category" onclick="filterCategory('Dresses')">
-<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700" alt="Women's dresses">
-<div class="category-info"><h3>Dresses</h3></div>
-</div>
-<div class="category" onclick="filterCategory('Traditional')">
-<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Traditional outfits">
-<div class="category-info"><h3>Traditional Wear</h3></div>
-</div>
-<div class="category" onclick="filterCategory('Tops')">
-<img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700" alt="Women's tops">
-<div class="category-info"><h3>Tops & Shirts</h3></div>
-</div>
-<div class="category" onclick="filterCategory('Outerwear')">
-<img src="https://images.unsplash.com/photo-1548624149-f1a6a3f5e9a1?w=700" alt="Women's outerwear">
-<div class="category-info"><h3>Outerwear</h3></div>
-</div>
-</div>
+  <div class="section-head">
+    <span class="eyebrow">FIND YOUR STYLE</span>
+    <h2>Shop by category</h2>
+    <p>Pieces for every mood, moment and occasion.</p>
+  </div>
+  <div class="categories">
+    <a href="#new" class="category" onclick="setCategory('Dresses')">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80" alt="Dresses">
+      <div class="category-label"><h3>Dresses</h3><span>EXPLORE COLLECTION →</span></div>
+    </a>
+    <a href="#new" class="category" onclick="setCategory('Tops')">
+      <img src="https://images.unsplash.com/photo-1564257577-0a5f7c8a9a15?auto=format&fit=crop&w=700&q=80" alt="Tops">
+      <div class="category-label"><h3>Tops & Shirts</h3><span>EXPLORE COLLECTION →</span></div>
+    </a>
+    <a href="#new" class="category" onclick="setCategory('Traditional')">
+      <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" alt="Traditional wear">
+      <div class="category-label"><h3>Traditional</h3><span>EXPLORE COLLECTION →</span></div>
+    </a>
+    <a href="#new" class="category" onclick="setCategory('Bottoms')">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80" alt="Bottoms">
+      <div class="category-label"><h3>Bottoms</h3><span>EXPLORE COLLECTION →</span></div>
+    </a>
+  </div>
 </section>
 
-<section class="section" id="shop">
-<div class="section-title">
-<small>CURATED FOR YOU</small>
-<h2>Our Fashion Collection</h2>
-</div>
-<div class="shop-toolbar">
-<div class="filters" id="filters">
-<button class="active" data-category="All">All</button>
-<button data-category="Dresses">Dresses</button>
-<button data-category="Tops">Tops</button>
-<button data-category="Bottoms">Bottoms</button>
-<button data-category="Traditional">Traditional</button>
-<button data-category="Outerwear">Outerwear</button>
-<button data-category="Sets">Sets</button>
-<button data-category="Accessories">Accessories</button>
-</div>
-<div class="search-sort">
-<input type="search" id="search" placeholder="Search products...">
-<select id="sort">
-<option value="default">Sort by</option>
-<option value="low">Price: Low to High</option>
-<option value="high">Price: High to Low</option>
-</select>
-</div>
-</div>
-<div class="products" id="productGrid"></div>
+<section class="section" id="new">
+  <div class="section-head">
+    <span class="eyebrow">CURATED FOR YOU</span>
+    <h2>Our collection</h2>
+    <p>Find something beautiful for every day.</p>
+  </div>
+
+  <div class="shopbar">
+    <div class="filters">
+      <button class="filter active" data-cat="All">ALL</button>
+      <button class="filter" data-cat="Dresses">DRESSES</button>
+      <button class="filter" data-cat="Tops">TOPS</button>
+      <button class="filter" data-cat="Bottoms">BOTTOMS</button>
+      <button class="filter" data-cat="Traditional">TRADITIONAL</button>
+      <button class="filter" data-cat="Outerwear">OUTERWEAR</button>
+      <button class="filter" data-cat="Sets">SETS</button>
+    </div>
+    <div class="search-sort">
+      <input id="search" type="search" placeholder="Search products...">
+      <select id="sort">
+        <option value="default">Sort by</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="az">Name: A to Z</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="products" id="products"></div>
 </section>
 
-<section class="banner" id="new">
-<h2>Discover Your New Look</h2>
-<p>Beautiful fashion, made for every occasion.</p>
-<a href="#shop" class="btn">EXPLORE NOW</a>
+<section class="section" id="collection">
+  <div class="editorial">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Contemporary women's style">
+    <div class="editorial-copy">
+      <span class="eyebrow">THE S CLOTHING STORY</span>
+      <h2>Confidence is always in style.</h2>
+      <p>We believe fashion should feel as good as it looks. Our collection brings together modern silhouettes, graceful traditional designs and versatile essentials made for women with their own sense of style.</p>
+      <a href="#new" class="primary">DISCOVER YOUR STYLE →</a>
+    </div>
+  </div>
 </section>
 
 <section class="section">
-<div class="section-title">
-<small>THE S CLOTHING PROMISE</small>
-<h2>Shopping Made Special</h2>
-</div>
-<div class="benefits">
-<div class="benefit"><i class="fa fa-truck"></i><h3>Delivery Available</h3><p>Delivery options for your orders.</p></div>
-<div class="benefit"><i class="fa fa-shirt"></i><h3>Fashion Variety</h3><p>Styles for every occasion.</p></div>
-<div class="benefit"><i class="fa fa-heart"></i><h3>Style With Love</h3><p>Curated looks for women.</p></div>
-<div class="benefit"><i class="fa fa-headset"></i><h3>Customer Support</h3><p>We're here to help you.</p></div>
-</div>
+  <div class="section-head">
+    <span class="eyebrow">THE S CLOTHING PROMISE</span>
+    <h2>A better shopping experience</h2>
+  </div>
+  <div class="benefits">
+    <div class="benefit"><i class="fa-solid fa-truck-fast"></i><h3>DELIVERY ACROSS NEPAL</h3><p>Convenient delivery to your doorstep.</p></div>
+    <div class="benefit"><i class="fa-solid fa-heart"></i><h3>CURATED STYLES</h3><p>Fashion selected with care and attention.</p></div>
+    <div class="benefit"><i class="fa-solid fa-shirt"></i><h3>STYLE FOR EVERY DAY</h3><p>From everyday essentials to special occasions.</p></div>
+    <div class="benefit"><i class="fa-solid fa-headset"></i><h3>HERE TO HELP</h3><p>Contact our team for product assistance.</p></div>
+  </div>
 </section>
 
 <section class="newsletter">
-<h2>Join Our Fashion Circle</h2>
-<p>Subscribe to hear about new arrivals and special collections.</p>
-<form id="newsletterForm">
-<input type="email" placeholder="Enter your email address" required>
-<button type="submit">SUBSCRIBE</button>
-</form>
+  <span class="eyebrow">STAY IN THE LOOP</span>
+  <h2>A little note from us.</h2>
+  <p>Sign up for new arrivals, styling inspiration and special updates.</p>
+  <form id="newsletterForm">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit">SUBSCRIBE</button>
+  </form>
 </section>
 
-<footer id="contact">
-<div class="footer-grid">
-<div>
-<h3>S CLOTHING</h3>
-<p>Discover your style with our collection of modern, traditional, casual and occasion wear for women.</p>
-<div class="socials">
-<a href="#"><i class="fab fa-facebook-f"></i></a>
-<a href="#"><i class="fab fa-instagram"></i></a>
-<a href="#"><i class="fab fa-tiktok"></i></a>
-<a href="#"><i class="fab fa-pinterest"></i></a>
-</div>
-</div>
-<div>
-<h4>SHOP</h4>
-<a href="#shop">New Arrivals</a>
-<a href="#shop">Dresses</a>
-<a href="#shop">Traditional Wear</a>
-<a href="#shop">Tops & Bottoms</a>
-<a href="#shop">Accessories</a>
-</div>
-<div>
-<h4>HELP</h4>
-<a href="#contact">Contact Us</a>
-<a href="#contact">Shipping Information</a>
-<a href="#contact">Returns & Exchanges</a>
-<a href="#contact">Size Guide</a>
-</div>
-<div>
-<h4>CONTACT</h4>
-<p>Address: Add your shop address, Nepal</p>
-<p>Phone: +977-98XXXXXXXX</p>
-<p>Email: hello@sclothing.com</p>
-</div>
-</div>
-<div class="copyright">© 2026 S Clothing. All Rights Reserved.</div>
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <h3>S CLOTHING</h3>
+      <p>Contemporary women's fashion, timeless pieces and styles for every occasion. Find your confidence. Find your style.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>SHOP</h4>
+      <a href="#new">New Arrivals</a>
+      <a href="#categories">Dresses</a>
+      <a href="#categories">Traditional Wear</a>
+      <a href="#categories">Tops & Bottoms</a>
+    </div>
+    <div>
+      <h4>HELP</h4>
+      <a href="#footer">Contact Us</a>
+      <a href="#footer">Delivery Information</a>
+      <a href="#footer">Returns & Exchanges</a>
+      <a href="#footer">Size Guide</a>
+    </div>
+    <div>
+      <h4>CONTACT</h4>
+      <p>Address: Add your shop address, Nepal</p>
+      <p>Phone: +977-98XXXXXXXX</p>
+      <p>Email: hello@sclothing.com</p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 S CLOTHING. ALL RIGHTS RESERVED.</div>
 </footer>
 
-<div class="overlay" id="cartOverlay">
-<div class="cart-panel">
-<div class="panel-head">
-<h2>Your Shopping Bag</h2>
-<button class="close" id="closeCart">&times;</button>
-</div>
-<div id="cartItems"></div>
-<div class="cart-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
-<button class="checkout" onclick="checkout()">PROCEED TO CHECKOUT</button>
-</div>
-</div>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
 
-<div class="quick-modal" id="quickModal">
-<div class="modal-box">
-<button class="modal-close" onclick="closeQuick()">&times;</button>
-<img id="quickImage" src="" alt="Selected product">
-<div class="modal-content">
-<small id="quickCategory"></small>
-<h2 id="quickName"></h2>
-<div class="price" id="quickPrice"></div>
-<p>Discover a beautiful style from S Clothing's collection. Choose your preferred size and add this item to your shopping bag.</p>
-<select class="size-select" id="quickSize">
-<option value="">Select Size</option>
-<option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
-</select>
-<button class="btn" id="quickAdd">ADD TO BAG</button>
-</div>
-</div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h2>Your shopping bag</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total"><span>Subtotal</span><span id="cartTotal">NPR 0</span></div>
+  <button class="checkout" onclick="checkout()">CONTINUE TO CHECKOUT</button>
+  <p style="font-size:10px;color:#888;margin-top:12px;text-align:center">Shipping and taxes calculated at checkout.</p>
+</aside>
+
+<div class="modal" id="quickModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeQuick()">×</button>
+    <img id="quickImage" src="" alt="Product image">
+    <div class="modal-info">
+      <span class="eyebrow" id="quickCategory"></span>
+      <h2 id="quickName"></h2>
+      <strong id="quickPrice"></strong>
+      <p style="margin-top:15px">A beautiful addition to your wardrobe. Select your preferred size before adding this item to your shopping bag.</p>
+      <select class="size-select" id="quickSize">
+        <option value="">Select size</option>
+        <option>XS</option><option>S</option><option>M</option>
+        <option>L</option><option>XL</option><option>XXL</option>
+        <option>Free Size</option>
+      </select>
+      <button class="primary" style="width:100%" onclick="addQuickToCart()">ADD TO BAG</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 const products = [
-{id:1,name:"Floral Midi Dress",category:"Dresses",price:2490,image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700",tag:"NEW"},
-{id:2,name:"Elegant Evening Gown",category:"Dresses",price:5990,image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=700",tag:"BESTSELLER"},
-{id:3,name:"Classic Black Maxi Dress",category:"Dresses",price:3290,image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700"},
-{id:4,name:"Satin Slip Dress",category:"Dresses",price:2890,image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=700"},
-{id:5,name:"Party Sequin Dress",category:"Dresses",price:4490,image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=700"},
-{id:6,name:"Off Shoulder Mini Dress",category:"Dresses",price:2790,image:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=700"},
-{id:7,name:"Bodycon Cocktail Dress",category:"Dresses",price:2990,image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700"},
-{id:8,name:"Summer Sundress",category:"Dresses",price:1990,image:"https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=700"},
-{id:9,name:"Pleated Shirt Dress",category:"Dresses",price:3190,image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=700"},
-{id:10,name:"Ruffle Wrap Dress",category:"Dresses",price:2690,image:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=700"},
-{id:11,name:"Corset Party Dress",category:"Dresses",price:3890,image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=700"},
-{id:12,name:"Long Sleeve Knit Dress",category:"Dresses",price:3490,image:"https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=700"},
-
-{id:13,name:"Classic White Shirt",category:"Tops",price:1590,image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700"},
-{id:14,name:"Silk Satin Blouse",category:"Tops",price:2290,image:"https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700"},
-{id:15,name:"Ribbed Tank Top",category:"Tops",price:890,image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700"},
-{id:16,name:"Oversized Graphic T-Shirt",category:"Tops",price:990,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700"},
-{id:17,name:"Puff Sleeve Blouse",category:"Tops",price:1790,image:"https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700"},
-{id:18,name:"Linen Summer Tunic",category:"Tops",price:1690,image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700"},
-{id:19,name:"Cropped Cardigan Top",category:"Tops",price:1990,image:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=700"},
-{id:20,name:"Halter Neck Top",category:"Tops",price:1390,image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700"},
-{id:21,name:"Formal Office Shirt",category:"Tops",price:1890,image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700"},
-
-{id:22,name:"High Waist Straight Jeans",category:"Bottoms",price:2790,image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700"},
-{id:23,name:"Wide Leg Trousers",category:"Bottoms",price:2390,image:"https://images.unsplash.com/photo-1506629905607-d9a9a3f0a3d2?w=700"},
-{id:24,name:"Pleated Midi Skirt",category:"Bottoms",price:1890,image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=700"},
-{id:25,name:"Denim Mini Skirt",category:"Bottoms",price:1690,image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=700"},
-{id:26,name:"Tailored Formal Pants",category:"Bottoms",price:2490,image:"https://images.unsplash.com/photo-1506629905607-d9a9a3f0a3d2?w=700"},
-{id:27,name:"Casual Denim Shorts",category:"Bottoms",price:1490,image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700"},
-{id:28,name:"Black Leggings",category:"Bottoms",price:1190,image:"https://images.unsplash.com/photo-1506629905607-d9a9a3f0a3d2?w=700"},
-{id:29,name:"Cargo Wide Leg Pants",category:"Bottoms",price:2590,image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700"},
-
-{id:30,name:"Traditional Red Saree",category:"Traditional",price:7990,image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700",tag:"SPECIAL"},
-{id:31,name:"Elegant Drape Saree",category:"Traditional",price:6490,image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700"},
-{id:32,name:"Bridal Lehenga Set",category:"Traditional",price:18990,image:"https://images.unsplash.com/photo-1583391733956-6c78276477e5?w=700"},
-{id:33,name:"Nepali Red Bridal Set",category:"Traditional",price:22990,image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700"},
-{id:34,name:"Anarkali Suit",category:"Traditional",price:4990,image:"https://images.unsplash.com/photo-1583391733956-6c78276477e5?w=700"},
-{id:35,name:"Cotton Kurti",category:"Traditional",price:1790,image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700"},
-{id:36,name:"Palazzo Kurta Set",category:"Traditional",price:3290,image:"https://images.unsplash.com/photo-1583391733956-6c78276477e5?w=700"},
-{id:37,name:"Embroidered Gown",category:"Traditional",price:8990,image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=700"},
-{id:38,name:"Festive Sharara Set",category:"Traditional",price:5790,image:"https://images.unsplash.com/photo-1583391733956-6c78276477e5?w=700"},
-{id:39,name:"Mehendi Green Lehenga",category:"Traditional",price:14990,image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700"},
-
-{id:40,name:"Long Wool Coat",category:"Outerwear",price:5990,image:"https://images.unsplash.com/photo-1548624149-f1a6a3f5e9a1?w=700"},
-{id:41,name:"Classic Denim Jacket",category:"Outerwear",price:3490,image:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=700"},
-{id:42,name:"Tailored Blazer",category:"Outerwear",price:4290,image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700"},
-{id:43,name:"Soft Knit Cardigan",category:"Outerwear",price:2990,image:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=700"},
-{id:44,name:"Cropped Leather Jacket",category:"Outerwear",price:4990,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700"},
-{id:45,name:"Puffer Winter Jacket",category:"Outerwear",price:5490,image:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=700"},
-
-{id:46,name:"Two Piece Co-ord Set",category:"Sets",price:3490,image:"https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700"},
-{id:47,name:"Linen Matching Set",category:"Sets",price:3790,image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700"},
-{id:48,name:"Casual Jumpsuit",category:"Sets",price:2990,image:"https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=700"},
-{id:49,name:"Elegant Romper",category:"Sets",price:2490,image:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=700"},
-{id:50,name:"Women's Suit Set",category:"Sets",price:6990,image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700"},
-
-{id:51,name:"Pearl Necklace Set",category:"Accessories",price:1290,image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"},
-{id:52,name:"Elegant Handbag",category:"Accessories",price:2490,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"}
+{id:1,name:"Classic Satin Midi Dress",category:"Dresses",price:4200,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"},
+{id:2,name:"Floral Summer Maxi Dress",category:"Dresses",price:3800,tag:"NEW",image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85"},
+{id:3,name:"Elegant Black Evening Gown",category:"Dresses",price:6500,tag:"OCCASION",image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85"},
+{id:4,name:"White Cotton Shirt Dress",category:"Dresses",price:3200,tag:"",image:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85"},
+{id:5,name:"Modern Corset Top",category:"Tops",price:2200,tag:"TRENDING",image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"},
+{id:6,name:"Classic White Button Shirt",category:"Tops",price:1900,tag:"ESSENTIAL",image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85"},
+{id:7,name:"Soft Knit Sweater",category:"Tops",price:2900,tag:"",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85"},
+{id:8,name:"Elegant Satin Blouse",category:"Tops",price:2600,tag:"NEW",image:"https://images.unsplash.com/photo-1564257577-0a5f7c8a9a15?auto=format&fit=crop&w=700&q=85"},
+{id:9,name:"High Waist Straight Jeans",category:"Bottoms",price:3500,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"},
+{id:10,name:"Wide Leg Tailored Trousers",category:"Bottoms",price:3100,tag:"",image:"https://images.unsplash.com/photo-1506629905607-d9b297d8f8d1?auto=format&fit=crop&w=700&q=85"},
+{id:11,name:"Pleated Midi Skirt",category:"Bottoms",price:2400,tag:"",image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"},
+{id:12,name:"Classic Denim Shorts",category:"Bottoms",price:1800,tag:"SUMMER",image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=85"},
+{id:13,name:"Traditional Red Bridal Lehenga",category:"Traditional",price:18500,tag:"BRIDAL",image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85"},
+{id:14,name:"Elegant Drape Saree",category:"Traditional",price:7800,tag:"",image:"https://images.unsplash.com/photo-1610189012906-4c5f4d9f8f91?auto=format&fit=crop&w=700&q=85"},
+{id:15,name:"Nepali Kurta Suruwal Set",category:"Traditional",price:4800,tag:"TRADITIONAL",image:"https://images.unsplash.com/photo-1583391733981-849840e8f8c7?auto=format&fit=crop&w=700&q=85"},
+{id:16,name:"Embroidered Anarkali Suit",category:"Traditional",price:6900,tag:"",image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=85"},
+{id:17,name:"Long Wool Blend Coat",category:"Outerwear",price:8500,tag:"WINTER",image:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=85"},
+{id:18,name:"Classic Tailored Blazer",category:"Outerwear",price:5200,tag:"WORKWEAR",image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85"},
+{id:19,name:"Cropped Denim Jacket",category:"Outerwear",price:3900,tag:"",image:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=85"},
+{id:20,name:"Soft Cardigan",category:"Outerwear",price:2800,tag:"",image:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=85"},
+{id:21,name:"Linen Co-Ord Set",category:"Sets",price:4600,tag:"TRENDING",image:"https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=85"},
+{id:22,name:"Printed Two Piece Set",category:"Sets",price:3900,tag:"",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"},
+{id:23,name:"Elegant Jumpsuit",category:"Sets",price:4300,tag:"NEW",image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85"},
+{id:24,name:"Comfortable Lounge Set",category:"Sets",price:2700,tag:"",image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"}
 ];
 
-let cart = [];
-let activeCategory = "All";
-let quickProduct = null;
+let activeCategory="All";
+let cart=[];
+let wishlist=[];
+let quickProduct=null;
 
-function money(n) {
- return "Rs. " + n.toLocaleString("en-IN");
+function money(value){
+  return "NPR "+value.toLocaleString("en-IN");
 }
 
-function renderProducts() {
- let search = $("#search").val().toLowerCase();
- let sort = $("#sort").val();
+function renderProducts(){
+  let search=$("#search").val().toLowerCase();
+  let list=products.filter(p=>{
+    let categoryMatch=activeCategory==="All"||p.category===activeCategory;
+    let searchMatch=p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search);
+    return categoryMatch&&searchMatch;
+  });
 
- let list = products.filter(p => {
-  let matchCategory = activeCategory === "All" || p.category === activeCategory;
-  let matchSearch = p.name.toLowerCase().includes(search);
-  return matchCategory && matchSearch;
- });
+  let sort=$("#sort").val();
+  if(sort==="low")list.sort((a,b)=>a.price-b.price);
+  if(sort==="high")list.sort((a,b)=>b.price-a.price);
+  if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
 
- if(sort === "low") list.sort((a,b)=>a.price-b.price);
- if(sort === "high") list.sort((a,b)=>b.price-a.price);
-
- $("#productGrid").html(list.map(p => `
-  <div class="product-card">
-   <div class="product-image">
-    <img src="${p.image}" alt="${p.name}" loading="lazy"
-    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700'">
-    ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-    <button class="wishlist" onclick="toggleWishlist(this)" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
-   </div>
-   <div class="product-info">
-    <small>${p.category}</small>
-    <h3>${p.name}</h3>
-    <div class="price">${money(p.price)}</div>
-    <button class="add-cart" onclick="addToCart(${p.id})">ADD TO BAG</button>
-    <button class="add-cart" onclick="openQuick(${p.id})">QUICK VIEW</button>
-   </div>
-  </div>
- `).join(""));
+  $("#products").html(list.map(p=>`
+    <article class="product">
+      <div class="product-photo">
+        <img src="${p.image}" alt="${p.name}" loading="lazy"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80'">
+        ${p.tag?`<span class="product-tag">${p.tag}</span>`:""}
+        <button class="wish ${wishlist.includes(p.id)?"selected":""}" onclick="toggleWish(${p.id})" aria-label="Add to wishlist">
+          <i class="${wishlist.includes(p.id)?"fa-solid":"fa-regular"} fa-heart"></i>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category.toUpperCase()}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">${money(p.price)}</div>
+        <div class="product-actions">
+          <button class="small-btn" onclick="quickView(${p.id})">QUICK VIEW</button>
+          <button class="small-btn dark" onclick="addToCart(${p.id})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+  `).join(""));
 }
 
-function filterCategory(category) {
- activeCategory = category;
- $("#filters button").removeClass("active");
- $(`#filters button[data-category="${category}"]`).addClass("active");
- renderProducts();
- document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+function setCategory(category){
+  activeCategory=category;
+  $(".filter").removeClass("active");
+  $(`.filter[data-cat="${category}"]`).addClass("active");
+  renderProducts();
 }
 
-$("#filters").on("click","button",function() {
- filterCategory($(this).data("category"));
+$(".filter").on("click",function(){
+  setCategory($(this).data("cat"));
 });
-$("#search,#sort").on("input change",renderProducts);
+$("#search").on("input",renderProducts);
+$("#sort").on("change",renderProducts);
 
-function toggleWishlist(btn) {
- $(btn).toggleClass("liked");
- $(btn).find("i").toggleClass("far fas");
- showToast($(btn).hasClass("liked") ? "Added to wishlist" : "Removed from wishlist");
+function toast(message){
+  $("#toast").text(message).stop(true,true).fadeIn(200);
+  setTimeout(()=>$("#toast").fadeOut(300),2000);
 }
 
-function addToCart(id,size="M") {
- let product = products.find(p=>p.id===id);
- let existing = cart.find(item=>item.id===id && item.size===size);
- if(existing) existing.qty++;
- else cart.push({...product,qty:1,size});
- updateCart();
- showToast(product.name+" added to your bag");
+function toggleWish(id){
+  if(wishlist.includes(id)){
+    wishlist=wishlist.filter(x=>x!==id);
+    toast("Removed from wishlist");
+  }else{
+    wishlist.push(id);
+    toast("Added to wishlist");
+  }
+  renderProducts();
 }
 
-function updateCart() {
- let count = cart.reduce((sum,item)=>sum+item.qty,0);
- let total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
- $("#cartCount").text(count);
- $("#cartTotal").text(money(total));
-
- if(cart.length===0) {
-  $("#cartItems").html("<p style='padding:25px 0;color:#777'>Your shopping bag is empty.</p>");
-  return;
- }
-
- $("#cartItems").html(cart.map((item,index)=>`
-  <div class="cart-item">
-   <img src="${item.image}" alt="${item.name}">
-   <div>
-    <h4>${item.name}</h4>
-    <p>${money(item.price)} · Size ${item.size}</p>
-    <div class="qty">
-     <button onclick="changeQty(${index},-1)">-</button>
-     <span>${item.qty}</span>
-     <button onclick="changeQty(${index},1)">+</button>
-    </div>
-   </div>
-   <button class="remove" onclick="removeItem(${index})"><i class="fa fa-trash"></i></button>
-  </div>
- `).join(""));
+function showWishlist(){
+  if(!wishlist.length){
+    toast("Your wishlist is empty");
+    return;
+  }
+  let names=wishlist.map(id=>products.find(p=>p.id===id).name).join(", ");
+  toast("Wishlist: "+names);
 }
 
-function changeQty(index,change) {
- cart[index].qty+=change;
- if(cart[index].qty<=0) cart.splice(index,1);
- updateCart();
+function addToCart(id){
+  let product=products.find(p=>p.id===id);
+  let existing=cart.find(item=>item.id===id&&item.size==="M");
+  if(existing)existing.qty++;
+  else cart.push({...product,qty:1,size:"M"});
+  updateCart();
+  toast(product.name+" added to bag");
 }
 
-function removeItem(index) {
- cart.splice(index,1);
- updateCart();
+function updateCart(){
+  $("#bagcount").text(cart.reduce((sum,item)=>sum+item.qty,0));
+  if(!cart.length){
+    $("#cartItems").html('<div class="empty"><i class="fa-solid fa-bag-shopping" style="font-size:35px;margin-bottom:15px"></i><br>Your shopping bag is empty.</div>');
+  }else{
+    $("#cartItems").html(cart.map(item=>`
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}">
+        <div>
+          <h4>${item.name}</h4>
+          <p>${money(item.price)} · Size ${item.size}</p>
+          <div class="qty">
+            <button onclick="changeQty(${item.id},'${item.size}',-1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${item.id},'${item.size}',1)">+</button>
+          </div>
+        </div>
+        <button class="remove" onclick="removeItem(${item.id},'${item.size}')">Remove</button>
+      </div>
+    `).join(""));
+  }
+  let total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  $("#cartTotal").text(money(total));
 }
 
-function checkout() {
- if(cart.length===0) {
-  showToast("Your shopping bag is empty");
-  return;
- }
- showToast("Demo checkout: connect your payment and order system.");
+function changeQty(id,size,amount){
+  let item=cart.find(x=>x.id===id&&x.size===size);
+  if(!item)return;
+  item.qty+=amount;
+  if(item.qty<=0)cart=cart.filter(x=>!(x.id===id&&x.size===size));
+  updateCart();
 }
 
-function openQuick(id) {
- quickProduct = products.find(p=>p.id===id);
- $("#quickImage").attr("src",quickProduct.image);
- $("#quickName").text(quickProduct.name);
- $("#quickCategory").text(quickProduct.category);
- $("#quickPrice").text(money(quickProduct.price));
- $("#quickSize").val("");
- $("#quickModal").addClass("show");
+function removeItem(id,size){
+  cart=cart.filter(x=>!(x.id===id&&x.size===size));
+  updateCart();
+  toast("Item removed");
 }
 
-function closeQuick() {
- $("#quickModal").removeClass("show");
+function openCart(){
+  $("#overlay").fadeIn(150);
+  $("#cartDrawer").addClass("open");
+}
+function closeCart(){
+  $("#overlay").fadeOut(150);
+  $("#cartDrawer").removeClass("open");
 }
 
-$("#quickAdd").on("click",function() {
- let size=$("#quickSize").val();
- if(!size) {
-  showToast("Please select your size");
-  return;
- }
- addToCart(quickProduct.id,size);
- closeQuick();
+function quickView(id){
+  quickProduct=products.find(p=>p.id===id);
+  $("#quickImage").attr("src",quickProduct.image);
+  $("#quickName").text(quickProduct.name);
+  $("#quickCategory").text(quickProduct.category);
+  $("#quickPrice").text(money(quickProduct.price));
+  $("#quickSize").val("");
+  $("#quickModal").css("display","flex");
+}
+function closeQuick(){
+  $("#quickModal").hide();
+}
+function addQuickToCart(){
+  let size=$("#quickSize").val();
+  if(!size){
+    toast("Please select a size");
+    return;
+  }
+  let existing=cart.find(x=>x.id===quickProduct.id&&x.size===size);
+  if(existing)existing.qty++;
+  else cart.push({...quickProduct,qty:1,size});
+  updateCart();
+  closeQuick();
+  toast("Added to shopping bag");
+}
+
+function checkout(){
+  if(!cart.length){
+    toast("Your shopping bag is empty");
+    return;
+  }
+  alert("Thank you for shopping with S Clothing! This is a demo checkout. Connect a real payment and order system before accepting customer orders.");
+}
+
+$("#newsletterForm").on("submit",function(e){
+  e.preventDefault();
+  toast("Thank you for subscribing!");
+  this.reset();
 });
 
-$("#openCart").on("click",()=>$("#cartOverlay").addClass("show"));
-$("#closeCart").on("click",()=>$("#cartOverlay").removeClass("show"));
-$("#cartOverlay").on("click",function(e) {
- if(e.target===this) $(this).removeClass("show");
-});
-
-function showToast(message) {
- $("#toast").stop(true,true).text(message).fadeIn(200).delay(1800).fadeOut(300);
-}
-
-$("#newsletterForm").on("submit",function(e) {
- e.preventDefault();
- showToast("Thank you for subscribing!");
- this.reset();
-});
-
-$("#menuToggle").on("click",function() {
- $("#navLinks").toggleClass("open");
-});
-
-$("#navLinks a").on("click",function() {
- $("#navLinks").removeClass("open");
+$("#quickModal").on("click",function(e){
+  if(e.target===this)closeQuick();
 });
 
 renderProducts();
