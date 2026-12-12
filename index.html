@@ -1,2357 +1,1523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="S Clothing - Women's Fashion Boutique">
-<title>S Clothing | Women's Fashion</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
-<style>
-:root {
-    --ink: #211b1b;
-    --muted: #77706e;
-    --rose: #a94e62;
-    --rose-dark: #873b4d;
-    --blush: #f7eeeb;
-    --cream: #fbf8f4;
-    --line: #e9dfda;
-    --white: #fff;
-    --shadow: 0 16px 45px rgba(45,28,29,.10);
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: "DM Sans", sans-serif;
-}
-
-button, input, select {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
-.announcement {
-    background: #2a2021;
-    color: white;
-    text-align: center;
-    padding: 10px 15px;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.topbar {
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5.5%;
-    font-size: 11px;
-    color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    background: white;
-}
-
-.topbar .social {
-    display: flex;
-    gap: 15px;
-}
-
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(255,255,255,.96);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
-    height: 82px;
-    max-width: 1440px;
-    margin: auto;
-    padding: 0 5.5%;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-}
-
-.brand {
-    font-family: "Playfair Display", serif;
-    font-size: 31px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
-}
-
-.brand span {
-    color: var(--rose);
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .5px;
-}
-
-.nav a {
-    padding: 30px 0;
-    transition: color .2s;
-}
-
-.nav a:hover,
-.nav a.active {
-    color: var(--rose);
-}
-
-.header-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 19px;
-}
-
-.icon-btn {
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font-size: 17px;
-    position: relative;
-    padding: 6px;
-}
-
-.count {
-    position: absolute;
-    right: -4px;
-    top: -4px;
-    background: var(--rose);
-    color: white;
-    border-radius: 50%;
-    width: 16px;
-    height: 16px;
-    font-size: 9px;
-    display: grid;
-    place-items: center;
-}
-
-.menu-toggle {
-    display: none;
-}
-
-.hero {
-    min-height: 590px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #eadbd5;
-    overflow: hidden;
-}
-
-.hero-copy {
-    padding: 90px 10% 80px 14%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-}
-
-.eyebrow {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--rose);
-    font-weight: 700;
-}
-
-.hero h1 {
-    font-family: "Playfair Display", serif;
-    font-size: clamp(48px,6vw,78px);
-    line-height: 1.04;
-    font-weight: 500;
-    margin: 22px 0 18px;
-    max-width: 600px;
-}
-
-.hero p {
-    color: #625754;
-    line-height: 1.9;
-    font-size: 14px;
-    max-width: 430px;
-    margin: 0 0 30px;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: white;
-    padding: 15px 25px;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 700;
-    transition: .25s;
-}
-
-.btn:hover {
-    background: var(--rose);
-    border-color: var(--rose);
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background: transparent;
-    color: var(--ink);
-}
-
-.btn-outline:hover {
-    color: white;
-}
-
-.hero-photo {
-    min-height: 590px;
-    background:
-        linear-gradient(0deg,rgba(35,20,22,.08),rgba(35,20,22,.02)),
-        url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1300&q=85")
-        center 35%/cover;
-}
-
-.trust-strip {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    background: white;
-    padding: 24px 6%;
-    border-bottom: 1px solid var(--line);
-}
-
-.trust-item {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    color: #514947;
-    font-size: 11px;
-    letter-spacing: .4px;
-}
-
-.trust-item i {
-    color: var(--rose);
-    font-size: 17px;
-}
-
-.section {
-    max-width: 1440px;
-    margin: auto;
-    padding: 85px 5.5%;
-}
-
-.section-head {
-    text-align: center;
-    margin-bottom: 38px;
-}
-
-.section-head .eyebrow {
-    display: block;
-}
-
-.section-head h2 {
-    font: 500 clamp(32px,4vw,45px) "Playfair Display",serif;
-    margin: 12px 0;
-}
-
-.section-head p {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 0;
-}
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 17px;
-}
-
-.category-card {
-    height: 350px;
-    position: relative;
-    overflow: hidden;
-    background: #eee;
-}
-
-.category-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s;
-}
-
-.category-card:hover img {
-    transform: scale(1.06);
-}
-
-.category-card:after {
-    content: "";
-    position: absolute;
-    inset: 35% 0 0;
-    background: linear-gradient(transparent,rgba(22,15,15,.65));
-}
-
-.category-label {
-    position: absolute;
-    z-index: 1;
-    bottom: 24px;
-    left: 24px;
-    color: white;
-}
-
-.category-label small {
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.category-label h3 {
-    font: 500 27px "Playfair Display",serif;
-    margin: 5px 0;
-}
-
-.shop-section {
-    background: white;
-    max-width: none;
-}
-
-.shop-inner {
-    max-width: 1440px;
-    margin: auto;
-}
-
-.shop-tools {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.filters {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    border: 1px solid var(--line);
-    background: white;
-    padding: 10px 14px;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    color: #5f5754;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: white;
-}
-
-.tool-right {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.search-box {
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    padding: 0 12px;
-    height: 38px;
-    min-width: 210px;
-}
-
-.search-box input {
-    border: 0;
-    outline: 0;
-    width: 100%;
-    font-size: 11px;
-    background: transparent;
-    padding: 8px;
-}
-
-.sort-select {
-    height: 38px;
-    border: 1px solid var(--line);
-    padding: 0 10px;
-    background: white;
-    font-size: 11px;
-    color: #514947;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 32px 18px;
-}
-
-.product-card {
-    min-width: 0;
-    position: relative;
-}
-
-.product-image {
-    height: 360px;
-    position: relative;
-    overflow: hidden;
-    background: #f2eeeb;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s;
-}
-
-.product-card:hover .product-image img {
-    transform: scale(1.045);
-}
-
-.product-tag {
-    position: absolute;
-    top: 13px;
-    left: 13px;
-    background: white;
-    padding: 7px 9px;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: .8px;
-}
-
-.wish {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 34px;
-    height: 34px;
-    border: 0;
-    border-radius: 50%;
-    background: white;
-    display: grid;
-    place-items: center;
-    color: #4b4140;
-}
-
-.wish.active {
-    color: var(--rose);
-}
-
-.quick-add {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    background: rgba(255,255,255,.95);
-    border: 0;
-    padding: 13px;
-    text-transform: uppercase;
-    font-size: 10px;
-    letter-spacing: 1px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: .25s;
-}
-
-.product-card:hover .quick-add {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.product-info {
-    padding: 13px 2px 0;
-}
-
-.product-type {
-    font-size: 9px;
-    color: var(--rose);
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-}
-
-.product-name {
-    font-size: 13px;
-    font-weight: 600;
-    margin: 6px 0;
-}
-
-.product-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.price {
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.old-price {
-    font-size: 11px;
-    color: #a39a96;
-    text-decoration: line-through;
-    margin-left: 5px;
-    font-weight: 400;
-}
-
-.rating {
-    font-size: 10px;
-    color: #a77c43;
-}
-
-.no-results {
-    grid-column: 1/-1;
-    text-align: center;
-    color: var(--muted);
-    padding: 50px;
-}
-
-.view-all {
-    text-align: center;
-    margin-top: 45px;
-}
-
-.editorial {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 480px;
-    background: #eee3df;
-}
-
-.editorial-photo {
-    background:
-        url("https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85")
-        center/cover;
-    min-height: 480px;
-}
-
-.editorial-copy {
-    padding: 70px 12%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-.editorial-copy h2 {
-    font: 500 clamp(34px,4vw,48px) "Playfair Display",serif;
-    line-height: 1.15;
-    margin: 15px 0;
-}
-
-.editorial-copy p {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #6d625f;
-    max-width: 430px;
-    margin: 0 0 25px;
-}
-
-.promise {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
-
-.promise-card {
-    text-align: center;
-    padding: 32px 22px;
-    border: 1px solid var(--line);
-    background: white;
-}
-
-.promise-card i {
-    font-size: 23px;
-    color: var(--rose);
-    margin-bottom: 15px;
-}
-
-.promise-card h3 {
-    font: 500 21px "Playfair Display",serif;
-    margin: 0 0 8px;
-}
-
-.promise-card p {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin: 0;
-}
-
-.newsletter {
-    background: #2a2021;
-    color: white;
-    text-align: center;
-    padding: 70px 20px;
-}
-
-.newsletter h2 {
-    font: 500 37px "Playfair Display",serif;
-    margin: 10px 0;
-}
-
-.newsletter p {
-    font-size: 12px;
-    color: #d0c2bf;
-    margin: 0 0 25px;
-}
-
-.newsletter-form {
-    display: flex;
-    max-width: 440px;
-    margin: auto;
-}
-
-.newsletter-form input {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid #6b5d5d;
-    background: transparent;
-    padding: 14px;
-    color: white;
-    outline: 0;
-    font-size: 11px;
-}
-
-.newsletter-form button {
-    border: 1px solid var(--rose);
-    background: var(--rose);
-    color: white;
-    padding: 0 20px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.footer {
-    background: #21191a;
-    color: #d7ceca;
-    padding: 60px 5.5% 25px;
-}
-
-.footer-grid {
-    max-width: 1300px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-    gap: 40px;
-}
-
-.footer-brand {
-    font: 700 30px "Playfair Display",serif;
-    color: white;
-    margin-bottom: 15px;
-}
-
-.footer p {
-    font-size: 11px;
-    line-height: 1.9;
-    color: #b9aeaa;
-    max-width: 300px;
-}
-
-.footer h4 {
-    font-size: 10px;
-    color: white;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin: 5px 0 20px;
-}
-
-.footer a {
-    display: block;
-    font-size: 11px;
-    color: #c5bab6;
-    margin: 0 0 12px;
-}
-
-.footer a:hover {
-    color: white;
-}
-
-.footer-bottom {
-    max-width: 1300px;
-    margin: 40px auto 0;
-    padding-top: 20px;
-    border-top: 1px solid #493d3d;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: #9f9390;
-}
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(18,12,13,.5);
-    z-index: 60;
-    display: none;
-}
-
-.overlay.show {
-    display: block;
-}
-
-.drawer {
-    position: fixed;
-    right: -440px;
-    top: 0;
-    width: min(420px,92vw);
-    height: 100vh;
-    background: white;
-    z-index: 70;
-    padding: 25px;
-    transition: right .35s;
-    overflow: auto;
-}
-
-.drawer.open {
-    right: 0;
-}
-
-.drawer-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 18px;
-}
-
-.drawer-head h3 {
-    font: 500 25px "Playfair Display",serif;
-    margin: 0;
-}
-
-.close-btn {
-    border: 0;
-    background: none;
-    font-size: 20px;
-}
-
-.cart-line {
-    display: grid;
-    grid-template-columns: 82px 1fr auto;
-    gap: 13px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.cart-line img {
-    width: 82px;
-    height: 100px;
-    object-fit: cover;
-}
-
-.cart-line h4 {
-    font-size: 12px;
-    margin: 4px 0 7px;
-}
-
-.cart-line p {
-    font-size: 11px;
-    color: var(--muted);
-    margin: 0 0 8px;
-}
-
-.qty {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 11px;
-}
-
-.qty button {
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--line);
-    background: white;
-}
-
-.remove {
-    border: 0;
-    background: none;
-    color: #9c7777;
-    font-size: 11px;
-}
-
-.cart-total {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 700;
-    margin: 22px 0;
-}
-
-.checkout {
-    width: 100%;
-}
-
-.empty-cart {
-    text-align: center;
-    padding: 60px 10px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    background: rgba(20,12,13,.65);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.modal.show {
-    display: flex;
-}
-
-.modal-box {
-    background: white;
-    max-width: 760px;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-}
-
-.modal-box img {
-    width: 100%;
-    height: 470px;
-    object-fit: cover;
-}
-
-.modal-content {
-    padding: 45px 35px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.modal-content h2 {
-    font: 500 31px "Playfair Display",serif;
-    margin: 10px 0;
-}
-
-.modal-content p {
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--muted);
-}
-
-.modal-close {
-    position: absolute;
-    right: 15px;
-    top: 12px;
-    border: 0;
-    background: white;
-    font-size: 20px;
-}
-
-.size-row {
-    display: flex;
-    gap: 8px;
-    margin: 15px 0 22px;
-}
-
-.size-chip {
-    border: 1px solid var(--line);
-    padding: 8px 12px;
-    font-size: 10px;
-    background: white;
-}
-
-.size-chip.selected {
-    border-color: var(--rose);
-    color: var(--rose);
-}
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translate(-50%,20px);
-    background: #2a2021;
-    color: white;
-    padding: 13px 20px;
-    font-size: 11px;
-    z-index: 100;
-    opacity: 0;
-    transition: .3s;
-    pointer-events: none;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translate(-50%,0);
-}
-
-@media(max-width:1050px) {
-    .nav { gap: 13px; }
-    .nav a { font-size: 10px; }
-    .product-grid { grid-template-columns: repeat(3,1fr); }
-    .product-image { height: 330px; }
-    .category-card { height: 300px; }
-}
-
-@media(max-width:760px) {
-    .topbar { display: none; }
-
-    .header-inner {
-        height: 70px;
-        grid-template-columns: 1fr auto 1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S CLOTHING | Exclusive Women's Fashion House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #1c1917;
+      --accent: #a85560;
+      --accent-light: #f9eff0;
+      --bg-soft: #faf8f6;
+      --text-main: #1c1917;
+      --text-muted: #6b6661;
+      --border: #e7e2dd;
+      --white: #ffffff;
     }
 
-    .brand { font-size: 26px; }
-
-    .menu-toggle { display: block; }
-
-    .nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: white;
-        padding: 15px 6%;
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .nav.open { display: flex; }
-
-    .nav a {
-        padding: 12px 0;
-        width: 100%;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .header-actions { gap: 9px; }
-    .header-actions .account { display: none; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
 
-    .hero { grid-template-columns: 1fr; }
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
 
-    .hero-copy { padding: 65px 8%; }
-    .hero-photo { min-height: 430px; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 10px 15px;
+      text-transform: uppercase;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 5%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-logo span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      letter-spacing: 5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-menu a {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      transition: color 0.25s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 18px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--primary);
+      position: relative;
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 600;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 22px;
+      background: none;
+      border: none;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 82vh;
+      background: linear-gradient(95deg, rgba(20, 16, 15, 0.68) 0%, rgba(20, 16, 15, 0.2) 100%),
+        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 7%;
+      color: var(--white);
+    }
+
+    .hero-box {
+      max-width: 620px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #f3d5d8;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 76px);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #ece7e4;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--white);
+      color: var(--primary);
+      padding: 15px 34px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid var(--white);
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--white);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: var(--white);
+      border: 1px solid var(--primary);
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 80px 6%;
+      max-width: 1440px;
+      margin: auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header span {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      margin: 8px 0 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* FEATURED CATEGORIES */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .cat-card img {
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 10%, rgba(0, 0, 0, 0.05) 65%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      color: var(--white);
+    }
+
+    .cat-overlay h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .cat-overlay p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      color: #f3d5d8;
+    }
+
+    /* SHOP AREA */
+    .shop-wrapper {
+      background: var(--bg-soft);
+      padding: 80px 0;
+    }
+
+    .shop-inner {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 6%;
+    }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 320px;
+      max-width: 100%;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 13px 40px 13px 16px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-wrapper input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-wrapper i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .sort-select {
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill-btn {
+      padding: 9px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .pill-btn.active,
+    .pill-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* PRODUCT GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px 20px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid #f0ece8;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .product-thumb {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      background: #f2efec;
+    }
+
+    .product-thumb img {
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.06);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--white);
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .wish-btn.liked {
+      color: #dc2626;
+    }
+
+    .card-actions {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover .card-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-quick {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      border: none;
+      padding: 12px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn-bag {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 12px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn-bag:hover {
+      background: var(--accent);
+    }
+
+    .product-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .product-price del {
+      color: #9ca3af;
+      font-weight: 400;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+
+    /* ABOUT BANNER */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--accent-light);
+      margin: 60px auto;
+      max-width: 1440px;
+    }
+
+    .about-img {
+      min-height: 460px;
+      background: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat;
+    }
+
+    .about-text {
+      padding: 60px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-text span {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      margin: 12px 0 18px;
+      line-height: 1.15;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    /* TRUST FEATURES */
     .trust-strip {
-        grid-template-columns: repeat(2,1fr);
-        gap: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 50px 6%;
+      max-width: 1440px;
+      margin: auto;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
-    .section { padding: 65px 5%; }
-
-    .category-grid {
-        grid-template-columns: repeat(2,1fr);
-        gap: 10px;
+    .trust-item {
+      text-align: center;
+      padding: 15px;
     }
 
-    .category-card { height: 260px; }
-
-    .category-label {
-        left: 15px;
-        bottom: 15px;
+    .trust-item i {
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
-    .category-label h3 { font-size: 22px; }
-
-    .product-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 25px 11px;
+    .trust-item h4 {
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
     }
 
-    .product-image { height: 260px; }
-
-    .quick-add {
-        opacity: 1;
-        transform: none;
-        padding: 10px;
+    .trust-item p {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
-    .shop-tools { align-items: flex-start; }
-
-    .tool-right { width: 100%; }
-    .search-box { flex: 1; }
-
-    .editorial { grid-template-columns: 1fr; }
-    .editorial-photo { min-height: 390px; }
-
-    .editorial-copy { padding: 55px 8%; }
-
-    .promise { grid-template-columns: 1fr; }
+    /* FOOTER */
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 70px 6% 25px;
+    }
 
     .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
+      max-width: 1440px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 45px;
+      border-bottom: 1px solid #332e2b;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      color: #f3d5d8;
+    }
+
+    .footer-col p, .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: #c7c2be;
+      margin-bottom: 10px;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .social-row a {
+      font-size: 18px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      font-size: 12px;
+      color: #9c9691;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
     }
 
     .modal-box {
-        grid-template-columns: 1fr;
-        max-height: 90vh;
-        overflow: auto;
+      background: var(--white);
+      max-width: 780px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
     }
 
-    .modal-box img { height: 270px; }
-    .modal-content { padding: 25px; }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: var(--white);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      z-index: 10;
+    }
 
-    .footer-bottom {
-        gap: 12px;
+    .modal-box img {
+      height: 440px;
+    }
+
+    .modal-info {
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-info small {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .modal-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      margin: 8px 0;
+    }
+
+    .modal-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 22px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .size-btn.selected {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* CART DRAWER */
+    .cart-shade {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 3000;
+      display: none;
+    }
+
+    .cart-shade.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      max-width: 92vw;
+      height: 100vh;
+      background: var(--white);
+      z-index: 3001;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-top h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px 0;
+    }
+
+    .cart-row {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-row img {
+      width: 72px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .cart-row-info {
+      flex: 1;
+    }
+
+    .cart-row-info h4 {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .cart-row-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .subtotal-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* TOAST */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 14px 22px;
+      font-size: 13px;
+      border-left: 4px solid var(--accent);
+      z-index: 4000;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: all 0.3s;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .cat-grid, .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
         flex-direction: column;
+        padding: 24px 6%;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-menu.open {
+        display: flex;
+      }
+      .cat-grid, .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-actions {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .about-split, .modal-box {
+        grid-template-columns: 1fr;
+      }
+      .trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
-}
 
-@media(max-width:420px) {
-    .product-image { height: 215px; }
-    .category-card { height: 220px; }
-    .trust-item { font-size: 9px; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 47px; }
-}
-</style>
+    @media (max-width: 480px) {
+      .products-grid {
+        gap: 14px 10px;
+      }
+      .product-thumb {
+        height: 240px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="announcement">
-    Complimentary delivery on orders over Rs. 5,000 · New season arrivals are here
-</div>
+  <!-- TOP ANNOUNCEMENT -->
+  <div class="top-bar">
+    S CLOTHING NEPAL • EXCLUSIVE WOMEN'S FASHION • FREE DELIVERY ABOVE NPR 5,000
+  </div>
 
-<div class="topbar">
-    <span>Thoughtfully selected styles for every version of you</span>
-    <div class="social">
-        <span>NEPAL · NPR</span>
-        <a href="#contact">CONTACT</a>
-        <a href="#footer">INSTAGRAM</a>
-    </div>
-</div>
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <button class="mobile-toggle" id="menuToggle" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
 
-<header class="header">
-    <div class="header-inner">
+      <a href="#home" class="brand-logo">
+        S CLOTHING
+        <span>WOMEN'S FASHION</span>
+      </a>
 
-        <button class="icon-btn menu-toggle" aria-label="Open menu">
-            <i class="fa-solid fa-bars"></i>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Collections</a></li>
+        <li><a href="#shop">Shop All</a></li>
+        <li><a href="#about">Our Brand</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#shop" aria-label="Search"><i class="fas fa-search"></i></a>
+        <button class="icon-btn" id="openCartBtn" aria-label="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-count" id="bagCounter">0</span>
         </button>
+      </div>
+    </div>
+  </header>
 
-        <nav class="nav">
-            <a href="#shop" class="active">SHOP ALL</a>
-            <a href="#categories">CATEGORIES</a>
-            <a href="#story">OUR STORY</a>
-            <a href="#contact">CONTACT</a>
-        </nav>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-box">
+      <span class="hero-tag">New Season 2026 • S Clothing</span>
+      <h1>Style That Defines Your Grace.</h1>
+      <p>From authentic Nepali traditional attire to contemporary dresses, tailored trousers, and evening gowns—curated exclusively for women.</p>
+      <a href="#shop" class="btn-primary">Explore Collection</a>
+    </div>
+  </section>
 
-        <a class="brand" href="#">S <span>CLOTHING</span></a>
+  <!-- FEATURED CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="section-header">
+      <span>Curated Categories</span>
+      <h2>Shop By Style</h2>
+      <p>Click any category to explore our exclusive ladies collection</p>
+    </div>
 
-        <div class="header-actions">
-            <button class="icon-btn account" aria-label="Account">
-                <i class="fa-regular fa-user"></i>
-            </button>
-
-            <button class="icon-btn" id="searchFocus" aria-label="Search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-
-            <button class="icon-btn" id="wishlistTop" aria-label="Wishlist">
-                <i class="fa-regular fa-heart"></i>
-                <span class="count" id="wishCount">0</span>
-            </button>
-
-            <button class="icon-btn" id="cartOpen" aria-label="Shopping bag">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span class="count" id="cartCount">0</span>
-            </button>
+    <div class="cat-grid">
+      <div class="cat-card" data-cat="Nepali Traditional">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" alt="Nepali Traditional Wear" />
+        <div class="cat-overlay">
+          <h3>Nepali Traditional</h3>
+          <p>Explore →</p>
         </div>
+      </div>
+
+      <div class="cat-card" data-cat="Gowns">
+        <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85" alt="Evening Gowns" />
+        <div class="cat-overlay">
+          <h3>Luxury Gowns</h3>
+          <p>Explore →</p>
+        </div>
+      </div>
+
+      <div class="cat-card" data-cat="Modern Dresses">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" alt="Modern Dresses" />
+        <div class="cat-overlay">
+          <h3>Modern Dresses</h3>
+          <p>Explore →</p>
+        </div>
+      </div>
+
+      <div class="cat-card" data-cat="Tops">
+        <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=700&q=85" alt="Tops and Corsets" />
+        <div class="cat-overlay">
+          <h3>Tops & Corsets</h3>
+          <p>Explore →</p>
+        </div>
+      </div>
     </div>
-</header>
+  </section>
 
-<main>
-
-<section class="hero">
-    <div class="hero-copy">
-        <span class="eyebrow">The new season · 2026 collection</span>
-        <h1>Wear your<br><em>own story.</em></h1>
-
-        <p>
-            Discover thoughtfully chosen women's clothing — from everyday
-            essentials and modern silhouettes to timeless Nepali occasion wear.
-            Find the pieces that feel like you.
-        </p>
-
-        <a href="#shop" class="btn">
-            Explore the collection
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </div>
-
-    <div class="hero-photo"
-         role="img"
-         aria-label="Fashion model wearing a contemporary outfit">
-    </div>
-</section>
-
-<div class="trust-strip">
-    <div class="trust-item">
-        <i class="fa-solid fa-truck-fast"></i>
-        <span>DELIVERY ACROSS NEPAL</span>
-    </div>
-
-    <div class="trust-item">
-        <i class="fa-solid fa-shield-heart"></i>
-        <span>QUALITY-FIRST SELECTION</span>
-    </div>
-
-    <div class="trust-item">
-        <i class="fa-solid fa-arrows-rotate"></i>
-        <span>EASY SIZE EXCHANGE</span>
-    </div>
-
-    <div class="trust-item">
-        <i class="fa-regular fa-credit-card"></i>
-        <span>SECURE CHECKOUT</span>
-    </div>
-</div>
-
-<section class="section" id="categories">
-
-    <div class="section-head">
-        <span class="eyebrow">Find your style</span>
-        <h2>Shop by category</h2>
-        <p>A considered edit for every mood, moment and occasion.</p>
-    </div>
-
-    <div class="category-grid">
-
-        <a href="#shop" class="category-card" data-filter-link="Dresses">
-            <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80" alt="Elegant dresses">
-            <div class="category-label">
-                <small>01 · Occasion & everyday</small>
-                <h3>Dresses</h3>
-            </div>
-        </a>
-
-        <a href="#shop" class="category-card" data-filter-link="Tops">
-            <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80" alt="Women's tops">
-            <div class="category-label">
-                <small>02 · Everyday essentials</small>
-                <h3>Tops & Shirts</h3>
-            </div>
-        </a>
-
-        <a href="#shop" class="category-card" data-filter-link="Traditional">
-            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" alt="Traditional fashion">
-            <div class="category-label">
-                <small>03 · Heritage edit</small>
-                <h3>Traditional</h3>
-            </div>
-        </a>
-
-        <a href="#shop" class="category-card" data-filter-link="Outerwear">
-            <img src="https://images.unsplash.com/photo-1548624149-f3e9e4a4f3a3?auto=format&fit=crop&w=700&q=80" alt="Women's outerwear">
-            <div class="category-label">
-                <small>04 · Layer in style</small>
-                <h3>Outerwear</h3>
-            </div>
-        </a>
-
-    </div>
-</section>
-
-<section class="section shop-section" id="shop">
-
+  <!-- COMPLETE SHOP -->
+  <section class="shop-wrapper" id="shop">
     <div class="shop-inner">
+      <div class="section-header">
+        <span>S Clothing Wardrobe</span>
+        <h2>All Ladies Varieties</h2>
+        <p>Every piece uniquely crafted—no repeated designs</p>
+      </div>
 
-        <div class="section-head">
-            <span class="eyebrow">The S Clothing edit</span>
-            <h2>Pieces to fall in love with</h2>
-            <p>Distinctive styles, selected for your wardrobe.</p>
+      <div class="controls-bar">
+        <div class="search-wrapper">
+          <input type="text" id="searchBox" placeholder="Search saree, gown, corset, jeans, kurta..." />
+          <i class="fas fa-search"></i>
         </div>
 
-        <div class="shop-tools">
+        <select class="sort-select" id="sortSelect">
+          <option value="featured">Sort: Featured</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="az">Name: A to Z</option>
+        </select>
+      </div>
 
-            <div class="filters" id="filters">
-                <button class="filter-btn active" data-filter="All">All pieces</button>
-                <button class="filter-btn" data-filter="Dresses">Dresses</button>
-                <button class="filter-btn" data-filter="Tops">Tops & shirts</button>
-                <button class="filter-btn" data-filter="Bottoms">Bottoms</button>
-                <button class="filter-btn" data-filter="Traditional">Traditional</button>
-                <button class="filter-btn" data-filter="Outerwear">Outerwear</button>
-                <button class="filter-btn" data-filter="Sets">Co-ord & sets</button>
-                <button class="filter-btn" data-filter="Loungewear">Loungewear</button>
-            </div>
+      <div class="category-pills" id="categoryPills"></div>
 
-            <div class="tool-right">
-                <label class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input id="productSearch" type="search" placeholder="Search styles...">
-                </label>
+      <div class="results-meta">
+        <span id="itemCountText">Showing all products</span>
+      </div>
 
-                <select class="sort-select" id="sortSelect" aria-label="Sort products">
-                    <option value="featured">Featured</option>
-                    <option value="low">Price: low to high</option>
-                    <option value="high">Price: high to low</option>
-                    <option value="name">Name: A to Z</option>
-                </select>
-            </div>
-
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-
-        <div class="view-all">
-            <button class="btn btn-outline" id="showAll">View all styles</button>
-        </div>
-
+      <div class="products-grid" id="productsGrid"></div>
     </div>
-</section>
+  </section>
 
-<section class="editorial" id="story">
-
-    <div class="editorial-photo"
-         role="img"
-         aria-label="Traditional-inspired fashion editorial">
+  <!-- ABOUT BRAND -->
+  <section class="about-split" id="about">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <span>About S Clothing</span>
+      <h2>Designed for the Modern Nepali Woman.</h2>
+      <p>At S Clothing, we blend rich cultural craftsmanship with contemporary global fashion. Whether you are dressing for a festive celebration, office meeting, casual brunch, or an evening gala, every outfit is selected for comfort, elegance, and confidence.</p>
+      <div>
+        <a href="#shop" class="btn-dark">Browse Full Catalogue</a>
+      </div>
     </div>
+  </section>
 
-    <div class="editorial-copy">
-        <span class="eyebrow">Tradition, reimagined</span>
-
-        <h2>Rooted in culture.<br><em>Made for today.</em></h2>
-
-        <p>
-            From graceful sarees and kurtha sets to modern occasion silhouettes,
-            our traditional edit celebrates the beauty of dressing up while
-            making room for your own expression.
-        </p>
-
-        <a href="#shop" class="btn">Explore traditional wear</a>
+  <!-- TRUST STRIP -->
+  <section class="trust-strip">
+    <div class="trust-item">
+      <i class="fas fa-truck"></i>
+      <h4>All Nepal Delivery</h4>
+      <p>Fast doorstep shipping across Kathmandu & outside valley</p>
     </div>
-
-</section>
-
-<section class="section">
-
-    <div class="section-head">
-        <span class="eyebrow">The S Clothing promise</span>
-        <h2>A better way to get dressed</h2>
+    <div class="trust-item">
+      <i class="fas fa-gem"></i>
+      <h4>Premium Fabrics</h4>
+      <p>Handpicked quality materials for lasting comfort</p>
     </div>
-
-    <div class="promise">
-
-        <div class="promise-card">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <h3>Curated variety</h3>
-            <p>
-                One destination for everyday staples, workwear,
-                celebrations and traditional favourites.
-            </p>
-        </div>
-
-        <div class="promise-card">
-            <i class="fa-solid fa-heart"></i>
-            <h3>Made to feel good</h3>
-            <p>
-                Comfort, fit and thoughtful details matter
-                as much as the look.
-            </p>
-        </div>
-
-        <div class="promise-card">
-            <i class="fa-solid fa-hands-holding-circle"></i>
-            <h3>Personal service</h3>
-            <p>
-                We're here to help you choose the right style,
-                size and outfit for your moment.
-            </p>
-        </div>
-
+    <div class="trust-item">
+      <i class="fas fa-exchange-alt"></i>
+      <h4>Easy Size Exchange</h4>
+      <p>Hassle-free 7-day size replacement guarantee</p>
     </div>
-</section>
+    <div class="trust-item">
+      <i class="fab fa-whatsapp"></i>
+      <h4>Direct Support</h4>
+      <p>Instant styling help & order tracking on WhatsApp</p>
+    </div>
+  </section>
 
-<section class="newsletter" id="contact">
-
-    <span class="eyebrow">A little note from us</span>
-
-    <h2>Stay in the style loop.</h2>
-
-    <p>
-        Be the first to hear about new arrivals,
-        special edits and store updates.
-    </p>
-
-    <form class="newsletter-form" id="newsletterForm">
-        <input type="email" placeholder="Your email address" required>
-        <button type="submit">Subscribe</button>
-    </form>
-
-</section>
-
-</main>
-
-<footer class="footer" id="footer">
-
+  <!-- FOOTER -->
+  <footer id="contact">
     <div class="footer-grid">
-
-        <div>
-            <div class="footer-brand">S CLOTHING</div>
-
-            <p>
-                Women's fashion for every age, every occasion
-                and every expression. Discover your next
-                favourite outfit with us.
-            </p>
-
-            <p>
-                <i class="fa-brands fa-instagram"></i>
-                &nbsp; @sclothing · Nepal
-            </p>
+      <div class="footer-col">
+        <div class="footer-brand">S CLOTHING</div>
+        <p style="margin-top: 14px;">Your destination for exclusive women's apparel—traditional Nepali wear, western dresses, office formals, and everyday essentials.</p>
+        <div class="social-row">
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         </div>
+      </div>
 
-        <div>
-            <h4>Shop</h4>
-            <a href="#shop">New arrivals</a>
-            <a href="#shop">Dresses & gowns</a>
-            <a href="#shop">Traditional wear</a>
-            <a href="#shop">Tops & bottoms</a>
-            <a href="#shop">Loungewear</a>
-        </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#shop">Nepali Traditional</a>
+        <a href="#shop">Party & Evening Gowns</a>
+        <a href="#shop">Tops, Shirts & Corsets</a>
+        <a href="#shop">Pants, Jeans & Skirts</a>
+      </div>
 
-        <div>
-            <h4>Help</h4>
-            <a href="#contact">Contact us</a>
-            <a href="#contact">Size guide</a>
-            <a href="#contact">Delivery information</a>
-            <a href="#contact">Exchange policy</a>
-            <a href="#contact">FAQs</a>
-        </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <a href="#contact">Size Chart</a>
+        <a href="#contact">Delivery Information</a>
+        <a href="#contact">Return & Exchange</a>
+        <a href="#contact">Terms & Conditions</a>
+      </div>
 
-        <div>
-            <h4>Visit / Contact</h4>
-            <p>Store address: Add your shop address here, Nepal.</p>
-            <p>
-                Phone: +977-98XXXXXXXX<br>
-                Email: hello@sclothing.com
-            </p>
-            <p>Opening hours: Sun–Fri · 10 AM–7 PM</p>
-        </div>
-
+      <div class="footer-col">
+        <h4>Store Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</p>
+        <p><i class="fas fa-envelope"></i> care@sclothing.com.np</p>
+        <p><i class="fas fa-phone"></i> +977 9800000000</p>
+      </div>
     </div>
 
     <div class="footer-bottom">
-        <span>© 2026 S Clothing. All rights reserved.</span>
-        <span>Designed with care · Nepal</span>
+      © 2026 S CLOTHING. All Rights Reserved.
     </div>
+  </footer>
 
-</footer>
-
-<div class="overlay" id="overlay"></div>
-
-<aside class="drawer" id="cartDrawer">
-
-    <div class="drawer-head">
-        <h3>Your shopping bag</h3>
-        <button class="close-btn" id="cartClose" aria-label="Close cart">×</button>
-    </div>
-
-    <div id="cartItems"></div>
-    <div id="cartSummary"></div>
-
-</aside>
-
-<div class="modal" id="quickModal">
-
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="quickModal">
     <div class="modal-box">
+      <button class="modal-close" id="closeModalBtn">&times;</button>
+      <img id="modalImg" src="" alt="Product Preview" />
+      <div class="modal-info">
+        <small id="modalCat"></small>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-price" id="modalPrice"></div>
+        <p class="modal-desc" id="modalDesc"></p>
 
-        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-
-        <img id="modalImage" src="" alt="">
-
-        <div class="modal-content">
-
-            <span class="product-type" id="modalType"></span>
-
-            <h2 id="modalName"></h2>
-
-            <div class="price" id="modalPrice"></div>
-
-            <p id="modalDescription"></p>
-
-            <strong style="font-size:10px;letter-spacing:1px">
-                SELECT SIZE
-            </strong>
-
-            <div class="size-row">
-                <button class="size-chip">XS</button>
-                <button class="size-chip selected">S</button>
-                <button class="size-chip">M</button>
-                <button class="size-chip">L</button>
-                <button class="size-chip">XL</button>
-            </div>
-
-            <button class="btn" id="modalAdd">Add to bag</button>
-
+        <strong style="font-size: 12px; letter-spacing: 1px;">SELECT SIZE:</strong>
+        <div class="size-selector" id="sizeSelector">
+          <button type="button" class="size-btn" data-size="XS">XS</button>
+          <button type="button" class="size-btn selected" data-size="S">S</button>
+          <button type="button" class="size-btn" data-size="M">M</button>
+          <button type="button" class="size-btn" data-size="L">L</button>
+          <button type="button" class="size-btn" data-size="XL">XL</button>
+          <button type="button" class="size-btn" data-size="XXL">XXL</button>
         </div>
+
+        <button class="btn-dark" id="modalAddBtn">Add To Shopping Bag</button>
+      </div>
     </div>
+  </div>
 
-</div>
+  <!-- CART DRAWER -->
+  <div class="cart-shade" id="cartShade"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-top">
+      <h3>Your Bag</h3>
+      <button class="icon-btn" id="closeCartBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartList"></div>
+    <div class="cart-footer">
+      <div class="subtotal-line">
+        <span>Total Amount</span>
+        <span id="cartSubtotal">NPR 0</span>
+      </div>
+      <button class="btn-dark" style="width: 100%;" id="whatsappOrderBtn">
+        <i class="fab fa-whatsapp"></i> Order via WhatsApp
+      </button>
+    </div>
+  </aside>
 
-<div class="toast" id="toast">Added to your bag</div>
+  <!-- TOAST -->
+  <div class="toast-msg" id="toastMsg"></div>
 
-<script>
+  <script>
+    // Reliable fallback image if any external link fails to load
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85";
 
-const products = [
+    // Unique, non-repeating ladies clothing catalog with item-matched photography
+    const catalog = [
+      // NEPALI TRADITIONAL & SAREES
+      { id: 1, name: "Crimson Velvet Gunyu Cholo Set", category: "Nepali Traditional", price: 6800, oldPrice: 7800, tag: "Heritage", desc: "Authentic Nepali Gunyu Cholo crafted with rich crimson velvet blouse and traditional pleated wrap.", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=85" },
+      { id: 2, name: "Palpali Dhaka Border Festive Kurta", category: "Nepali Traditional", price: 4600, oldPrice: 5400, tag: "Handloom", desc: "Tailored straight kurta featuring genuine Palpali Dhaka woven borders and matching chiffon dupatta.", image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=85" },
+      { id: 3, name: "Royal Maroon Bridal Lehenga Choli", category: "Nepali Traditional", price: 15500, oldPrice: 18000, tag: "Bridal", desc: "Intricately embroidered maroon lehenga paired with a fitted choli and net dupatta for weddings.", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" },
+      { id: 4, name: "Banarasi Silk Zari Drape Saree", category: "Sarees", price: 8200, oldPrice: 9500, tag: "Luxury", desc: "Lustrous Banarasi silk saree with woven golden zari motifs and unstitched blouse piece.", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=85" },
+      { id: 5, name: "Pastel Organza Floral Pre-Draped Saree", category: "Sarees", price: 6400, oldPrice: 7200, tag: "Trending", desc: "Lightweight sheer organza saree with delicate floral embroidery for effortless modern draping.", image: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:1,
-name:"Sculpted Corset Top",
-category:"Tops",
-type:"Modern essential",
-price:2850,
-old:3200,
-tag:"Bestseller",
-img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
-desc:"A structured statement corset with clean lines, designed to pair beautifully with tailored bottoms."
-},
+      // GOWNS
+      { id: 6, name: "Emerald Satin Off-Shoulder Evening Gown", category: "Gowns", price: 9800, oldPrice: 11200, tag: "Bestseller", desc: "Floor-length emerald satin gown with structured bodice and fluid draped skirt.", image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85" },
+      { id: 7, name: "Midnight Noir Sequin Mermaid Gown", category: "Gowns", price: 11500, oldPrice: 13000, tag: "Party", desc: "Figure-flattering black mermaid silhouette embellished with subtle midnight shimmer.", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85" },
+      { id: 8, name: "Champagne Tulle Reception Ball Gown", category: "Gowns", price: 14200, oldPrice: 16000, tag: "Exclusive", desc: "Voluminous layered tulle gown in warm champagne gold designed for grand receptions.", image: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:2,
-name:"Satin Evening Slip Dress",
-category:"Dresses",
-type:"Evening wear",
-price:4200,
-tag:"New",
-img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
-desc:"A fluid satin-inspired silhouette for dinners, celebrations and special evenings."
-},
+      // MODERN DRESSES
+      { id: 9, name: "Terracotta Linen Belted Midi Dress", category: "Modern Dresses", price: 3800, oldPrice: 4400, tag: "New", desc: "Breathable linen-blend midi dress with tortoiseshell waist belt and button front.", image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=85" },
+      { id: 10, name: "Olive Ribbed Knit Bodycon Midi", category: "Modern Dresses", price: 3400, oldPrice: 4000, tag: "Everyday", desc: "Soft stretch-knit midi dress in earthy olive green for sleek day-to-night styling.", image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85" },
+      { id: 11, name: "Ivory Asymmetric Wrap Cocktail Dress", category: "Modern Dresses", price: 4500, oldPrice: 5200, tag: "Chic", desc: "Contemporary wrap silhouette with tulip hem and tailored waist tie.", image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:3,
-name:"Classic White Poplin Shirt",
-category:"Tops",
-type:"Wardrobe staple",
-price:1950,
-img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
-desc:"A crisp button-down shirt that works from office hours to relaxed weekends."
-},
+      // SHORT DRESSES
+      { id: 12, name: "Blush Floral Ruched Sundress", category: "Short Dresses", price: 2950, oldPrice: 3500, tag: "Summer", desc: "Playful above-the-knee sundress with sweetheart neckline and delicate rose print.", image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=85" },
+      { id: 13, name: "Noir Square-Neck Velvet Mini Dress", category: "Short Dresses", price: 3600, oldPrice: 4200, tag: "Evening", desc: "Structured black mini dress with long sleeves and modern square neckline.", image: "https://images.unsplash.com/photo-1550639525-c97d455acf70?auto=format&fit=crop&w=700&q=85" },
+      { id: 14, name: "Sky Blue Poplin Puff-Sleeve Mini", category: "Short Dresses", price: 3100, oldPrice: 3700, tag: "Fresh", desc: "Crisp cotton poplin short dress featuring statement puff sleeves and tiered hem.", image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:4,
-name:"Wide-Leg Tailored Trousers",
-category:"Bottoms",
-type:"Workwear",
-price:2650,
-img:"https://images.unsplash.com/photo-1506629905607-d9c297d6b6a3?auto=format&fit=crop&w=700&q=80",
-desc:"Easy-moving tailored trousers with a polished, versatile finish."
-},
+      // LONG DRESSES
+      { id: 15, name: "Sunset Chiffon Pleated Maxi Dress", category: "Long Dresses", price: 4900, oldPrice: 5600, tag: "Resort", desc: "Flowing accordion-pleated chiffon maxi dress that moves gracefully with every step.", image: "https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=700&q=85" },
+      { id: 16, name: "Ruby Satin Cowl-Neck Slip Maxi", category: "Long Dresses", price: 5200, oldPrice: 6000, tag: "Trending", desc: "Bias-cut ruby satin long dress with draped cowl neckline and adjustable straps.", image: "https://images.unsplash.com/photo-1562137369-1a1a0bc66744?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:5,
-name:"Drape Detail Saree",
-category:"Traditional",
-type:"Traditional edit",
-price:7800,
-tag:"Signature",
-img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
-desc:"A graceful drape saree for festive gatherings, celebrations and memorable occasions."
-},
+      // TOPS & CORSETS
+      { id: 17, name: "Pearl White Draped Satin Blouse", category: "Tops", price: 2200, oldPrice: 2700, tag: "Office", desc: "Silky pearl-white blouse with keyhole neckline, ideal for trousers or skirts.", image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=700&q=85" },
+      { id: 18, name: "Mocha Ribbed Off-Shoulder Knit Top", category: "Tops", price: 1850, oldPrice: 2300, tag: "Essential", desc: "Soft ribbed fold-over off-shoulder top in rich mocha brown.", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=85" },
+      { id: 19, name: "Vintage Lace-Up Boned Bustier Corset", category: "Corsets", price: 2750, oldPrice: 3300, tag: "Hot", desc: "Structured satin bustier corset with supportive boning and back lace-up detail.", image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85" },
+      { id: 20, name: "Ivory Brocade Sweetheart Corset Top", category: "Corsets", price: 2900, oldPrice: 3500, tag: "New", desc: "Textured jacquard corset top designed to pair effortlessly with high-waist denim.", image: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:6,
-name:"Embroidered Kurtha Set",
-category:"Traditional",
-type:"Nepali occasion",
-price:5600,
-img:"https://images.unsplash.com/photo-1583391733956-6c78276477e4?auto=format&fit=crop&w=700&q=80",
-desc:"A coordinated traditional set with delicate embroidery and an elegant silhouette."
-},
+      // SHIRTS
+      { id: 21, name: "Crisp Oversized Cotton Poplin Shirt", category: "Shirts", price: 2400, oldPrice: 2900, tag: "Classic", desc: "Relaxed-fit white button-down shirt with structured cuffs and curved hem.", image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85" },
+      { id: 22, name: "Pinstripe Oxford Tailored Formal Shirt", category: "Shirts", price: 2550, oldPrice: 3000, tag: "Workwear", desc: "Blue and white fine pinstripe shirt tailored for sharp office looks.", image: "https://images.unsplash.com/photo-1604695573706-53170668f6a6?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:7,
-name:"Soft Knit Cardigan",
-category:"Outerwear",
-type:"Layering piece",
-price:3100,
-img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
-desc:"A cosy knit layer for cool mornings, travel days and relaxed styling."
-},
+      // PANTS & JEANS
+      { id: 23, name: "Sandstone High-Waist Pleated Trousers", category: "Pants", price: 3100, oldPrice: 3700, tag: "Bestseller", desc: "Tailored wide-leg trousers in warm sandstone beige with front pleats.", image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85" },
+      { id: 24, name: "Charcoal Tailored Straight Office Pants", category: "Pants", price: 2950, oldPrice: 3500, tag: "Formal", desc: "Crease-resistant ankle-length formal trousers in versatile charcoal grey.", image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=85" },
+      { id: 25, name: "Vintage Indigo High-Rise Straight Jeans", category: "Jeans", price: 3450, oldPrice: 4100, tag: "Denim", desc: "100% cotton non-stretch straight-leg denim in classic vintage indigo wash.", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85" },
+      { id: 26, name: "Washed Black Wide-Leg Baggy Jeans", category: "Jeans", price: 3650, oldPrice: 4300, tag: "Street", desc: "Relaxed full-length wide-leg jeans in faded charcoal-black denim.", image: "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:8,
-name:"Linen Blend Co-ord Set",
-category:"Sets",
-type:"Two-piece set",
-price:3900,
-tag:"Popular",
-img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80",
-desc:"A breathable matching set that makes getting dressed feel effortless."
-},
+      // SKIRTS
+      { id: 27, name: "Espresso Satin Bias-Cut Midi Skirt", category: "Skirts", price: 2700, oldPrice: 3200, tag: "Trending", desc: "Smooth espresso brown satin midi skirt with concealed elastic waistband.", image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85" },
+      { id: 28, name: "Monochrome Houndstooth Pleated Mini Skirt", category: "Skirts", price: 2350, oldPrice: 2800, tag: "Chic", desc: "Preppy high-waisted pleated mini skirt in classic houndstooth weave.", image: "https://images.unsplash.com/photo-1592301933927-35b597393c0a?auto=format&fit=crop&w=700&q=85" },
 
-{
-id:9,
-name:"Floral Midi Tea Dress",
-category:"Dresses",
-type:"Day dress",
-price:3350,
-img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
-desc:"A feminine midi dress with a softly defined waist for brunches and daytime plans."
-},
+      // CO-ORD SETS & LONG COATS
+      { id: 29, name: "Cream Linen Blazer & Shorts Co-ord Set", category: "Co-ord Sets", price: 4850, oldPrice: 5600, tag: "Set", desc: "Matching single-breasted linen blazer and high-waisted tailored shorts.", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" },
+      { id: 30, name: "Camel Wool-Blend Double-Breasted Long Coat", category: "Long Coats", price: 7400, oldPrice: 8600, tag: "Winter", desc: "Structured full-length camel overcoat with notched lapels and waist belt.", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" }
+    ];
 
-{
-id:10,
-name:"Ribbed Everyday Tank",
-category:"Tops",
-type:"Everyday basic",
-price:1150,
-img:"https://images.unsplash.com/photo-1564257577-7a6c5f4b7b7b?auto=format&fit=crop&w=700&q=80",
-desc:"A versatile ribbed tank for layering or wearing on its own."
-},
+    // State
+    let activeCategory = "All";
+    let searchKeyword = "";
+    let sortMode = "featured";
+    let wishlist = [];
+    let cart = [];
+    let currentModalItem = null;
+    let selectedSize = "S";
 
-{
-id:11,
-name:"Straight-Fit Denim Jeans",
-category:"Bottoms",
-type:"Denim",
-price:2950,
-img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80",
-desc:"A timeless straight-leg denim shape made for repeat wear."
-},
+    // DOM Elements
+    const productsGrid = document.getElementById("productsGrid");
+    const categoryPills = document.getElementById("categoryPills");
+    const itemCountText = document.getElementById("itemCountText");
+    const searchBox = document.getElementById("searchBox");
+    const sortSelect = document.getElementById("sortSelect");
 
-{
-id:12,
-name:"Pleated A-Line Skirt",
-category:"Bottoms",
-type:"Modern classic",
-price:2250,
-img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",
-desc:"A swishy pleated skirt that pairs with fitted tops, shirts and knits."
-},
-
-{
-id:13,
-name:"Velvet Party Gown",
-category:"Dresses",
-type:"Party collection",
-price:6900,
-tag:"Occasion",
-img:"https://images.unsplash.com/photo-1566479179817-c0c8b7b6a2d2?auto=format&fit=crop&w=700&q=80",
-desc:"A dramatic evening gown with a rich finish for parties and formal celebrations."
-},
-
-{
-id:14,
-name:"Longline Trench Coat",
-category:"Outerwear",
-type:"Outerwear",
-price:6200,
-img:"https://images.unsplash.com/photo-1548624149-f3e9e4a4f3a3?auto=format&fit=crop&w=700&q=80",
-desc:"A longline outer layer that brings structure to simple everyday outfits."
-},
-
-{
-id:15,
-name:"Printed Wrap Blouse",
-category:"Tops",
-type:"Statement top",
-price:2100,
-img:"https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=700&q=80",
-desc:"A wrap-front blouse with a flattering shape and expressive print."
-},
-
-{
-id:16,
-name:"Modern One-Piece Jumpsuit",
-category:"Dresses",
-type:"One-piece",
-price:3750,
-img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
-desc:"A confident all-in-one look for days when one great piece is all you need."
-},
-
-{
-id:17,
-name:"Nepali Red Bridal Set",
-category:"Traditional",
-type:"Bridal edit",
-price:18500,
-tag:"Bridal",
-img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
-desc:"A richly styled red bridal-inspired ensemble for a once-in-a-lifetime celebration."
-},
-
-{
-id:18,
-name:"Soft Cotton Night Suit",
-category:"Loungewear",
-type:"Sleepwear",
-price:2450,
-img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
-desc:"A relaxed cotton sleep set for slow evenings and restful mornings."
-},
-
-{
-id:19,
-name:"Cropped Denim Jacket",
-category:"Outerwear",
-type:"Casual layer",
-price:3400,
-img:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=80",
-desc:"A cropped denim layer to throw over dresses, tees and weekend looks."
-},
-
-{
-id:20,
-name:"Satin Wide-Leg Palazzo",
-category:"Bottoms",
-type:"Occasion bottom",
-price:2600,
-img:"https://images.unsplash.com/photo-1506629905607-d9c297d6b6a3?auto=format&fit=crop&w=700&q=80",
-desc:"A fluid palazzo silhouette that adds movement to festive and evening outfits."
-},
-
-{
-id:21,
-name:"Organza Layered Gown",
-category:"Dresses",
-type:"Gown collection",
-price:9200,
-img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80",
-desc:"A romantic layered gown with a light, airy look for formal occasions."
-},
-
-{
-id:22,
-name:"Handloom Dhaka Blouse",
-category:"Traditional",
-type:"Heritage detail",
-price:1850,
-img:"https://images.unsplash.com/photo-1583391733956-6c78276477e4?auto=format&fit=crop&w=700&q=80",
-desc:"A contemporary blouse featuring a Dhaka-inspired textile accent."
-},
-
-{
-id:23,
-name:"Relaxed Linen Tunic",
-category:"Tops",
-type:"Easy dressing",
-price:2200,
-img:"https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=80",
-desc:"A breathable longer-length tunic for comfortable everyday styling."
-},
-
-{
-id:24,
-name:"Tailored Blazer",
-category:"Outerwear",
-type:"Workwear layer",
-price:4800,
-img:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80",
-desc:"A clean tailored blazer to elevate trousers, denim and dresses."
-},
-
-{
-id:25,
-name:"Printed Palazzo Kurtha Set",
-category:"Traditional",
-type:"Festive set",
-price:4650,
-img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
-desc:"A coordinated kurtha and palazzo combination for family gatherings and festivities."
-},
-
-{
-id:26,
-name:"Denim Mini Skirt",
-category:"Bottoms",
-type:"Weekend style",
-price:1750,
-img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",
-desc:"A versatile denim mini skirt for relaxed weekend outfits."
-},
-
-{
-id:27,
-name:"Off-Shoulder Party Dress",
-category:"Dresses",
-type:"Party edit",
-price:3950,
-img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80",
-desc:"A playful party silhouette for birthdays, dinners and nights out."
-},
-
-{
-id:28,
-name:"Cowl-Neck Satin Top",
-category:"Tops",
-type:"Evening top",
-price:2300,
-img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
-desc:"A soft draped neckline gives this top an understated evening feel."
-},
-
-{
-id:29,
-name:"Quilted Winter Jacket",
-category:"Outerwear",
-type:"Winter layer",
-price:5200,
-img:"https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=700&q=80",
-desc:"A practical quilted layer for crisp days and cool-weather travel."
-},
-
-{
-id:30,
-name:"Bridal Reception Lehenga",
-category:"Traditional",
-type:"Bridal celebration",
-price:22000,
-tag:"Bridal edit",
-img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
-desc:"A statement lehenga concept for reception celebrations."
-},
-
-{
-id:31,
-name:"Cotton Shirt Dress",
-category:"Dresses",
-type:"Everyday dress",
-price:2850,
-img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
-desc:"A relaxed shirt dress that feels polished without trying too hard."
-},
-
-{
-id:32,
-name:"High-Rise Biker Shorts",
-category:"Bottoms",
-type:"Active basic",
-price:950,
-img:"https://images.unsplash.com/photo-1506629905607-d9c297d6b6a3?auto=format&fit=crop&w=700&q=80",
-desc:"A comfortable high-rise short for layering, lounging and active days."
-},
-
-{
-id:33,
-name:"Halter-Neck Jumpsuit",
-category:"Dresses",
-type:"Occasion one-piece",
-price:4100,
-img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
-desc:"A sleek halter jumpsuit for a modern alternative to an occasion dress."
-},
-
-{
-id:34,
-name:"Cashmere-Feel Pullover",
-category:"Outerwear",
-type:"Knitwear",
-price:3300,
-img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
-desc:"A soft-feel pullover for effortless layering through cooler months."
-},
-
-{
-id:35,
-name:"Silk-Blend Scarf",
-category:"Traditional",
-type:"Finishing touch",
-price:1250,
-img:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=700&q=80",
-desc:"A versatile scarf to finish traditional and contemporary outfits."
-},
-
-{
-id:36,
-name:"Relaxed Hoodie",
-category:"Loungewear",
-type:"Off-duty",
-price:2350,
-img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
-desc:"A relaxed hoodie for travel, casual days and comfortable layering."
-},
-
-{
-id:37,
-name:"Satin Pajama Set",
-category:"Loungewear",
-type:"Nightwear",
-price:2950,
-img:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
-desc:"A coordinated pajama set for a little everyday luxury at home."
-},
-
-{
-id:38,
-name:"Embellished Mehendi Outfit",
-category:"Traditional",
-type:"Wedding celebration",
-price:8400,
-img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
-desc:"A festive outfit idea for mehendi celebrations."
-},
-
-{
-id:39,
-name:"Pleated Office Midi Skirt",
-category:"Bottoms",
-type:"Office edit",
-price:2150,
-img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",
-desc:"A refined midi skirt that pairs easily with shirts, blouses and knits."
-},
-
-{
-id:40,
-name:"Structured Waistcoat Set",
-category:"Sets",
-type:"Modern co-ord",
-price:4450,
-img:"https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80",
-desc:"A tailored waistcoat and matching bottom set for a confident modern look."
-},
-
-{
-id:41,
-name:"Ruffle Sleeve Blouse",
-category:"Tops",
-type:"Feminine detail",
-price:1850,
-img:"https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=700&q=80",
-desc:"A softly detailed blouse for workdays, lunches and casual occasions."
-},
-
-{
-id:42,
-name:"Longline Wool-Blend Coat",
-category:"Outerwear",
-type:"Cold-weather edit",
-price:7500,
-img:"https://images.unsplash.com/photo-1548624149-f3e9e4a4f3a3?auto=format&fit=crop&w=700&q=80",
-desc:"A refined long coat that gives winter outfits an elegant finish."
-},
-
-{
-id:43,
-name:"Short Floral Sundress",
-category:"Dresses",
-type:"Summer edit",
-price:2450,
-img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
-desc:"A light short dress for sunny days, holidays and easy weekends."
-},
-
-{
-id:44,
-name:"Dhaka Pattern Waistcoat",
-category:"Traditional",
-type:"Nepali-inspired",
-price:2750,
-img:"https://images.unsplash.com/photo-1583391733956-6c78276477e4?auto=format&fit=crop&w=700&q=80",
-desc:"A contemporary waistcoat with a Nepali textile-inspired detail."
-},
-
-{
-id:45,
-name:"Everyday Leggings",
-category:"Bottoms",
-type:"Comfort essential",
-price:990,
-img:"https://images.unsplash.com/photo-1506629905607-d9c297d6b6a3?auto=format&fit=crop&w=700&q=80",
-desc:"A soft stretch legging for layering, errands and relaxed days."
-},
-
-{
-id:46,
-name:"Sequin Celebration Dress",
-category:"Dresses",
-type:"Party collection",
-price:5900,
-tag:"Party",
-img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
-desc:"A sparkle-forward party dress for birthdays, receptions and festive nights."
-},
-
-{
-id:47,
-name:"Relaxed Striped Shirt",
-category:"Tops",
-type:"Casual shirt",
-price:1750,
-img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
-desc:"An easy striped shirt for denim, trousers and laid-back layering."
-},
-
-{
-id:48,
-name:"Soft Lounge Co-ord",
-category:"Loungewear",
-type:"Home-to-street",
-price:3200,
-img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
-desc:"A matching relaxed set for comfortable days at home or on the go."
-}
-
-];
-
-let activeFilter = "All";
-let cart = [];
-let wishlist = [];
-let activeProduct = null;
-
-const money = n => "Rs. " + n.toLocaleString("en-IN");
-
-function renderProducts() {
-
-    let list = products.filter(p =>
-        (activeFilter === "All" || p.category === activeFilter) &&
-        (p.name + " " + p.type + " " + p.category)
-        .toLowerCase()
-        .includes($("#productSearch").val().toLowerCase())
-    );
-
-    const sort = $("#sortSelect").val();
-
-    if (sort === "low") {
-        list.sort((a,b) => a.price-b.price);
+    // Format Currency
+    function formatNPR(amount) {
+      return "NPR " + amount.toLocaleString("en-IN");
     }
 
-    if (sort === "high") {
-        list.sort((a,b) => b.price-a.price);
+    // Toast Notification
+    function notify(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    if (sort === "name") {
-        list.sort((a,b) => a.name.localeCompare(b.name));
-    }
-
-    $("#productGrid").html(
-        list.length
-        ? list.map(p => `
-            <article class="product-card">
-
-                <div class="product-image">
-
-                    <img loading="lazy" src="${p.img}" alt="${p.name}">
-
-                    ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-
-                    <button class="wish ${wishlist.includes(p.id) ? "active" : ""}"
-                            data-wish="${p.id}"
-                            aria-label="Add ${p.name} to wishlist">
-
-                        <i class="fa-${wishlist.includes(p.id) ? "solid" : "regular"} fa-heart"></i>
-
-                    </button>
-
-                    <button class="quick-add" data-quick="${p.id}">
-                        Quick view · Add to bag
-                    </button>
-
-                </div>
-
-                <div class="product-info">
-
-                    <div class="product-type">${p.type}</div>
-
-                    <div class="product-name">${p.name}</div>
-
-                    <div class="product-bottom">
-
-                        <span class="price">
-                            ${money(p.price)}
-                            ${p.old ? `<span class="old-price">${money(p.old)}</span>` : ""}
-                        </span>
-
-                        <span class="rating">★★★★★</span>
-
-                    </div>
-
-                </div>
-
-            </article>
-        `).join("")
-        : `<div class="no-results">No styles found. Try another search or category.</div>`
-    );
-
-}
-
-function toast(message) {
-    $("#toast").text(message).addClass("show");
-
-    setTimeout(() => {
-        $("#toast").removeClass("show");
-    },2100);
-}
-
-function updateCounts() {
-
-    $("#cartCount").text(
-        cart.reduce((s,x) => s+x.qty,0)
-    );
-
-    $("#wishCount").text(wishlist.length);
-
-}
-
-function addToCart(id) {
-
-    let item = cart.find(x => x.id === id);
-
-    if (item) {
-        item.qty++;
-    } else {
-        cart.push({
-            id,
-            qty: 1,
-            size: "S"
-        });
-    }
-
-    updateCounts();
-    renderCart();
-    toast("Added to your shopping bag");
-
-}
-
-function renderCart() {
-
-    if (!cart.length) {
-
-        $("#cartItems").html(`
-            <div class="empty-cart">
-                <i class="fa-solid fa-bag-shopping"
-                   style="font-size:30px;margin-bottom:15px"></i>
-                <br>
-                Your bag is waiting for something lovely.
-            </div>
-        `);
-
-        $("#cartSummary").html("");
-        return;
-
-    }
-
-    $("#cartItems").html(
-        cart.map(x => {
-
-            let p = products.find(y => y.id === x.id);
-
-            return `
-                <div class="cart-line">
-
-                    <img src="${p.img}" alt="${p.name}">
-
-                    <div>
-
-                        <h4>${p.name}</h4>
-
-                        <p>${money(p.price)} · Size ${x.size}</p>
-
-                        <div class="qty">
-
-                            <button data-qty="${p.id}" data-change="-1">−</button>
-
-                            ${x.qty}
-
-                            <button data-qty="${p.id}" data-change="1">+</button>
-
-                        </div>
-
-                    </div>
-
-                    <button class="remove" data-remove="${p.id}">
-                        Remove
-                    </button>
-
-                </div>
-            `;
-
-        }).join("")
-    );
-
-    let total = cart.reduce(
-        (s,x) => s + products.find(p => p.id === x.id).price*x.qty,
-        0
-    );
-
-    $("#cartSummary").html(`
-        <div class="cart-total">
-            <span>Subtotal</span>
-            <span>${money(total)}</span>
-        </div>
-
-        <p style="font-size:10px;color:#888">
-            Delivery charges are calculated at checkout.
-        </p>
-
-        <button class="btn checkout" id="checkoutBtn">
-            Proceed to checkout
+    // Render Category Buttons
+    function buildCategoryPills() {
+      const categories = ["All", ...new Set(catalog.map(item => item.category))];
+      categoryPills.innerHTML = categories.map(cat => `
+        <button class="pill-btn ${cat === activeCategory ? 'active' : ''}" data-category="${cat}">
+          ${cat}
         </button>
-    `);
+      `).join("");
+    }
 
-}
+    // Render Products
+    function renderCatalog() {
+      let filtered = catalog.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchText = item.name.toLowerCase().includes(searchKeyword.toLowerCase()) ||
+                          item.category.toLowerCase().includes(searchKeyword.toLowerCase());
+        return matchCat && matchText;
+      });
 
-function openCart() {
-    $("#overlay").addClass("show");
-    $("#cartDrawer").addClass("open");
-}
+      if (sortMode === "low-high") filtered.sort((a, b) => a.price - b.price);
+      if (sortMode === "high-low") filtered.sort((a, b) => b.price - a.price);
+      if (sortMode === "az") filtered.sort((a, b) => a.name.localeCompare(b.name));
 
-function closeCart() {
-    $("#overlay").removeClass("show");
-    $("#cartDrawer").removeClass("open");
-}
+      itemCountText.textContent = `Showing ${filtered.length} unique item${filtered.length === 1 ? '' : 's'}`;
 
-function quickView(id) {
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 60px 20px; color: var(--text-muted);">No matching outfits found. Try another keyword or category.</div>`;
+        return;
+      }
 
-    activeProduct = products.find(p => p.id === id);
+      productsGrid.innerHTML = filtered.map(item => {
+        const isLiked = wishlist.includes(item.id);
+        return `
+          <div class="product-card">
+            <div class="product-thumb">
+              <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+              <span class="badge-tag">${item.tag}</span>
+              <button class="wish-btn ${isLiked ? 'liked' : ''}" onclick="toggleWishlist(${item.id})" aria-label="Wishlist">
+                <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i>
+              </button>
+              <div class="card-actions">
+                <button class="btn-quick" onclick="openQuickView(${item.id})">Quick View</button>
+                <button class="btn-bag" onclick="openQuickView(${item.id})">Select Size</button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-cat">${item.category}</div>
+                <h3 class="product-title">${item.name}</h3>
+              </div>
+              <div class="product-price">
+                ${formatNPR(item.price)}
+                <del>${formatNPR(item.oldPrice)}</del>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-    $("#modalImage")
-        .attr("src",activeProduct.img)
-        .attr("alt",activeProduct.name);
-
-    $("#modalType").text(activeProduct.type);
-    $("#modalName").text(activeProduct.name);
-    $("#modalPrice").text(money(activeProduct.price));
-    $("#modalDescription").text(activeProduct.desc);
-
-    $(".size-chip")
-        .removeClass("selected")
-        .filter(":contains('S')")
-        .addClass("selected");
-
-    $("#quickModal").addClass("show");
-
-}
-
-$(function() {
-
-    renderProducts();
-    renderCart();
-    updateCounts();
-
-    $("#filters").on("click",".filter-btn",function() {
-
-        activeFilter = $(this).data("filter");
-
-        $(".filter-btn").removeClass("active");
-        $(this).addClass("active");
-
-        renderProducts();
-
+    // Category Pill Click
+    categoryPills.addEventListener("click", (e) => {
+      if (e.target.classList.contains("pill-btn")) {
+        activeCategory = e.target.dataset.category;
+        buildCategoryPills();
+        renderCatalog();
+      }
     });
 
-    $("#productSearch").on("input",renderProducts);
-
-    $("#sortSelect").on("change",renderProducts);
-
-    $("#productGrid").on("click","[data-wish]",function() {
-
-        let id = Number($(this).data("wish"));
-
-        if (wishlist.includes(id)) {
-            wishlist = wishlist.filter(x => x !== id);
-        } else {
-            wishlist.push(id);
-        }
-
-        updateCounts();
-        renderProducts();
-
-        toast(
-            wishlist.includes(id)
-            ? "Saved to wishlist"
-            : "Removed from wishlist"
-        );
-
+    // Featured Category Card Click
+    document.querySelectorAll(".cat-card").forEach(card => {
+      card.addEventListener("click", () => {
+        activeCategory = card.dataset.cat;
+        buildCategoryPills();
+        renderCatalog();
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      });
     });
 
-    $("#productGrid").on("click","[data-quick]",function() {
-        quickView(Number($(this).data("quick")));
+    // Search & Sort Listeners
+    searchBox.addEventListener("input", (e) => {
+      searchKeyword = e.target.value;
+      renderCatalog();
     });
 
-    $("#showAll").on("click",function() {
-
-        activeFilter = "All";
-
-        $(".filter-btn")
-            .removeClass("active")
-            .first()
-            .addClass("active");
-
-        $("#productSearch").val("");
-        $("#sortSelect").val("featured");
-
-        renderProducts();
-
+    sortSelect.addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderCatalog();
     });
 
-    $(".category-card").on("click",function() {
+    // Wishlist Toggle
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+        notify("Removed from wishlist");
+      } else {
+        wishlist.push(id);
+        notify("Saved to your wishlist");
+      }
+      renderCatalog();
+    }
 
-        let f = $(this).data("filter-link");
+    // Quick View Modal
+    function openQuickView(id) {
+      currentModalItem = catalog.find(p => p.id === id);
+      if (!currentModalItem) return;
 
-        activeFilter = f;
+      document.getElementById("modalImg").src = currentModalItem.image;
+      document.getElementById("modalImg").onerror = function() { this.src = FALLBACK_IMG; };
+      document.getElementById("modalCat").textContent = currentModalItem.category;
+      document.getElementById("modalTitle").textContent = currentModalItem.name;
+      document.getElementById("modalPrice").textContent = formatNPR(currentModalItem.price);
+      document.getElementById("modalDesc").textContent = currentModalItem.desc;
 
-        $(".filter-btn")
-            .removeClass("active")
-            .filter(`[data-filter="${f}"]`)
-            .addClass("active");
+      document.getElementById("quickModal").classList.add("open");
+    }
 
-        renderProducts();
-
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("quickModal").classList.remove("open");
     });
 
-    $("#cartOpen").on("click",openCart);
-
-    $("#cartClose,#overlay").on("click",closeCart);
-
-    $("#cartItems").on("click","[data-qty]",function() {
-
-        let id = Number($(this).data("qty"));
-        let change = Number($(this).data("change"));
-
-        let item = cart.find(x => x.id === id);
-
-        item.qty += change;
-
-        if (item.qty <= 0) {
-            cart = cart.filter(x => x.id !== id);
-        }
-
-        updateCounts();
-        renderCart();
-
+    document.getElementById("quickModal").addEventListener("click", (e) => {
+      if (e.target.id === "quickModal") {
+        document.getElementById("quickModal").classList.remove("open");
+      }
     });
 
-    $("#cartItems").on("click","[data-remove]",function() {
-
-        cart = cart.filter(
-            x => x.id !== Number($(this).data("remove"))
-        );
-
-        updateCounts();
-        renderCart();
-
+    // Size Selection
+    document.getElementById("sizeSelector").addEventListener("click", (e) => {
+      if (e.target.classList.contains("size-btn")) {
+        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
+        e.target.classList.add("selected");
+        selectedSize = e.target.dataset.size;
+      }
     });
 
-    $("#cartSummary").on("click","#checkoutBtn",function() {
-        toast("Checkout demo — connect your payment system to accept orders.");
+    // Add to Cart
+    document.getElementById("modalAddBtn").addEventListener("click", () => {
+      if (!currentModalItem) return;
+      const existing = cart.find(c => c.id === currentModalItem.id && c.size === selectedSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...currentModalItem, size: selectedSize, qty: 1 });
+      }
+      updateCartUI();
+      document.getElementById("quickModal").classList.remove("open");
+      notify(`${currentModalItem.name} (Size ${selectedSize}) added to bag`);
     });
 
-    $("#modalClose").on("click",function() {
-        $("#quickModal").removeClass("show");
+    // Cart Drawer Controls
+    function openCart() {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("cartShade").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("cartShade").classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("cartShade").addEventListener("click", closeCart);
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("bagCounter").textContent = totalQty;
+
+      const cartList = document.getElementById("cartList");
+      if (cart.length === 0) {
+        cartList.innerHTML = `<p style="text-align:center; color: var(--text-muted); margin-top: 60px;">Your S Clothing bag is empty.</p>`;
+        document.getElementById("cartSubtotal").textContent = "NPR 0";
+        return;
+      }
+
+      cartList.innerHTML = cart.map((item, idx) => `
+        <div class="cart-row">
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='${FALLBACK_IMG}'" />
+          <div class="cart-row-info">
+            <h4>${item.name}</h4>
+            <p>Size: <strong>${item.size}</strong> | Qty: ${item.qty}</p>
+            <p style="color: var(--accent); font-weight: 600; margin-top: 4px;">${formatNPR(item.price * item.qty)}</p>
+            <button onclick="removeCartItem(${idx})" style="background:none; border:none; color:#999; font-size:11px; margin-top:6px; text-decoration:underline;">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cartSubtotal").textContent = formatNPR(subtotal);
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    // WhatsApp Checkout
+    document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        notify("Please add items to your bag first!");
+        return;
+      }
+      let msg = "Namaste S Clothing! I would like to place an order:%0A%0A";
+      cart.forEach((item, i) => {
+        msg += `${i + 1}. ${item.name} (Size: ${item.size}) x${item.qty} - ${formatNPR(item.price * item.qty)}%0A`;
+      });
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      msg += `%0ATotal Payable: ${formatNPR(total)}`;
+
+      // Replace 9779800000000 with your actual S Clothing WhatsApp number
+      window.open(`https://wa.me/9779800000000?text=${msg}`, "_blank");
     });
 
-    $("#quickModal").on("click",function(e) {
-
-        if (e.target === this) {
-            $(this).removeClass("show");
-        }
-
+    // Mobile Menu
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navMenu").classList.toggle("open");
     });
 
-    $(".size-row").on("click",".size-chip",function() {
-
-        $(".size-chip").removeClass("selected");
-        $(this).addClass("selected");
-
-    });
-
-    $("#modalAdd").on("click",function() {
-
-        if (activeProduct) {
-            addToCart(activeProduct.id);
-            $("#quickModal").removeClass("show");
-        }
-
-    });
-
-    $(".menu-toggle").on("click",function() {
-        $(".nav").toggleClass("open");
-    });
-
-    $(".nav a").on("click",function() {
-        $(".nav").removeClass("open");
-    });
-
-    $("#searchFocus").on("click",function() {
-
-        $("#shop").get(0).scrollIntoView();
-        $("#productSearch").trigger("focus");
-
-    });
-
-    $("#wishlistTop").on("click",function() {
-
-        if (!wishlist.length) {
-            toast("Your wishlist is empty");
-            return;
-        }
-
-        activeFilter = "All";
-        $("#productSearch").val("");
-
-        renderProducts();
-
-        $("#shop").get(0).scrollIntoView();
-
-        toast(wishlist.length + " saved styles in your wishlist");
-
-    });
-
-    $("#newsletterForm").on("submit",function(e) {
-
-        e.preventDefault();
-
-        toast("Thank you for joining S Clothing!");
-
-        this.reset();
-
-    });
-
-});
-
-</script>
-
+    // Initialize
+    buildCategoryPills();
+    renderCatalog();
+    updateCartUI();
+  </script>
 </body>
 </html>
